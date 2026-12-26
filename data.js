@@ -147,10 +147,10 @@ window.STUDY_DATA = {
       euroWeight: 18,
       spellings: "Spitalnik, Szpitalnik",
       destinations: "Bronx & Brooklyn",
-      usStory: "Near the historic border of Belarus and northeastern Poland, home to a Bronx Spitalnik branch.",
-      euroStory: "Borderland communities bridging Lithuania, Belarus, and northeastern Poland.",
+      usStory: "Near the historic border of Belarus and northeastern Poland (just north of Białystok), home to a Manhattan and Long Island Spitalnik branch.",
+      euroStory: "Borderland communities bridging Lithuania, Belarus, and northeastern Poland around Białystok and Grodno.",
       usFamilies: [
-        { name: "Jacob Spitalnik (b. 1890) & Rose Sivek", places: "Bronx, NY", detail: "Emigrated from Grodno / Janów to New York." }
+        { name: "Jacob Spitalnik (b. 1890) & Rose Sivek", places: "Manhattan, Bronx & Roslyn, NY", detail: "Immigrated around 1905 from the Janów / Grodno / Białystok area and owned a kosher delicatessen on the Upper East Side. Sons (all deceased): Reuben (who took the name Spencer), Irving (Roslyn, NY; m. Pearl Schargel), and Leonard (m. Marion Gilbert)." }
       ],
       euroFamilies: [
         { name: "Grodno & Białystok Records", places: "Grodno / Białystok", detail: "Nineteenth- and early-twentieth-century families who remained in the borderlands." }
@@ -316,7 +316,7 @@ window.STUDY_DATA = {
       usStory: "At the southern tip of the corridor along the Dniester River. Romanian spelling habits led one branch to drop the final 'k' to Spitalnic; another traveled via London and Montreal to Minneapolis.",
       euroStory: "Ataki and Soroca sat directly across the Dniester River from Podolia in Ukraine.",
       usFamilies: [
-        { name: "Harry Spitalnic (b. 1875) & Riva Fox", places: "Brooklyn & Los Angeles", detail: "Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927)." },
+        { name: "Harry Spitalnic (b. 1875) & Riva Fox", places: "Brooklyn, Yonkers & Los Angeles", detail: "Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927, m. Rae Lieberman); great-grandson Barry Allen Spitalnic (d. 2006)." },
         { name: "Isaac (Jack) Spitalnick (1882–1968) & Leah", places: "London, Montreal, Minneapolis & California", detail: "Son of Moshe; lived in London before sailing to Canada in 1912 on the S.S. Virginian." }
       ],
       euroFamilies: [
