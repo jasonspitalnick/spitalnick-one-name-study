@@ -16,8 +16,8 @@ window.STUDY_DATA = {
       usStory: "A Pripyat River town in southern Belarus. Two branches emigrated to New York and Detroit in the early 1900s while siblings and cousins remained in Belarus and Russia.",
       euroStory: "Imperial tax censuses record four separate Spitalnick households in Petrikov going back to 1774. In the twentieth century, part of the family remained in Petrikov through the Holocaust and the Soviet era.",
       usFamilies: [
-        { name: "Oscar (Usher) Spitalnick (1897–1990) & Eva", places: "Brooklyn & Bronx", detail: "Son of Elya Reuven (1864–1941) › Oscar (1897–1990) › Irving" },
-        { name: "Aaron Spitalnik (1870–1948) & Anna Lieberman", places: "Detroit & Bronx", detail: "Born and married in Petrikov; daughter Helen Chalup (1908–2006)" }
+        { name: "Oscar (Usher) Spitalnick (1897–1990) & Eva Forman (1902–1991)", places: "Brooklyn, Bronx & Great Neck", detail: "Son of Elya Reuven (1864–1941). Sailed from Danzig on the S.S. New Rochelle, arriving in New York on Sept. 18, 1920. Children: Irving, Ruth Spitalnick Cherry, and Florence Spitalnick Silfen." },
+        { name: "Aaron Spitalnik (1870–1948) & Anna Lieberman", places: "Detroit & Bronx", detail: "Born and married in Petrikov; arrived Dec. 1911 on the S.S. Kursk. Children include Helen Chalup (1908–2006) and Mamie Zaretsky." }
       ],
       euroFamilies: [
         { name: "Elya Reuven (1864–1941) & Sara Esther Spitalnick (1870–1941)", places: "Petrikov, Belarus", detail: "Tailor in Petrikov; both murdered during the 1941 German occupation." },
@@ -40,11 +40,11 @@ window.STUDY_DATA = {
       usStory: "The largest single source of American Spitalnicks. Between 1898 and 1910, several brothers and cousins left this area near Uman and built families across Connecticut, New Jersey, and New York.",
       euroStory: "Central Ukrainian shtetl cluster near Uman that served as the launching point for seven interconnected American households.",
       usFamilies: [
-        { name: "Abraham Spitalnick (1875–1938) & Rebecca Rosenfeld", places: "Hartford & Newark", detail: "Israel › Abraham (1875–1938) › Nathan (1898–1966) & Edward" },
-        { name: "Harry Herschel Spitalneck (1883–1967) & Rose", places: "Newark & Maplewood, NJ", detail: "Israel › Harry Herschel (1883–1967) › Raymond (1912–1966)" },
-        { name: "David Spitalnick (1877–1914) & Minnie", places: "Newark, NJ", detail: "Yitzchak › David (1877–1914); joined brothers Abraham and Harry in Newark." },
-        { name: "Max Spitalnick (b. 1875) & Gussie Schneir", places: "Brooklyn, Miami & Los Angeles", detail: "Max › Charles (b. 1898) & Harry (1906–1979)" },
-        { name: "William Spitalnick (b. 1865) & Betsey", places: "Brooklyn, Bronx & Los Angeles", detail: "William › Sam (b. 1898) & Elsie Kern › Erwin" }
+        { name: "Abraham Spitalnick (1875–1938) & Rebecca Rosenfeld", places: "Hartford & Newark", detail: "Son of Israel; naturalized in Rhode Island in 1898. Children include Nathan (1898–1966), Edward, and Ida Lazer." },
+        { name: "Harry Herschel Spitalneck (1883–1967) & Rose", places: "Newark & Maplewood, NJ", detail: "Brother of Abraham; naturalized in Newark in 1924. Children include Raymond (1912–1966), Joseph, and Donald." },
+        { name: "David Spitalnick (1877–1914) & Minnie", places: "Newark, NJ", detail: "Arrived Sept. 1901 on the S.S. Statendam to join brother Abraham. Children: Jacob, Bertha, and Rose." },
+        { name: "Max Spitalnick (b. 1875) & Gussie Schneir", places: "Brooklyn, Miami & Los Angeles", detail: "Settled in Brooklyn; children include Charles (b. 1898), Harry (1906–1979), Samuel, and Hyman." },
+        { name: "William Spitalnick (b. 1865) & Betsey", places: "Brooklyn, Bronx & Los Angeles", detail: "Son Sam (b. 1898) arrived Nov. 1902 on the S.S. Kroonland and married Elsie Kern; grandson Erwin settled in Los Angeles." }
       ],
       euroFamilies: [
         { name: "Israel & Yitzchak Spitalnick (19th century)", places: "Terlytsia, Ukraine", detail: "Fathers of the brothers who emigrated to Hartford and Newark around 1898–1904." }
@@ -64,8 +64,8 @@ window.STUDY_DATA = {
       usStory: "An ancient town along the Pripyat River just 25 miles west of Petrikov. Two distinct families from Turov settled in the Bronx in the early 1900s.",
       euroStory: "Sat just upriver from Petrikov along the Pripyat; its Spitalnick families likely shared earlier roots with neighboring Mozyr-district towns.",
       usFamilies: [
-        { name: "Jacob Spetalnick (1873–1940) & Genendel Friedman", places: "Bronx, NY", detail: "Morris › Jacob (1873–1940); arrived from Turov in 1922." },
-        { name: "Isidore Spitalnik (1878–1931) & Ella Ginsberg", places: "Bronx, NY", detail: "Elias › Isidore (1878–1931); buried in the Turover society plot in Queens." }
+        { name: "Jacob Spetalnick (1873–1940) & Genendel Friedman", places: "Bronx, NY", detail: "Son of Morris; arrived from Turov in 1922 on the S.S. George Washington." },
+        { name: "Isidore Spitalnik (1878–1931) & Ella Ginsberg", places: "Bronx, NY", detail: "Son of Elias; buried in the Turover society plot at Mount Zion Cemetery in Queens." }
       ],
       euroFamilies: [
         { name: "Morris & Elias Spitalnik (19th century)", places: "Turov, Belarus", detail: "Parents of the Bronx immigrant branches from Turov." }
@@ -85,8 +85,8 @@ window.STUDY_DATA = {
       usStory: "Downstream from Petrikov on the Pripyat River, sending families to Philadelphia in 1908 and to New York later in the century.",
       euroStory: "Wartime evacuation records and 19th-century tax lists document families in Mozyr, Narovlya, and nearby Kalinkovichi who remained in Belarus.",
       usFamilies: [
-        { name: "Abe Shpitalnick (1872–1949) & Beila (1875–1941)", places: "Philadelphia, PA", detail: "Abe (from Narovlya) & Beila (born Petrikov) › Sol (d. 1956), Mary (1895–1961) & Meyer (d. 1962)" },
-        { name: "Lev Shpitalnik & Basya Burstein", places: "Mozyr › New York", detail: "Lev › Roza Solomovich (1928–2006)" }
+        { name: "Abe Shpitalnick (1872–1949) & Beila (1875–1941)", places: "Philadelphia, PA", detail: "Abe arrived May 1908 on the S.S. Estonia; Beila arrived Oct. 1923 on the S.S. Zeeland. Children: Sol (d. 1956), Mary Kernitsky (1895–1961), Dora Samuels, and Meyer (d. 1962)." },
+        { name: "Lev Shpitalnik & Basya Burstein", places: "Mozyr › New York", detail: "Daughter Roza Solomovich (1928–2006)." }
       ],
       euroFamilies: [
         { name: "Boris Spitalnik (remained in Narovlya)", places: "Narovlya, Belarus", detail: "Son of Abe & Beila who remained behind in Narovlya when his mother emigrated in 1923." },
@@ -108,8 +108,8 @@ window.STUDY_DATA = {
       usStory: "Two large American branches trace back to Minsk and nearby Davydovka, including the upstate New York family that kept the spelling Spitulnik.",
       euroStory: "Minsk sat at the geographic center of the Belarusian Spitalnick communities, with families documented in Minsk and nearby Pinsk.",
       usFamilies: [
-        { name: "Joseph R. Spitalnick (b. 1887) & Sara Chertok", places: "Scranton, Los Angeles & Miami", detail: "Arrived 1907 from Davydovka / Minsk." },
-        { name: "Frank Spitulnik (1886–1956) & Rose Cominsky", places: "Rochester & Hornell, NY", detail: "Frank (1886–1956) › Harry H. Spitulnik (1919–1971)" }
+        { name: "Joseph R. Spitalnick (b. 1887) & Sara Chertok", places: "Scranton, Los Angeles & Miami", detail: "Arrived 1907 from Davydovka / Minsk on the S.S. Friesland." },
+        { name: "Frank Spitulnik (1886–1956) & Rose Cominsky", places: "Rochester & Hornell, NY", detail: "Settled in upstate New York; son Harry H. Spitulnik (1919–1971)." }
       ],
       euroFamilies: [
         { name: "Minsk & Pinsk Archival Families", places: "Minsk & Pinsk, Belarus", detail: "Over 50 historical European records across Minsk and Pinsk who remained in Belarus." }
@@ -169,7 +169,7 @@ window.STUDY_DATA = {
       usStory: "Shows how fluid surname endings could be: one immigrant left Polotsk in 1914 as Hersch Spitalny and became Joseph Spitalnick in New York.",
       euroStory: "Marks the northeastern edge of the Belarusian Spitalnick distribution along the Dvina River.",
       usFamilies: [
-        { name: "Joseph Spitalnick (b. 1893) & Rose Giskin", places: "New York, NY", detail: "Arrived 1914 from Polotsk under the spelling Hersch Spitalny." }
+        { name: "Joseph Spitalnick (b. 1893) & Rose Giskin", places: "New York, NY", detail: "Arrived 1914 from Polotsk on the S.S. Amerika under the spelling Hersch Spitalny." }
       ],
       euroFamilies: [
         { name: "Polotsk & Vitebsk Records", places: "Polotsk, Belarus", detail: "Northern Belarusian families recorded in Vitebsk Governorate archives." }
@@ -189,8 +189,8 @@ window.STUDY_DATA = {
       usStory: "A major center of Lithuanian Jewish life that sent at least two distinct families to New York in the early 1900s.",
       euroStory: "In interwar Lithuania, local clerks added the ending -as (Spitalnikas), which appears across dozens of Lithuanian passport and Holocaust records.",
       usFamilies: [
-        { name: "Joseph Spitalnick (b. 1877) & Rose Katz", places: "Bronx & Manhattan", detail: "Arrived 1904 from Kovno." },
-        { name: "Harry Spitalneck (b. 1892) & Dora Crystal", places: "Brooklyn & Bronx", detail: "Shepsen › Harry › Morris Spitalnick (1918–2011) & Ruth Strumwasser" }
+        { name: "Joseph Spitalnick (b. 1877) & Rose Katz", places: "Bronx & Manhattan", detail: "Arrived 1904 from Kovno on the S.S. New York." },
+        { name: "Harry Spitalneck (b. 1892) & Dora Crystal", places: "Brooklyn & Bronx", detail: "Son of Shepsen & Hanna Cohen; son Morris Spitalnick (1918–2011) married Ruth Strumwasser." }
       ],
       euroFamilies: [
         { name: "Kovno Interwar & Holocaust Families", places: "Kaunas, Lithuania", detail: "42 European records under Shpitalnik and Spitalnikas in Lithuanian civil and wartime archives." }
@@ -210,7 +210,7 @@ window.STUDY_DATA = {
       usStory: "One of the oldest documented Spitalnick strongholds in Europe, sending Solomon Spitalnik to Brooklyn in 1907.",
       euroStory: "Lithuanian tax lists preserve two massive multi-generation families who remained in this district for over 160 years, beginning in 1748.",
       usFamilies: [
-        { name: "Solomon Spitalnik (b. 1889) & Anna Freed", places: "Brooklyn, NY", detail: "Israel › Solomon (arr. 1907 from Širvintos)" }
+        { name: "Solomon Spitalnik (b. 1889) & Anna Freed", places: "Brooklyn, NY", detail: "Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric." }
       ],
       euroFamilies: [
         { name: "Movsha Vulfowicz Shpitalnik (b. 1748) & descendants", places: "Bagaslaviškis / Širvintos", detail: "36 archival records spanning 1748–1915, including son Borukh Vulf (b. 1803)." },
@@ -253,9 +253,9 @@ window.STUDY_DATA = {
       usStory: "Illustrates how immigration era shaped spelling: early 1900s arrivals from Kyiv became Spitalnick, while late-20th-century Soviet emigrants from Chepovichi kept Shpitalnik.",
       euroStory: "Connects the Pripyat River communities of Belarus southward into northern and central Ukraine.",
       usFamilies: [
-        { name: "William Spitalnick (1864–1938) & Bluma", places: "New York & Saddle Brook, NJ", detail: "Yitzchak › William (1864–1938)" },
-        { name: "Joseph Spitalnick (b. 1889) & Tillie Radus", places: "Bronx, NY", detail: "Arrived 1902 from Kyiv." },
-        { name: "Yontl (1916–1994) & Yakov (1920–2005) Shpitalnik", places: "Brooklyn, NY", detail: "Peyse & Reyzl Kofman › Yontl & Yakov (from Chepovichi)." }
+        { name: "William Spitalnick (1864–1938) & Bluma", places: "New York & Saddle Brook, NJ", detail: "Son of Yitzchak; settled in New York and New Jersey." },
+        { name: "Joseph Spitalnick (b. 1889) & Tillie Radus", places: "Bronx, NY", detail: "Arrived Nov. 1902 from Kyiv on the S.S. Kroonland." },
+        { name: "Yontl (1916–1994) & Yakov (1920–2005) Shpitalnik", places: "Brooklyn, NY", detail: "Sons of Peyse & Reyzl Kofman of Chepovichi." }
       ],
       euroFamilies: [
         { name: "Kyiv, Boguslav & Kharkov Soviet-Era Families", places: "Ukraine", detail: "Over 30 European and wartime records of families who remained in Ukraine." }
@@ -275,7 +275,7 @@ window.STUDY_DATA = {
       usStory: "The easternmost bridged town in the study, across the Dnieper River in Poltava province.",
       euroStory: "A smaller Left-Bank Ukrainian Jewish community east of the Dnieper.",
       usFamilies: [
-        { name: "David Spetalnick (1875–1930) & Mary Balachorery", places: "Philadelphia & Atlantic City", detail: "Arrived 1904; sons Hiam (b. 1906) & Joseph (b. 1911)." }
+        { name: "David Spetalnick (1875–1930) & Mary Balachorery", places: "Philadelphia & Atlantic City", detail: "Sailed from Hamburg in May 1904 on the S.S. Pretoria; sons Hiam (b. 1906) and Joseph (b. 1911)." }
       ],
       euroFamilies: [
         { name: "Kobelyaki 19th-Century Records", places: "Kobelyaki, Poltava", detail: "Home town of David Spetalnick prior to his 1904 departure." }
@@ -295,7 +295,7 @@ window.STUDY_DATA = {
       usStory: "A Podolian town whose Spitalnik family took an unusual route to America — landing in Galveston, Texas in 1910 before settling in Chicago and New York.",
       euroStory: "Part of the Podolia region just north of the Dniester River.",
       usFamilies: [
-        { name: "Aaron Spitalnik (1881–1952) & Lena", places: "Chicago & Bronx", detail: "Morris & Lena Maranz › Aaron (1881–1952); arrived Galveston 1910." }
+        { name: "Aaron Spitalnik (1881–1952) & Lena", places: "Chicago & Bronx", detail: "Son of Morris & Lena Maranz; arrived March 1910 in Galveston, Texas on the S.S. Chemnitz." }
       ],
       euroFamilies: [
         { name: "Morris & Lena Maranz Spitalnik", places: "Sharovka, Podolia", detail: "Parents of Aaron Spitalnik in Podolia." }
@@ -315,8 +315,8 @@ window.STUDY_DATA = {
       usStory: "At the southern tip of the corridor along the Dniester River. Romanian spelling habits led one branch to drop the final 'k' to Spitalnic; another traveled via London and Montreal to Minneapolis.",
       euroStory: "Ataki and Soroca sat directly across the Dniester River from Podolia in Ukraine.",
       usFamilies: [
-        { name: "Harry Spitalnic (b. 1875) & Riva Fox", places: "Brooklyn & Los Angeles", detail: "Harry › Sam (1900–1962) & Freida Kraskow › Louis (b. 1927)" },
-        { name: "Isaac (Jack) Spitalnick (1882–1968) & Leah", places: "London, Montreal, Minneapolis & California", detail: "Moshe › Isaac (1882–1968)" }
+        { name: "Harry Spitalnic (b. 1875) & Riva Fox", places: "Brooklyn & Los Angeles", detail: "Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927)." },
+        { name: "Isaac (Jack) Spitalnick (1882–1968) & Leah", places: "London, Montreal, Minneapolis & California", detail: "Son of Moshe; lived in London before sailing to Canada in 1912 on the S.S. Virginian." }
       ],
       euroFamilies: [
         { name: "Bessarabian River Towns", places: "Ataki & Soroca, Moldova", detail: "Origin of the Spitalnic spelling variant along the Romanian/Moldovan border." }
