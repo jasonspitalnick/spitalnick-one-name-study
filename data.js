@@ -342,5 +342,21 @@ window.STUDY_DATA = {
         { name: "Warsaw, Otwock & Piotrków Trybunalski Families", places: "Central Poland", detail: "44 additional Polish Szpitalnik records documented across pre-war registers and Holocaust memorials." }
       ]
     }
+  ],
+  unplacedHistorical: [
+    {
+      name: "Morris Spitolnick / Spitalnick (1903–1984) & Eva Bloom (1907–1997)",
+      places: "Brooklyn, NY & Tampa / Port St. Lucie, FL",
+      detail: "Arrived 1923 from Russia (naturalized 1954 as Morris Spitalnick; wife Eva Bloom born Ostrow). Sons: Harold Spitolnick (1929–2019, USMC, m. Connie) and Harvey. Siblings included Joseph, Irving, and Jennie Zebof. Exact Russian town still being researched.",
+      townName: "Russia (town TBD)",
+      region: "U.S. Branch"
+    },
+    {
+      name: "Rubin Spitelnik (1860–1937) & Ida Daxe",
+      places: "Brooklyn, NY",
+      detail: "Arrived around 1882 from Russia (parents Meyer & Frieda). Sons: Morris (b. 1888), Isadore (b. 1890), Meyer (b. 1895), and Raphael/Ralph (1897–1970, m. Mattie Kahn). Exact Russian town unrecorded in pre-1906 U.S. files.",
+      townName: "Russia (town TBD)",
+      region: "U.S. Branch"
+    }
   ]
 };

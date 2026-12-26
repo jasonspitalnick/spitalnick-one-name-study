@@ -540,7 +540,7 @@
   <footer>
     <div class="wrap">
       <p>
-        <strong>Note on related names:</strong> This atlas covers Eastern European Jewish branches of <em>Spitalnick, Spitalnik, Shpitalnik, Szpitalnik, Spitulnik, Spitelnik,</em> and <em>Spitalnic</em>. Two related surnames are excluded to avoid false connections: <em>Spitalny</em>, a parallel name meaning "of the hospital" with a largely distinct footprint in Slovakia, Silesia, and parts of the Russian Empire (though a few families crossed between the two spellings in America), and the non-Jewish Czech surname <em>Špitálník</em>, which emigrated separately from Bohemia to Nebraska and Illinois.
+        <strong>Note on related names:</strong> This atlas covers Eastern European Jewish branches of <em>Spitalnick, Spitalnik, Shpitalnik, Szpitalnik, Spitulnik, Spitolnick, Spitelnik,</em> and <em>Spitalnic</em>. Two related surnames are excluded to avoid false connections: <em>Spitalny</em>, a parallel name meaning "of the hospital" with a largely distinct footprint in Slovakia, Silesia, and parts of the Russian Empire (though a few families crossed between the two spellings in America), and the non-Jewish Czech surname <em>Špitálník</em>, which emigrated separately from Bohemia to Nebraska and Illinois.
       </p>
       <p>
         To protect privacy, only confirmed deceased ancestors from public historical records are listed on this site.
@@ -548,7 +548,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=2"></script>
+  <script src="data.js?v=3"></script>
   <script>
     const NS = 'http://www.w3.org/2000/svg';
     const TOWNS = window.STUDY_DATA.towns;
@@ -777,6 +777,9 @@
       t.usFamilies.forEach(f => ALL_ANCESTORS.push({ ...f, townId: t.id, townName: t.name, region: t.region, mode: 'us' }));
       t.euroFamilies.forEach(f => ALL_ANCESTORS.push({ ...f, townId: t.id, townName: t.name, region: t.region, mode: 'euro' }));
     });
+    (window.STUDY_DATA.unplacedHistorical || []).forEach(u => {
+      ALL_ANCESTORS.push({ ...u, townId: '', mode: 'us' });
+    });
 
     function renderLookup() {
       const q = (document.getElementById('ancestor-search').value || '').trim().toLowerCase();
@@ -803,6 +806,7 @@
     }
 
     function jumpToAncestor(townId, mode) {
+      if (!townId) return;
       setLayer(mode);
       selectTown(townId);
       document.getElementById('atlas').scrollIntoView({ behavior: 'smooth' });
