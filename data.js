@@ -21,7 +21,7 @@ window.STUDY_DATA = {
       ],
       euroFamilies: [
         { name: "Elya Reuven (1864–1941) & Sara Esther Spitalnick (1870–1941)", places: "Petrikov, Belarus", detail: "Tailor in Petrikov; both murdered during the 1941 German occupation." },
-        { name: "Shmuylo (Samul) Shpitalnik (b. ~1880) & son Abram Samulovich (b. ~1907)", places: "Petrikov, Belarus › USSR / Connecticut", detail: "Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Son Abram Samulovich served as a colonel in WWII alongside brothers Liev and Evsey (sisters included Sonia); later descendants emigrated to Connecticut." },
+        { name: "Shmuylo (Samul) Shpitalnik (b. ~1880) & Chaya", places: "Petrikov, Belarus › USSR, Israel & Connecticut", detail: "Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Son Abram Samulovich (b. ~1907) served as a colonel in WWII alongside brothers Liev (b. 1908) and Evsey (d. Nov. 15, 1998, Haifa, Israel) and sister Sonia; Abram's descendants later emigrated to Connecticut." },
         { name: "Pinye (Pinchus) Spitalnick (1904–1989) & Ginda Sadovsky", places: "Petrikov › Malakhovka (Moscow)", detail: "Son of Elya Reuven; survived the war and lived outside Moscow." },
         { name: "Chinya Spitalnick Falkovich (1896–1986) & Chariva Uretskaya (b. ~1900)", places: "Petrikov › Kursk, Russia", detail: "Daughters of Elya Reuven; Chinya evacuated east in 1942." },
         { name: "Four 1834–1858 Petrikov Census Houses (90 records)", places: "Petrikov, Belarus", detail: "Households of Mordukh ben Meer (b. 1774), Gets ben Dovid (b. 1784), Shloma ben Shmoylo (b. 1794), and Iosel' ben Yuda / Girsh ben Khaim." }
@@ -334,10 +334,12 @@ window.STUDY_DATA = {
       usWeight: 0,
       euroWeight: 113,
       spellings: "Szpitalnik",
-      destinations: "Remained in Poland",
-      usStory: "Very few families from central Poland emigrated to the United States; this community is documented almost entirely in European and Holocaust archives.",
+      destinations: "Remained in Poland & Mandatory Palestine / Israel",
+      usStory: "Very few families from central Poland emigrated to the United States; one documented survivor, Ita Spitalnik Fridman (b. 1914 in Odrzywół), reached Mandatory Palestine and naturalized in 1945.",
       euroStory: "Large Polish Szpitalnik communities in Odrzywół, Łódź, Warsaw, and Piotrków Trybunalski remained in Poland until World War II and were devastated in the Holocaust.",
-      usFamilies: [],
+      usFamilies: [
+        { name: "Ita Spitalnik Fridman (b. 1914) & Icek Fridman (b. 1909)", places: "Odrzywół, Poland › Mandatory Palestine / Israel", detail: "Born 1914 in Odrzywół, Poland; naturalized in Mandatory Palestine on Nov. 20, 1945 (Israel State Archives file 0014a7g)." }
+      ],
       euroFamilies: [
         { name: "Fajwel Szpitalnik (b. 1810) & descendants", places: "Odrzywół & Przysucha, Poland", detail: "46 records spanning 1810–1939: Fajwel › Szmul (1838–1894) › Jankel Luzer (b. 1862)." },
         { name: "Szaul (b. 1889) & Frymet Ita Szpitalnik", places: "Łódź, Poland", detail: "30 records from Łódź Ghetto registers and Yad Vashem Pages of Testimony, including Moszek Icek (b. 1909) & Sura Chaja (b. 1910)." },
