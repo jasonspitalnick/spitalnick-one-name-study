@@ -21,7 +21,7 @@ window.STUDY_DATA = {
       ],
       euroFamilies: [
         { name: "Elya Reuven (1864–1941) & Sara Esther Spitalnick (1870–1941)", places: "Petrikov, Belarus", detail: "Tailor in Petrikov; both murdered during the 1941 German occupation." },
-        { name: "Shmuylo (Samul) Shpitalnik (b. ~1880) & son Abram Samulovich (b. ~1907)", places: "Petrikov, Belarus › USSR / Connecticut", detail: "Abram Samulovich served as a colonel in WWII alongside brothers Liev and Evsey (sisters included Sonia). Later descendants emigrated to Connecticut." },
+        { name: "Shmuylo (Samul) Shpitalnik (b. ~1880) & son Abram Samulovich (b. ~1907)", places: "Petrikov, Belarus › USSR / Connecticut", detail: "Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Son Abram Samulovich served as a colonel in WWII alongside brothers Liev and Evsey (sisters included Sonia); later descendants emigrated to Connecticut." },
         { name: "Pinye (Pinchus) Spitalnick (1904–1989) & Ginda Sadovsky", places: "Petrikov › Malakhovka (Moscow)", detail: "Son of Elya Reuven; survived the war and lived outside Moscow." },
         { name: "Chinya Spitalnick Falkovich (1896–1986) & Chariva Uretskaya (b. ~1900)", places: "Petrikov › Kursk, Russia", detail: "Daughters of Elya Reuven; Chinya evacuated east in 1942." },
         { name: "Four 1834–1858 Petrikov Census Houses (90 records)", places: "Petrikov, Belarus", detail: "Households of Mordukh ben Meer (b. 1774), Gets ben Dovid (b. 1784), Shloma ben Shmoylo (b. 1794), and Iosel' ben Yuda / Girsh ben Khaim." }
