@@ -105,11 +105,11 @@ window.STUDY_DATA = {
       euroWeight: 32,
       spellings: "Spitalnick, Spitulnik, Spetalnek",
       destinations: "Scranton, Rochester, Hornell, Los Angeles, Miami",
-      usStory: "Two large American branches trace back to Minsk and nearby Davydovka, including the upstate New York family that kept the spelling Spitulnik.",
+      usStory: "Two large American branches trace back to Minsk and nearby Davydovka — one in Scranton, Pennsylvania (Spitalnick) and one in Hornell and Rochester, New York (Spitulnik). Remarkably, the two branches later united in America when Ben Spitulnik of Hornell married Dorothy Spitalnick of Scranton.",
       euroStory: "Minsk sat at the geographic center of the Belarusian Spitalnick communities, with families documented in Minsk and nearby Pinsk.",
       usFamilies: [
-        { name: "Joseph R. Spitalnick (b. 1887) & Sara Chertok", places: "Scranton, Los Angeles & Miami", detail: "Arrived 1907 from Davydovka / Minsk on the S.S. Friesland." },
-        { name: "Frank Spitulnik (1886–1956) & Rose Cominsky", places: "Rochester & Hornell, NY", detail: "Settled in upstate New York; son Harry H. Spitulnik (1919–1971)." }
+        { name: "Joseph R. Spitalnick (b. 1887) & Sara Chertok", places: "Scranton, Los Angeles & Miami", detail: "Arrived 1907 from Davydovka / Minsk on the S.S. Friesland. Connected to the Hornell branch through Dorothy Spitalnick of Scranton." },
+        { name: "Frank Spitulnik (1886–1956) & Rose Cominsky", places: "Hornell & Rochester, NY", detail: "Settled in western New York; includes Harry H. Spitulnik (1919–1971) and Ben Spitulnik, who married Dorothy Spitalnick of Scranton, PA." }
       ],
       euroFamilies: [
         { name: "Minsk & Pinsk Archival Families", places: "Minsk & Pinsk, Belarus", detail: "Over 50 historical European records across Minsk and Pinsk who remained in Belarus." }
