@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Global Story of the Spitalnick Name</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --subtle: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --faint: #94a3b8;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --c-belarus: #0d9488;
+      --c-ukraine: #ea580c;
+      --c-lithuania: #6366f1;
+      --c-moldova: #d97706;
+      --c-poland: #64748b;
+      --c-river: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .narrow { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+    /* Minimal Top Bar */
+    nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 16px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 20px; font-size: 0.85rem; }
+    .nav-right a { color: var(--muted); font-weight: 500; }
+    .nav-right a:hover { color: var(--ink); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      text-align: left;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    .hero .lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+    .story-copy {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .story-copy h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .story-copy p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.62;
+    }
+
+    /* Interactive Map Workspace */
+    .atlas-band {
+      background: var(--subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0 48px;
+      margin-top: 24px;
+    }
+    .atlas-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .seg-btn.active {
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .atlas-grid { grid-template-columns: 1fr; } }
+
+    .map-shell {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .map-canvas {
+      background: #f8fafc;
+      cursor: grab;
+      touch-action: none;
+    }
+    .map-canvas:active { cursor: grabbing; }
+    .map-float-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+    .map-chip {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .map-chip:hover, .map-chip.active {
+      color: var(--ink);
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+    .map-float-zoom {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .zoom-icon {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .zoom-icon:hover { background: var(--subtle); }
+    .zoom-val {
+      font-size: 0.74rem;
+      color: var(--faint);
+      padding: 0 8px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hub-item { cursor: pointer; }
+    .hub-item:hover { opacity: 0.82; }
+
+    /* Sticky Modern Inspector */
+    .inspector {
+      position: sticky;
+      top: 74px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    @media (max-width: 960px) { .inspector { position: static; max-height: none; } }
+    .insp-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+    }
+    .insp-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 4px 0 6px;
+      line-height: 1.2;
+    }
+    .insp-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.5;
+    }
+    .insp-story {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .insp-list-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--faint);
+      margin-bottom: 8px;
+    }
+    .fam-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--subtle);
+      margin-bottom: 8px;
+    }
+    .fam-name { font-size: 0.86rem; font-weight: 600; color: var(--ink); }
+    .fam-place { font-size: 0.76rem; font-weight: 600; color: var(--accent); margin-top: 1px; }
+    .fam-detail { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+    /* Ancestor Lookup Section */
+    .section { padding: 56px 0; }
+    .section h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+    }
+    .section .sub {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .search-box:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .result-list { margin-top: 14px; }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 120ms ease;
+    }
+    .result-row:hover { background: var(--subtle); }
+    .result-name { font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+    .result-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .result-town {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: right;
+    }
+    .empty-cta {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: var(--subtle);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-dark:hover { background: #1e293b; text-decoration: none; }
+
+    /* Stayed Behind & Global Today */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    @media (max-width: 760px) { .split-grid { grid-template-columns: 1fr; } }
+    .info-block {
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--subtle);
+    }
+    .info-block h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 8px; }
+    .info-block p { font-size: 0.88rem; color: var(--muted); margin: 0; line-height: 1.62; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 56px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer p { margin: 0 0 10px; max-width: 820px; }
+
+    @media print {
+      nav, .no-print { display: none !important; }
+      .atlas-grid { grid-template-columns: 1fr; }
+      .inspector { position: static; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="no-print">
+    <div class="wrap nav-inner">
+      <div class="logo"><span class="logo-dot"></span>Spitalnick Surname Atlas</div>
+      <div class="nav-right">
+        <a href="#atlas">Map</a>
+        <a href="#lookup">Find an Ancestor</a>
+        <a href="#today">Today</a>
+        <a href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Family%20Origins">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO & STORY -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>The Global Story of the Spitalnick Name</h1>
+      <p class="lead">
+        Tracing one Eastern European Jewish surname from its nineteenth-century towns of origin to America, Israel, Argentina, and beyond.
+      </p>
+
+      <div class="story-copy">
+        <div>
+          <h3>What the name means</h3>
+          <p>
+            Derived from the Yiddish and Slavic word <em>shpitalnik</em> — someone who worked at or managed a Jewish community hospital or poorhouse — the name appeared across a tight north-to-south corridor from Lithuania through Belarus and Ukraine to Moldova.
+          </p>
+        </div>
+        <div>
+          <h3>Why spellings differ</h3>
+          <p>
+            In Europe, most families pronounced the name the same way, written <em>Shpitalnik</em> in Russian records and <em>Szpitalnik</em> in Polish. After immigrating, 1890s–1920s families dropped the opening <em>Sh</em> into <em>Spitalnick</em>, <em>Spitalnik</em>, <em>Spitulnik</em>, or <em>Spitalnic</em>, while post-1970s Soviet emigrants kept <em>Shpitalnik</em>.
+          </p>
+        </div>
+        <div>
+          <h3>How this was built</h3>
+          <p>
+            We gathered nearly 6,000 historical records — U.S. censuses (1900–1950), ship manifests, naturalization papers, draft cards, gravestones, obituaries, Eastern European tax lists, and Holocaust archives — to connect American families back to their exact European hometowns.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MAP -->
+  <section id="atlas" class="atlas-band">
+    <div class="wrap">
+      <div class="atlas-header no-print">
+        <div class="segmented">
+          <button id="layer-us" class="seg-btn active" onclick="setLayer('us')">Came to America</button>
+          <button id="layer-euro" class="seg-btn" onclick="setLayer('euro')">Stayed in Europe</button>
+          <button id="layer-all" class="seg-btn" onclick="setLayer('all')">All Towns</button>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background:var(--c-lithuania)"></span>Lithuania</span>
+          <span class="legend-item"><span class="dot" style="background:var(--c-belarus)"></span>Belarus</span>
+          <span class="legend-item"><span class="dot" style="background:var(--c-ukraine)"></span>Ukraine</span>
+          <span class="legend-item"><span class="dot" style="background:var(--c-moldova)"></span>Moldova</span>
+          <span class="legend-item"><span class="dot" style="background:var(--c-poland)"></span>Poland</span>
+        </div>
+      </div>
+
+      <div class="atlas-grid">
+        <!-- Map -->
+        <div class="map-shell">
+          <div class="map-float-top no-print" id="zoom-presets">
+            <button class="map-chip active" onclick="zoomPreset('full', this)">Full map</button>
+            <button class="map-chip" onclick="zoomPreset('north', this)">Lithuania &amp; Belarus</button>
+            <button class="map-chip" onclick="zoomPreset('pripyat', this)">Pripyat River</button>
+            <button class="map-chip" onclick="zoomPreset('south', this)">Ukraine &amp; Moldova</button>
+          </div>
+          <div id="map-canvas" class="map-canvas">
+            <svg id="map-svg" viewBox="0 0 680 510" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+          <div class="map-float-zoom no-print">
+            <button class="zoom-icon" onclick="zoomBy(1.33)" title="Zoom out">−</button>
+            <span class="zoom-val" id="zoom-readout">1.0×</span>
+            <button class="zoom-icon" onclick="zoomBy(0.75)" title="Zoom in">+</button>
+          </div>
+        </div>
+
+        <!-- Sticky Right-Hand Inspector -->
+        <aside id="inspector" class="inspector"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANCESTOR NAME LOOKUP -->
+  <section id="lookup" class="section">
+    <div class="narrow">
+      <h2>Search for any known Spitalnick ancestor</h2>
+      <p class="sub">Type a grandparent's or great-grandparent's name to see if they appear in our historical records. Click a result to jump to their hometown on the map.</p>
+
+      <input id="ancestor-search" class="search-box no-print" type="text" placeholder="Search by ancestor name (e.g., Oscar, Aaron, Pinye, Harry, Morris, Abe, Frank, Sam)…" oninput="renderLookup()" />
+
+      <div id="lookup-results" class="result-list"></div>
+
+      <div class="empty-cta">
+        <span>Don't see your ancestor listed? Knowing one grandparent's name and city is often enough to place your family.</span>
+        <a class="btn-dark" href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Family%20Origins">Email Jason Spitalnick</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THOSE WHO STAYED & GLOBAL TODAY -->
+  <section id="today" class="section" style="padding-top:0;">
+    <div class="wrap">
+      <h2>Beyond America</h2>
+      <p class="sub">The American immigrant branches are only part of the story.</p>
+      <div class="split-grid">
+        <div class="info-block">
+          <h3>Those who never left Europe</h3>
+          <p>
+            More than a thousand European records document families who never emigrated to the U.S. Imperial tax lists trace Spitalnick households in Širvintos back to 1748 and in Vilna and Petrikov back to 1774. Large Polish <em>Szpitalnik</em> communities in Odrzywół, Łódź, and Warsaw remained in Europe until World War II and were devastated in the Holocaust, while Belarusian and Ukrainian relatives either perished in 1941 or survived by evacuating east into Russia.
+          </p>
+        </div>
+        <div class="info-block">
+          <h3>Where the name lives today</h3>
+          <p>
+            A review of several hundred public social profiles shows where surviving branches have settled: roughly seven in ten live in the United States — centered in New York, Long Island, New Jersey, Florida, California, and Georgia — alongside established communities in Israel, Buenos Aires, London, Paris, Melbourne, and Canada.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        <strong>Note on related names:</strong> This atlas covers Eastern European Jewish branches of <em>Spitalnick, Spitalnik, Shpitalnik, Szpitalnik, Spitulnik, Spitelnik,</em> and <em>Spitalnic</em>. Two related surnames are excluded to avoid false connections: <em>Spitalny</em>, a parallel name meaning "of the hospital" with a largely distinct footprint in Slovakia, Silesia, and parts of the Russian Empire (though a few families crossed between the two spellings in America), and the non-Jewish Czech surname <em>Špitálník</em>, which emigrated separately from Bohemia to Nebraska and Illinois.
+      </p>
+      <p>
+        To protect privacy, only confirmed deceased ancestors from public historical records are listed on this site.
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    const TOWNS = window.STUDY_DATA.towns;
+    let layer = 'us';
+    let selectedId = 'petrikov';
+
+    const COLOR = {
+      belarus: 'var(--c-belarus)',
+      ukraine: 'var(--c-ukraine)',
+      lithuania: 'var(--c-lithuania)',
+      moldova: 'var(--c-moldova)',
+      poland: 'var(--c-poland)'
+    };
+
+    const FULL_VB = { x: 0, y: 0, w: 680, h: 510 };
+    let vb = { ...FULL_VB };
+
+    function el(tag, attrs) {
+      const n = document.createElementNS(NS, tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+      return n;
+    }
+    function proj(lat, lon) {
+      return [
+        Math.round((24 + ((lon - 19.6) / 16.4) * 632) * 10) / 10,
+        Math.round((28 + ((56.5 - lat) / 10.0) * 458) * 10) / 10
+      ];
+    }
+    function pathFrom(pts, close = true) {
+      return pts.map((p, i) => {
+        const [x, y] = proj(p[0], p[1]);
+        return (i === 0 ? 'M' : 'L') + x + ' ' + y;
+      }).join(' ') + (close ? ' Z' : '');
+    }
+
+    const POLYS = [
+      { name: 'POLAND', lx: 52.2, lo: 21.1, pts: [[54.4,19.6],[54.3,22.8],[53.2,23.8],[51.2,23.9],[49.2,22.8],[49.2,19.6]] },
+      { name: 'LITHUANIA', lx: 55.9, lo: 22.8, pts: [[56.1,21.1],[56.4,24.8],[55.7,26.6],[54.2,25.5],[53.9,23.5],[54.9,22.8],[55.3,21.0]] },
+      { name: 'BELARUS', lx: 54.1, lo: 30.8, pts: [[55.7,26.6],[56.1,28.8],[55.1,30.9],[53.5,32.7],[52.0,31.8],[51.4,29.5],[51.9,23.6],[53.9,23.5],[54.2,25.5]] },
+      { name: 'UKRAINE', lx: 50.6, lo: 33.1, pts: [[51.9,23.6],[51.4,29.5],[52.0,31.8],[51.2,35.8],[47.0,35.8],[46.6,31.8],[46.6,30.2],[47.8,29.6],[48.5,27.8],[48.2,24.5],[49.2,22.8]] },
+      { name: 'MOLDOVA', lx: 47.2, lo: 28.6, pts: [[48.5,27.0],[48.5,27.8],[47.8,29.6],[46.6,29.8],[46.6,27.6]] }
+    ];
+    const RIVERS = [
+      [[51.9,24.5],[52.1,26.1],[52.05,27.7],[52.12,28.5],[52.04,29.3],[51.8,29.5],[51.2,30.5]],
+      [[54.8,30.4],[53.1,30.2],[52.1,30.6],[51.2,30.5],[50.45,30.52],[49.4,32.1],[48.5,35.0]],
+      [[49.1,24.5],[48.5,27.2],[48.45,27.8],[47.5,29.1],[46.6,30.2]]
+    ];
+    const OFFSETS = {
+      polotsk: [13, 4, 'start'],
+      kovno: [-13, -12, 'end'],
+      sirvintos: [13, -8, 'start'],
+      vilna: [15, 7, 'start'],
+      grodno: [-13, 4, 'end'],
+      minsk: [20, -4, 'start'],
+      lyakhavichy: [-14, 12, 'end'],
+      turov: [-13, 15, 'end'],
+      petrikov: [0, -16, 'middle'],
+      narovlya: [13, 14, 'start'],
+      chepovichi: [-14, -6, 'end'],
+      sharovka: [-13, -4, 'end'],
+      terlytsia: [26, 8, 'start'],
+      kobelyaki: [0, -18, 'middle'],
+      bessarabia: [-16, 20, 'end'],
+      odrzywol: [13, 4, 'start']
+    };
+
+    function weightFor(t) {
+      if (layer === 'us') return t.usWeight;
+      if (layer === 'euro') return t.euroWeight;
+      return t.usWeight + t.euroWeight;
+    }
+    function zScale() { return FULL_VB.w / vb.w; }
+
+    function applyVB() {
+      const svg = document.getElementById('map-svg');
+      vb.w = Math.max(130, Math.min(FULL_VB.w, vb.w));
+      vb.h = vb.w * (FULL_VB.h / FULL_VB.w);
+      vb.x = Math.max(-40, Math.min(FULL_VB.w - vb.w + 40, vb.x));
+      vb.y = Math.max(-30, Math.min(FULL_VB.h - vb.h + 30, vb.y));
+      svg.setAttribute('viewBox', `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+      document.getElementById('zoom-readout').textContent = `${zScale().toFixed(1)}×`;
+      drawMap();
+    }
+
+    function zoomBy(factor) {
+      const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+      vb.w *= factor; vb.h *= factor;
+      vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2;
+      document.querySelectorAll('#zoom-presets .map-chip').forEach(b => b.classList.remove('active'));
+      applyVB();
+    }
+
+    function zoomPreset(key, btn) {
+      document.querySelectorAll('#zoom-presets .map-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (key === 'full') { vb = { ...FULL_VB }; }
+      else if (key === 'north') {
+        const [x1, y1] = proj(55.65, 22.8), [x2] = proj(52.5, 28.8);
+        vb.w = x2 - x1; vb.h = vb.w * (FULL_VB.h / FULL_VB.w); vb.x = x1; vb.y = y1;
+      } else if (key === 'pripyat') {
+        const [x1, y1] = proj(52.75, 27.1), [x2] = proj(51.4, 30.3);
+        vb.w = x2 - x1; vb.h = vb.w * (FULL_VB.h / FULL_VB.w); vb.x = x1; vb.y = y1;
+      } else if (key === 'south') {
+        const [x1, y1] = proj(51.5, 25.8), [x2] = proj(47.2, 35.4);
+        vb.w = x2 - x1; vb.h = vb.w * (FULL_VB.h / FULL_VB.w); vb.x = x1; vb.y = y1;
+      }
+      applyVB();
+    }
+
+    function setLayer(l) {
+      layer = l;
+      ['us', 'euro', 'all'].forEach(k => document.getElementById('layer-' + k).classList.toggle('active', k === l));
+      // Refresh BOTH the map AND the right-hand inspector so switching layers updates the shown families immediately!
+      selectTown(selectedId);
+    }
+
+    function drawMap() {
+      const svg = document.getElementById('map-svg');
+      svg.innerHTML = '';
+      const z = zScale();
+      const inv = 1 / Math.pow(z, 0.72);
+
+      POLYS.forEach(p => {
+        svg.appendChild(el('path', {
+          d: pathFrom(p.pts, true), fill: '#ffffff', stroke: '#e2e8f0', 'stroke-width': 1.2 * inv
+        }));
+        const [lx, ly] = proj(p.lx, p.lo);
+        const t = el('text', { x: lx, y: ly, 'text-anchor': 'middle', 'font-size': (10.5 * inv).toFixed(1), 'letter-spacing': (2 * inv).toFixed(1), 'font-weight': '600', fill: '#cbd5e1' });
+        t.textContent = p.name;
+        svg.appendChild(t);
+      });
+
+      RIVERS.forEach(r => {
+        svg.appendChild(el('path', { d: pathFrom(r, false), fill: 'none', stroke: 'var(--c-river)', 'stroke-width': 1.5 * inv, 'stroke-opacity': '0.55' }));
+      });
+
+      [{ n: 'Warsaw', lat: 52.23, lon: 21.01 }, { n: 'Kyiv', lat: 50.45, lon: 30.52 }].forEach(c => {
+        const [x, y] = proj(c.lat, c.lon);
+        const sq = 4 * inv;
+        svg.appendChild(el('rect', { x: x - sq/2, y: y - sq/2, width: sq, height: sq, rx: 1, fill: '#94a3b8' }));
+        const t = el('text', { x: x + 6 * inv, y: y + 3.5 * inv, 'font-size': (10.5 * inv).toFixed(1), fill: '#94a3b8' });
+        t.textContent = c.n;
+        svg.appendChild(t);
+      });
+
+      TOWNS.forEach(t => {
+        const w = weightFor(t);
+        if (!w) return;
+        const [x, y] = proj(t.lat, t.lon);
+        const r = Math.max(6.5, Math.min(24, 4.5 + Math.sqrt(w) * 1.2)) * inv;
+        const col = COLOR[t.regionKey];
+        const sel = t.id === selectedId;
+        const g = el('g', { class: 'hub-item' });
+        g.appendChild(el('circle', {
+          cx: x, cy: y, r, fill: col, 'fill-opacity': sel ? '0.38' : '0.18',
+          stroke: col, 'stroke-width': (sel ? 2.5 : 1.5) * inv
+        }));
+        g.appendChild(el('circle', { cx: x, cy: y, r: 3 * inv, fill: col }));
+
+        const hideAtFull = (z < 1.45) && ['sirvintos', 'turov', 'narovlya'].includes(t.id);
+        if (!hideAtFull) {
+          const [dx, dy, align] = OFFSETS[t.id] || [12, 4, 'start'];
+          const lbl = el('text', {
+            x: x + dx * inv, y: y + dy * inv, 'text-anchor': align,
+            'font-size': (11.5 * inv).toFixed(1),
+            'font-weight': sel ? '700' : '600', fill: '#0f172a'
+          });
+          lbl.textContent = t.name.split(' (')[0];
+          g.appendChild(lbl);
+        }
+        g.addEventListener('click', (e) => { e.stopPropagation(); selectTown(t.id); });
+        svg.appendChild(g);
+      });
+    }
+
+    function renderFamilyCards(list, label) {
+      if (!list || !list.length) return '';
+      return `
+        <div style="margin-top:14px;">
+          <div class="insp-list-label">${label}</div>
+          ${list.map(f => `
+            <div class="fam-item">
+              <div class="fam-name">${f.name}</div>
+              <div class="fam-place">${f.places}</div>
+              <div class="fam-detail">${f.detail}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectTown(id) {
+      selectedId = id;
+      drawMap();
+      const t = TOWNS.find(x => x.id === id);
+      if (!t) return;
+
+      const story = layer === 'euro' ? t.euroStory : t.usStory;
+      let listsHtml = '';
+      if (layer === 'us') {
+        listsHtml = renderFamilyCards(t.usFamilies, 'Families who came to America');
+        if (!t.usFamilies.length) {
+          listsHtml = '<p class="insp-story" style="font-style:italic;">No documented U.S. immigrant branch from this town — switch to "Stayed in Europe" to view its European families.</p>';
+        }
+      } else if (layer === 'euro') {
+        listsHtml = renderFamilyCards(t.euroFamilies, 'Families who stayed in Europe');
+      } else {
+        listsHtml = renderFamilyCards(t.usFamilies, 'Came to America') + renderFamilyCards(t.euroFamilies, 'Stayed in Europe');
+      }
+
+      document.getElementById('inspector').innerHTML = `
+        <div class="insp-kicker">${t.region}</div>
+        <div class="insp-title">${t.name}</div>
+        <div class="insp-meta">
+          ${layer !== 'euro' ? `<div><strong>U.S. destinations:</strong> ${t.destinations}</div>` : ''}
+          <div><strong>Spellings:</strong> ${t.spellings}</div>
+        </div>
+        <p class="insp-story">${story}</p>
+        ${listsHtml}
+      `;
+    }
+
+    // ==================== ANCESTOR-NAME-ONLY LOOKUP ====================
+    const ALL_ANCESTORS = [];
+    TOWNS.forEach(t => {
+      t.usFamilies.forEach(f => ALL_ANCESTORS.push({ ...f, townId: t.id, townName: t.name, region: t.region, mode: 'us' }));
+      t.euroFamilies.forEach(f => ALL_ANCESTORS.push({ ...f, townId: t.id, townName: t.name, region: t.region, mode: 'euro' }));
+    });
+
+    function renderLookup() {
+      const q = (document.getElementById('ancestor-search').value || '').trim().toLowerCase();
+      const box = document.getElementById('lookup-results');
+      if (!q) {
+        box.innerHTML = '';
+        return;
+      }
+
+      const matches = ALL_ANCESTORS.filter(a => (a.name + ' ' + a.detail).toLowerCase().includes(q));
+      if (!matches.length) {
+        box.innerHTML = '<p style="font-size:0.88rem;color:var(--muted);padding:8px 2px;">No ancestor with that name is listed yet.</p>';
+        return;
+      }
+      box.innerHTML = matches.map(a => `
+        <div class="result-row" onclick="jumpToAncestor('${a.townId}', '${a.mode}')">
+          <div>
+            <div class="result-name">${a.name}</div>
+            <div class="result-sub">${a.detail}</div>
+          </div>
+          <div class="result-town">${a.townName} · ${a.region}</div>
+        </div>
+      `).join('');
+    }
+
+    function jumpToAncestor(townId, mode) {
+      setLayer(mode);
+      selectTown(townId);
+      document.getElementById('atlas').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Pan & Zoom
+    (function() {
+      const frame = document.getElementById('map-canvas');
+      const svg = document.getElementById('map-svg');
+      let dragging = false, startPt = null, startVb = null;
+      frame.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) / rect.width;
+        const my = (e.clientY - rect.top) / rect.height;
+        const f = e.deltaY < 0 ? 0.85 : 1.18;
+        const nw = vb.w * f, nh = vb.h * f;
+        vb.x += (vb.w - nw) * mx; vb.y += (vb.h - nh) * my; vb.w = nw; vb.h = nh;
+        document.querySelectorAll('#zoom-presets .map-chip').forEach(b => b.classList.remove('active'));
+        applyVB();
+      }, { passive: false });
+      frame.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.hub-item')) return;
+        dragging = true; startPt = { x: e.clientX, y: e.clientY }; startVb = { ...vb };
+        frame.setPointerCapture(e.pointerId);
+      });
+      frame.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const rect = svg.getBoundingClientRect();
+        vb.x = startVb.x - ((e.clientX - startPt.x) / rect.width) * startVb.w;
+        vb.y = startVb.y - ((e.clientY - startPt.y) / rect.height) * startVb.h;
+        applyVB();
+      });
+      frame.addEventListener('pointerup', () => dragging = false);
+      frame.addEventListener('pointercancel', () => dragging = false);
+    })();
+
+    selectTown('petrikov');
+    renderLookup();
+  </script>
+</body>
+</html>
