@@ -313,12 +313,13 @@ window.STUDY_DATA = {
       usWeight: 60,
       euroWeight: 5,
       spellings: "Spitalnic, Spitalnick",
-      destinations: "Brooklyn, Minneapolis, Los Angeles",
-      usStory: "At the southern tip of the corridor along the Dniester River. Romanian spelling habits led one branch to drop the final 'k' to Spitalnic; another traveled via London and Montreal to Minneapolis.",
+      destinations: "Brooklyn, Minneapolis, Los Angeles, Melbourne",
+      usStory: "At the southern tip of the corridor along the Dniester River. Romanian spelling habits led two branches to drop the final 'k' to Spitalnic — one settling in New York and another emigrating from Soroca to Melbourne, Australia in 1938; a third traveled via London, Montreal, and Winnipeg to Minneapolis.",
       euroStory: "Ataki and Soroca sat directly across the Dniester River from Podolia in Ukraine.",
       usFamilies: [
         { name: "Harry Spitalnic (b. 1875) & Riva Fox", places: "Brooklyn, Yonkers & Los Angeles", detail: "Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927, m. Rae Lieberman); great-grandson Barry Allen Spitalnic (d. 2006)." },
-        { name: "Isaac (Jack) Spitalnick (1882–1968) & Leah", places: "London, Montreal, Minneapolis & California", detail: "Son of Moshe; lived in London before sailing to Canada in 1912 on the S.S. Virginian." }
+        { name: "Isaac (Jack) Spitalnick (1882–1968) & Leah", places: "London, Montreal, Winnipeg, Minneapolis & California", detail: "Son of Moshe; lived in London (daughter Mildred b. 1911) before sailing to Montreal in 1912 on the S.S. Virginian and living in Winnipeg (daughter Rose b. 1913) en route to Minneapolis." },
+        { name: "Alick (d. 1941) & Hana Spitalnic", places: "Soroca › Melbourne, Australia", detail: "Emigrated from Soroca, Bessarabia to Melbourne in 1938 on the Remo (with Beila Spitalnik, ~1864–1940); Hana naturalized in Victoria in 1944. Children: Sophie Lipp, Maurice (Morry), and Solomon (Sol) Spitalnic." }
       ],
       euroFamilies: [
         { name: "Bessarabian River Towns", places: "Ataki & Soroca, Moldova", detail: "Origin of the Spitalnic spelling variant along the Romanian/Moldovan border." }
@@ -361,6 +362,13 @@ window.STUDY_DATA = {
       detail: "Largest historical British Spitalnick clan (29 Mary Ann St & 17 Philip St, Cable St). Children: Israel/Ernest (b. ~1896, m. Annie Resnick), Mark/Max (b. 1899, m. Blumah Gersch), Sarah (b. ~1904, m. Isaac Pins/Pearce), Solomon (b. 1905, m. Leah Leibovitch), Simon (b. ~1908, m. Annie Schroot), Milly (b. 1911), and Judah (b. ~1914, m. Ray Clements). Exact Russian town unindexed in 1911–1921 UK censuses.",
       townName: "Russia (town TBD)",
       region: "UK Branch"
+    },
+    {
+      name: "Moises Spitalnik (1903–1976) & Ismael Spitalnik (1919–1999)",
+      places: "La Plata & Buenos Aires, Argentina",
+      detail: "Part of the Argentine Spitalnik community: Moises Spitalnik (b. Sept. 19, 1903 in Poland, son of Isaac Spitalnik & Sofia Zeltner, buried La Plata); Ismael Spitalnik (1919–1999, Buenos Aires tango bandoneonist and composer); early Buenos Aires burials include Juana (~1926–1933), Elias (d. 1968), and Meier (d. 1971).",
+      townName: "Poland / Eastern Europe (town TBD)",
+      region: "Argentina Branch"
     },
     {
       name: "Rubin Spitelnik (1860–1937) & Ida Daxe",
