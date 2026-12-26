@@ -150,7 +150,7 @@ window.STUDY_DATA = {
       usStory: "Near the historic border of Belarus and northeastern Poland (just north of Białystok), home to a Manhattan and Long Island Spitalnik branch.",
       euroStory: "Borderland communities bridging Lithuania, Belarus, and northeastern Poland around Białystok and Grodno.",
       usFamilies: [
-        { name: "Jacob Spitalnik (b. 1890) & Rose Sivek", places: "Manhattan, Bronx & Roslyn, NY", detail: "Son of Wolf; immigrated around 1905 from the Janów / Grodno / Białystok area (a sister emigrated to London) and owned a kosher delicatessen on the Upper East Side. After Rose Sivek's early death, he remarried Frances. Sons (all deceased): Reuben (who took the name Spencer), Irving (Roslyn, NY; m. Pearl Schargel), and Leonard (m. Marion Gilbert)." }
+        { name: "Jacob Spitalnik (1889–1975) & Rose Sivek (1890–1934)", places: "Manhattan, Bronx, New Rochelle & Roslyn, NY", detail: "Son of Chaim Wolf Spitalnik (b. ~1855) and Lime Korik (b. ~1855); immigrated around 1905 from the Janów / Grodno / Białystok area (a sister emigrated to London) and owned a kosher delicatessen on the Upper East Side. After Rose Sivek's early death, he remarried Frances. Sons (all deceased): Reuben (who took the name Spencer), Irving (Roslyn, NY; m. Pearl Schargel), and Leonard (m. Marion Gilbert)." }
       ],
       euroFamilies: [
         { name: "Grodno & Białystok Records", places: "Grodno / Białystok", detail: "Nineteenth- and early-twentieth-century families who remained in the borderlands." }
