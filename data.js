@@ -105,10 +105,11 @@ window.STUDY_DATA = {
       usWeight: 143,
       euroWeight: 32,
       spellings: "Spitalnick, Spitulnik, Spetalnek",
-      destinations: "Scranton, Rochester, Hornell, Los Angeles, Miami",
-      usStory: "Two large American branches trace back to Minsk and nearby Davydovka — one in Scranton, Pennsylvania (Spitalnick) and one in Hornell and Rochester, New York (Spitulnik). Remarkably, the two branches later united in America when Ben Spitulnik of Hornell married Dorothy Spitalnick of Scranton.",
+      destinations: "London, Scranton, Rochester, Hornell, Los Angeles, Miami",
+      usStory: "Three major emigrant branches trace back to Minsk and nearby Davydovka — one to London (St Marylebone), one to Scranton, Pennsylvania (Spitalnick), and one to Hornell and Rochester, New York (Spitulnik). Remarkably, the two American branches later united when Ben Spitulnik of Hornell married Dorothy Spitalnick of Scranton.",
       euroStory: "Minsk sat at the geographic center of the Belarusian Spitalnick communities, with families documented in Minsk and nearby Pinsk.",
       usFamilies: [
+        { name: "Aaron Harris Spitalnick (b. ~1881) & Sarah (b. 1882)", places: "St Marylebone, London, England", detail: "1911 and 1921 England censuses place eldest son Morris (b. 1900, m. Betsy Steinberg) as born in Minsk, Belarus; London-born children Samuel (1906), Sophia (1911), and Annie (1916)." },
         { name: "Joseph R. Spitalnick (b. 1887) & Sara Chertok", places: "Scranton, Los Angeles & Miami", detail: "Arrived 1907 from Davydovka / Minsk on the S.S. Friesland. Connected to the Hornell branch through Dorothy Spitalnick of Scranton." },
         { name: "Frank Spitulnik (1886–1956) & Rose Cominsky", places: "Hornell & Rochester, NY", detail: "Settled in western New York; includes Harry H. Spitulnik (1919–1971), Sol J. Spitulnik (father of Jerry E. Spitulnik & Susan Spitulnik Platt, d. 2020), and Ben Spitulnik, who married Dorothy Spitalnick of Scranton, PA." }
       ],
