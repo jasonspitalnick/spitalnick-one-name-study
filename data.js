@@ -354,6 +354,13 @@ window.STUDY_DATA = {
       region: "U.S. Branch"
     },
     {
+      name: "Morris (b. ~1853) › Jacob (b. ~1873) & Annie Spitalnick (b. ~1875)",
+      places: "St George in the East / Stepney, London, England",
+      detail: "Largest historical British Spitalnick clan (29 Mary Ann St & 17 Philip St, Cable St). Children: Israel/Ernest (b. ~1896, m. Annie Resnick), Mark/Max (b. 1899, m. Blumah Gersch), Sarah (b. ~1904, m. Isaac Pins/Pearce), Solomon (b. 1905, m. Leah Leibovitch), Simon (b. ~1908, m. Annie Schroot), Milly (b. 1911), and Judah (b. ~1914, m. Ray Clements). Exact Russian town unindexed in 1911–1921 UK censuses.",
+      townName: "Russia (town TBD)",
+      region: "UK Branch"
+    },
+    {
       name: "Rubin Spitelnik (1860–1937) & Ida Daxe",
       places: "Brooklyn, NY",
       detail: "Arrived around 1882 from Russia (parents Meyer & Frieda). Sons: Morris (b. 1888), Isadore (b. 1890), Meyer (b. 1895), and Raphael/Ralph (1897–1970, m. Mattie Kahn). Exact Russian town unrecorded in pre-1906 U.S. files.",
