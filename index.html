@@ -394,6 +394,36 @@
     .info-block h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 8px; }
     .info-block p { font-size: 0.88rem; color: var(--muted); margin: 0; line-height: 1.62; }
 
+    /* Petrikov Visual Tree */
+    .tree-shell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow-x: auto;
+    }
+    .tree-node { cursor: pointer; transition: opacity 140ms ease; }
+    .tree-node:hover { opacity: 0.85; }
+    .tree-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .tree-note strong { color: var(--ink); }
+    .tree-legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -417,6 +447,7 @@
       <div class="logo"><span class="logo-dot"></span>Spitalnick Surname Atlas</div>
       <div class="nav-right">
         <a href="#atlas">Map</a>
+        <a href="#petrikov-tree">Petrikov Tree</a>
         <a href="#lookup">Find an Ancestor</a>
         <a href="#today">Today</a>
         <a href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Family%20Origins">Contact</a>
@@ -494,6 +525,28 @@
 
         <!-- Sticky Right-Hand Inspector -->
         <aside id="inspector" class="inspector"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PETRIKOV VISUAL FAMILY TREE -->
+  <section id="petrikov-tree" class="section" style="padding-bottom:16px;">
+    <div class="wrap">
+      <h2>Case Study: The Petrikov Family Tree</h2>
+      <p class="sub">
+        A visual look at how one town's branches connect across Belarus, Russia, and New York — including confirmed historical lineages (solid lines) and probable Petrikov connections currently under research (dashed lines). Click any box for details.
+      </p>
+
+      <div class="tree-shell">
+        <div class="tree-legend">
+          <span><strong>───</strong> Confirmed historical link</span>
+          <span><strong>- - -</strong> Probable Petrikov connection (under research)</span>
+          <span>Only confirmed deceased ancestors are shown</span>
+        </div>
+        <svg id="petrikov-svg" viewBox="0 0 1040 470" style="width:100%;min-width:780px;height:auto;display:block;"></svg>
+        <div id="tree-note" class="tree-note">
+          <strong>Elya Reuven (1864–1941) &amp; Sara Esther (1870–1941):</strong> Tailor in Petrikov, listed as member #105 of the Petrikov Great Synagogue in 1924. Both were murdered during the 1941 German occupation.
+        </div>
       </div>
     </div>
   </section>
@@ -846,6 +899,99 @@
 
     selectTown('petrikov');
     renderLookup();
+
+    // ==================== PETRIKOV VISUAL FAMILY TREE ====================
+    (function drawPetrikovTree() {
+      const svg = document.getElementById('petrikov-svg');
+      if (!svg) return;
+
+      const NODES = [
+        // Row 1: 1774–1858 Imperial Tax Censuses (4 Houses)
+        { id: 'rev1', x: 160, y: 36, w: 195, h: 46, title: 'Mordukh ben Meer', sub: 'b. 1774 · 1834–58 Census', tone: 'slate', note: 'One of four Petrikov Shpitalnik households in imperial tax censuses (38 records; sons Dovid, Shender, Abram, Leyba).' },
+        { id: 'rev2', x: 385, y: 36, w: 195, h: 46, title: 'Gets ben Dovid', sub: 'b. 1784 · 1834–58 Census', tone: 'slate', note: 'Second Petrikov census house (30 records; sons Yankel, Aron, Abram, Iosel).' },
+        { id: 'rev3', x: 610, y: 36, w: 195, h: 46, title: 'Shloma ben Shmoylo', sub: 'b. 1794 · 1834–58 Census', tone: 'slate', note: 'Third Petrikov census house (13 records; sons Abram and Movsha).' },
+        { id: 'rev4', x: 835, y: 36, w: 195, h: 46, title: 'Iosel ben Yuda / Girsh', sub: '1834–58 Census House', tone: 'slate', note: 'Fourth Petrikov census house, linked to the Bregman family who later preserved Elya and Sara Esther\'s Yad Vashem testimonies.' },
+
+        // Row 2: 19th-Century Patriarchs
+        { id: 'elya', x: 430, y: 145, w: 280, h: 56, title: 'Elya Reuven & Sara Esther', sub: '1864–1941 · Petrikov Great Synagogue #105', tone: 'teal', note: 'Elya Reuven (Elya Abramovich) Spitalnick (1864–1941), tailor in Petrikov, and wife Sara Esther (1870–1941). Both were murdered in Petrikov in 1941.' },
+        { id: 'aaron', x: 855, y: 145, w: 250, h: 56, title: 'Aaron Spitalnik & Anna Lieberman', sub: '1870–1948 · Petrikov › Detroit / Bronx', tone: 'amber', note: 'Born May 1870 and married 1889 in Petrikov; arrived Dec. 1911 on the S.S. Kursk; buried in the Petrikower YMBA plot on Staten Island.' },
+
+        // Row 3: Next Generation
+        { id: 'shmuylo', x: 145, y: 270, w: 230, h: 56, title: 'Shmuylo (Samul) Shpitalnik', sub: 'b. ~1880 · Petrikov Synagogue 1924', tone: 'amber', note: 'Shmuylo Elyev Shpitalnik (age 44 in 1924) prayed alongside Elya at the Petrikov Great Synagogue — strong candidate older brother of Oscar.' },
+        { id: 'oscar', x: 390, y: 270, w: 215, h: 56, title: 'Oscar (Usher) & Eva Forman', sub: '1897–1990 · S.S. New Rochelle 1920', tone: 'teal', note: 'Sailed from Danzig on the S.S. New Rochelle, arriving in New York on Sept. 18, 1920. Married Eva Forman (1902–1991) in Brooklyn in 1923.' },
+        { id: 'pinye', x: 585, y: 270, w: 140, h: 56, title: 'Pinye (1904–89)', sub: 'Petrikov › Moscow', tone: 'teal', note: 'Pinye (Pinchus) Ilyevich Spitalnick married Ginda Sadovsky and lived in Malakhovka outside Moscow.' },
+        { id: 'sisters', x: 725, y: 270, w: 115, h: 56, title: 'Chinya & Chariva', sub: 'Kursk / Belarus', tone: 'teal', note: 'Chinya Spitalnick Falkovich (1896–1986) evacuated to Kursk in 1942; sister Chariva Spitalnick Uretskaya (b. ~1900).' },
+        { id: 'aaronkids', x: 895, y: 270, w: 195, h: 56, title: 'Helen Chalup & Mamie', sub: '1908–2006 · New York', tone: 'amber', note: 'Daughters of Aaron Spitalnik and Anna Lieberman of Petrikov.' },
+
+        // Row 4: Confirmed Deceased Grandchildren
+        { id: 'abram', x: 145, y: 390, w: 235, h: 54, title: 'Abram Samulovich (b. ~1907)', sub: 'WWII Colonel · Bros Liev & Evsey', tone: 'amber', note: 'Petrikov-born Soviet WWII colonel alongside brothers Liev (b. 1908) and Evsey and sister Sonia; later descendants moved to Connecticut.' },
+        { id: 'oscarkids', x: 430, y: 390, w: 300, h: 54, title: 'Irving · Ruth Cherry · Florence Silfen', sub: 'Confirmed deceased children of Oscar & Eva', tone: 'teal', note: 'The three children of Oscar (Usher) Spitalnick and Eva Forman in New York.' }
+      ];
+
+      const TONES = {
+        teal:  { fill: '#f0fdfa', stroke: '#0d9488', title: '#0f172a', sub: '#0f766e' },
+        amber: { fill: '#fffbeb', stroke: '#d97706', title: '#0f172a', sub: '#b45309' },
+        slate: { fill: '#f8fafc', stroke: '#94a3b8', title: '#0f172a', sub: '#64748b' }
+      };
+
+      const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+      function connect(aId, bId, dashed) {
+        const a = byId[aId], b = byId[bId];
+        const x1 = a.x, y1 = a.y + a.h / 2;
+        const x2 = b.x, y2 = b.y - b.h / 2;
+        const midY = (y1 + y2) / 2;
+        svg.appendChild(el('path', {
+          d: `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`,
+          fill: 'none',
+          stroke: dashed ? '#d97706' : '#0d9488',
+          'stroke-width': dashed ? '1.5' : '2',
+          'stroke-dasharray': dashed ? '5 4' : 'none',
+          'stroke-opacity': dashed ? '0.75' : '0.85'
+        }));
+      }
+
+      // Dashed bridge from 1834–58 census houses to Elya
+      ['rev1', 'rev2', 'rev3', 'rev4'].forEach(r => connect(r, 'elya', true));
+      // Dashed possible cousin link between Elya & Aaron
+      svg.appendChild(el('line', {
+        x1: byId.elya.x + byId.elya.w / 2, y1: byId.elya.y,
+        x2: byId.aaron.x - byId.aaron.w / 2, y2: byId.aaron.y,
+        stroke: '#d97706', 'stroke-width': '1.5', 'stroke-dasharray': '5 4'
+      }));
+      const cLbl = el('text', { x: 650, y: 138, 'text-anchor': 'middle', 'font-size': '11', fill: '#b45309' });
+      cLbl.textContent = 'Possible Petrikov cousins';
+      svg.appendChild(cLbl);
+
+      // Elya's confirmed & probable children
+      connect('elya', 'shmuylo', true);
+      connect('elya', 'oscar', false);
+      connect('elya', 'pinye', false);
+      connect('elya', 'sisters', false);
+      connect('aaron', 'aaronkids', false);
+      connect('shmuylo', 'abram', false);
+      connect('oscar', 'oscarkids', false);
+
+      // Draw nodes
+      NODES.forEach(n => {
+        const t = TONES[n.tone];
+        const g = el('g', { class: 'tree-node' });
+        g.appendChild(el('rect', {
+          x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 10,
+          fill: t.fill, stroke: t.stroke, 'stroke-width': '1.6'
+        }));
+        const t1 = el('text', { x: n.x, y: n.y - 4, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '700', fill: t.title });
+        t1.textContent = n.title;
+        g.appendChild(t1);
+        const t2 = el('text', { x: n.x, y: n.y + 13, 'text-anchor': 'middle', 'font-size': '11', fill: t.sub });
+        t2.textContent = n.sub;
+        g.appendChild(t2);
+        g.addEventListener('click', () => {
+          document.getElementById('tree-note').innerHTML = `<strong>${n.title}:</strong> ${n.note}`;
+        });
+        svg.appendChild(g);
+      });
+    })();
   </script>
 </body>
 </html>
