@@ -56,17 +56,17 @@
   </script>
   <style>
     :root {
-      --bg: #ffffff;
-      --subtle: #f8fafc;
-      --ink: #0f172a;
-      --muted: #475569;
-      --faint: #94a3b8;
-      --border: #e2e8f0;
-      --accent: #4f46e5;
-      --accent-soft: #eef2ff;
+      --bg: #fdfbf7;
+      --subtle: #f5f1e8;
+      --ink: #18181b;
+      --muted: #52525b;
+      --faint: #71717a;
+      --border: #e5dfd3;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
       --c-belarus: #0d9488;
       --c-ukraine: #ea580c;
-      --c-lithuania: #6366f1;
+      --c-lithuania: #4f46e5;
       --c-moldova: #d97706;
       --c-poland: #64748b;
       --c-river: #93c5fd;
@@ -80,6 +80,7 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
+    h1, h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; }
     a { color: var(--accent); text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
 
@@ -89,7 +90,7 @@
     /* Minimal Top Bar */
     nav {
       border-bottom: 1px solid var(--border);
-      background: rgba(255,255,255,0.88);
+      background: rgba(253,251,247,0.92);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -99,8 +100,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 58px;
-      gap: 16px;
+      flex-wrap: wrap;
+      min-height: 56px;
+      padding: 8px 0;
+      gap: 8px 16px;
     }
     .logo {
       font-weight: 700;
@@ -112,13 +115,33 @@
       gap: 8px;
     }
     .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-    .nav-right { display: flex; align-items: center; gap: 20px; font-size: 0.85rem; }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; font-size: 0.85rem; }
     .nav-right a { color: var(--muted); font-weight: 500; }
     .nav-right a:hover { color: var(--ink); text-decoration: none; }
+    .hero-search-wrap {
+      margin: 22px 0 28px;
+      max-width: 680px;
+    }
+    .hero-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center;
+      font-size: 0.8rem; color: var(--faint);
+    }
+    .hero-chip {
+      border: 1px solid var(--border); background: #ffffff; color: var(--muted);
+      border-radius: 999px; padding: 3px 10px; font-size: 0.78rem; cursor: pointer;
+    }
+    .hero-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .spencer-table {
+      width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem;
+    }
+    .spencer-table th, .spencer-table td {
+      text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+    }
+    .spencer-table th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); }
 
     /* Hero */
     .hero {
-      padding: 64px 0 40px;
+      padding: 44px 0 32px;
       text-align: left;
     }
     .hero h1 {
@@ -506,12 +529,26 @@
   </nav>
 
   <!-- HERO & STORY -->
-  <section class="hero">
+  <section id="lookup" class="hero">
     <div class="wrap">
-      <h1>The Global Story of the Spitalnick Name</h1>
+      <h1>Where did your Spitalnicks come from?</h1>
       <p class="lead">
-        Tracing one Eastern European Jewish surname from its nineteenth-century towns of origin to America, Israel, Argentina, and beyond.
+        Tracing one Eastern European Jewish surname — <em>Spitalnick, Spitalnik, Shpitalnik, Szpitalnik, Spitulnik, Spitalnic, Spetalnick, Spitelnik,</em> and branches that became <em>Spencer</em> or <em>Spital</em> — back to their nineteenth-century hometowns.
       </p>
+
+      <div class="hero-search-wrap no-print">
+        <label for="ancestor-search" style="display:block;font-size:0.82rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Search any ancestor, town, or spelling</label>
+        <input id="ancestor-search" class="search-box" type="text" placeholder="Try Oscar Spitalnick, Sophie Lipp, Spencer, Yonkers, Stepney…" oninput="renderLookup()" />
+        <div class="hero-chips">
+          <span>Try:</span>
+          <button class="hero-chip" type="button" onclick="quickSearch('Oscar Spitalnick')">Oscar Spitalnick</button>
+          <button class="hero-chip" type="button" onclick="quickSearch('Sophie Lipp')">Sophie Lipp</button>
+          <button class="hero-chip" type="button" onclick="quickSearch('Spencer')">Spencer</button>
+          <button class="hero-chip" type="button" onclick="quickSearch('Yonkers')">Yonkers</button>
+          <button class="hero-chip" type="button" onclick="quickSearch('Stepney')">Stepney</button>
+        </div>
+        <div id="lookup-results" class="result-list" style="margin-top:12px;"></div>
+      </div>
 
       <div class="story-copy">
         <div>
@@ -523,13 +560,13 @@
         <div>
           <h3>Why spellings differ</h3>
           <p>
-            In Europe, most families pronounced the name the same way, written <em>Shpitalnik</em> in Russian records and <em>Szpitalnik</em> in Polish. After immigrating, 1890s–1920s families dropped the opening <em>Sh</em> into <em>Spitalnick</em>, <em>Spitalnik</em>, <em>Spitulnik</em>, or <em>Spitalnic</em>, while post-1970s Soviet emigrants kept <em>Shpitalnik</em>.
+            In Europe, most families pronounced the name the same way, written <em>Shpitalnik</em> in Russian records and <em>Szpitalnik</em> in Polish. After immigrating, 1890s–1920s families often dropped the opening <em>Sh</em> into <em>Spitalnick</em>, <em>Spitalnik</em>, <em>Spitulnik</em>, or <em>Spitalnic</em>, while post-1970s Soviet emigrants kept <em>Shpitalnik</em>.
           </p>
         </div>
         <div>
           <h3>How this was built</h3>
           <p>
-            We gathered nearly 6,000 historical records — U.S. censuses (1900–1950), ship manifests, naturalization papers, draft cards, gravestones, obituaries, Eastern European tax lists, and Holocaust archives — to connect American families back to their exact European hometowns.
+            Compiled from thousands of historical records — U.S., UK, and Eastern European censuses, ship manifests, naturalization papers, vital records, gravestones, obituaries, and Holocaust archives — to connect modern branches back to their ancestral towns.
           </p>
         </div>
       </div>
@@ -604,16 +641,9 @@
     </div>
   </section>
 
-  <!-- ANCESTOR NAME LOOKUP -->
-  <section id="lookup" class="section">
+  <!-- CONTRIBUTE CALLOUT -->
+  <section class="section" style="padding-top:16px;padding-bottom:24px;">
     <div class="narrow">
-      <h2>Search for any known Spitalnick ancestor</h2>
-      <p class="sub">Type a grandparent's or great-grandparent's name to see if they appear in our historical records. Click a result to jump to their hometown on the map.</p>
-
-      <input id="ancestor-search" class="search-box no-print" type="text" placeholder="Search by ancestor name (e.g., Oscar, Aaron, Pinye, Harry, Morris, Abe, Frank, Sam)…" oninput="renderLookup()" />
-
-      <div id="lookup-results" class="result-list"></div>
-
       <div class="empty-cta">
         <span>Don't see your ancestor listed? Knowing one grandparent's name and city is often enough to place your family.</span>
         <a class="btn-dark" href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Family%20Origins">Email Jason Spitalnick</a>
@@ -641,10 +671,24 @@
         </div>
       </div>
       <div class="info-block" style="margin-top:20px;">
-        <h3>When Spitalnick became Spencer</h3>
+        <h3>When Spitalnick became Spencer (and Spital)</h3>
         <p>
-          One recurring surprise in the American records is how often unrelated Spitalnick, Spitalnik, and Spitelnik branches independently Americanized their surname to <strong>Spencer</strong> in the mid-twentieth century. Documented examples span at least four distinct Old-World lines: brothers Morry (1910–1992) and Lionel (1923–2020) Spencer of the Scranton / Minsk branch, Reuben ("Ruby") Spencer of the Manhattan / Janów branch, Paul Spencer of the Yonkers / Vilna branch, and Arnold (1924–1982) and Helene Spencer of Rubin Spitelnik's Brooklyn branch. If your family carries the surname Spencer with Eastern European Jewish roots, it may trace back to one of these lines.
+          One recurring surprise in twentieth-century records is how often separate Spitalnick, Spitalnik, and Spitelnik branches independently Americanized their surname to <strong>Spencer</strong> — while a major London branch legally shortened it to <strong>Spital</strong>.
         </p>
+        <div style="overflow-x:auto;">
+          <table class="spencer-table">
+            <thead>
+              <tr><th>Origin</th><th>Original Household</th><th>Adopted Name</th><th>Destination</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Minsk / Davydovka</td><td>Joseph R. Spitalnick &amp; Sara Chertok</td><td>Morry (1910–1992) &amp; Lionel P. Spencer (1923–2020)</td><td>Scranton, PA → CA &amp; FL</td></tr>
+              <tr><td>Janów / Grodno</td><td>Jacob Spitalnik &amp; Rose Sivek</td><td>Reuben ("Ruby") Spencer (b. 1914)</td><td>Manhattan, NY</td></tr>
+              <tr><td>Vilna (Vilnius)</td><td>Louis Spitalnik &amp; Molly</td><td>Paul Spencer</td><td>Yonkers, NY</td></tr>
+              <tr><td>Russia (town TBD)</td><td>Rubin Spitelnik → Ralph &amp; Mattie Kahn</td><td>Arnold (1924–1982) &amp; Helene Spencer</td><td>Brooklyn, NY &amp; CT</td></tr>
+              <tr><td>Russia (town TBD)</td><td>Jacob &amp; Annie Spitalnick (Stepney)</td><td>Simon (1908–1981) &amp; Judah/John Spital (1914–1985)</td><td>London, UK (1944 Gazette)</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -656,68 +700,100 @@
       <details style="border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--subtle);">
         <summary style="cursor:pointer;font-weight:600;font-size:0.92rem;color:var(--ink);">Full Text Index of Ancestral Towns &amp; Confirmed Deceased Branches</summary>
         <div style="margin-top:14px;font-size:0.86rem;color:var(--muted);line-height:1.6;">
-          <h3>Petrikov (Belarus) — Spitalnick, Spitalnik, Shpitalnik</h3><ul><li><strong>Oscar (Usher) Spitalnick (1897–1990) & Eva Forman (1902–1991)</strong> (Brooklyn, Bronx & Great Neck) — Son of Elya Reuven (1864–1941). Sailed from Danzig on the S.S. New Rochelle with sister Baila, arriving in New York on Sept. 18, 1920. Children: Irving, Ruth Spitalnick Cherry, and Florence Spitalnick Silfen.</li>
+          <h3>Petrikov (Belarus) — Spitalnick, Spitalnik, Shpitalnik</h3><ul>
+<li><strong>Oscar (Usher) Spitalnick (1897–1990) & Eva Forman (1902–1991)</strong> (Brooklyn, Bronx & Great Neck) — Son of Elya Reuven (1864–1941). Sailed from Danzig on the S.S. New Rochelle with sister Baila, arriving in New York on Sept. 18, 1920. Children: Irving, Ruth Spitalnick Cherry, and Florence Spitalnick Silfen.</li>
 <li><strong>Baila (Tante Beila) Spitalnick Goodman (~1890–1982) & Gedale Goodman (d. 1973)</strong> (Petrikov › Bronx, NY) — Daughter of Elya Reuven and older sister of Oscar. Arrived Sept. 18, 1920 on the S.S. New Rochelle with daughter Golde and brother Usher; buried in the Petrikower YMBA plot at United Hebrew Cemetery, Staten Island.</li>
 <li><strong>Aaron Spitalnik (1870–1948) & Anna Lieberman</strong> (Detroit & Bronx) — Born and married in Petrikov; arrived Dec. 1911 on the S.S. Kursk. Children include Helen Chalup (1908–2006) and Mamie Zaretsky.</li>
 <li><strong>Elya Reuven (1864–1941) & Sara Esther Spitalnick (1870–1941)</strong> (Petrikov, Belarus) — Tailor in Petrikov; both murdered during the 1941 German occupation.</li>
-<li><strong>Shmuylo (Samul) Shpitalnik (b. ~1880) & Chaya</strong> (Petrikov, Belarus › USSR, Israel & Connecticut) — Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Son Abram Samulovich (b. ~1907) served as a colonel in WWII alongside brothers Liev (b. 1908) and Evsey (d. Nov. 15, 1998, Haifa, Israel) and sister Sonia; Abram's descendants later emigrated to Connecticut.</li>
+<li><strong>Shmuylo (Samul) Shpitalnik (b. ~1880) & Chaya</strong> (Petrikov, Belarus › USSR, Israel & Connecticut) — Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Son Abram Samulovich (b. ~1907) served as a colonel in WWII alongside brothers Liev (b. 1908) and Evsey (m. Bunya; d. Nov. 15, 1998, Haifa; son Yefim 1946–2015, b. Uzbekistan, d. Israel) and sister Sonia; Abram's descendants later emigrated to Connecticut.</li>
 <li><strong>Pinye (Pinchus) Spitalnick (1904–1989) & Ginda Sadovsky</strong> (Petrikov › Malakhovka (Moscow)) — Son of Elya Reuven; survived the war and lived outside Moscow.</li>
 <li><strong>Chinya Spitalnick Falkovich (1896–1986) & Chariva Uretskaya (b. ~1900)</strong> (Petrikov › Kursk, Russia) — Daughters of Elya Reuven; Chinya evacuated east in 1942.</li>
-<li><strong>Four 1834–1858 Petrikov Census Houses (90 records)</strong> (Petrikov, Belarus) — Households of Mordukh ben Meer (b. 1774), Gets ben Dovid (b. 1784), Shloma ben Shmoylo (b. 1794), and Iosel' ben Yuda / Girsh ben Khaim.</li></ul>
-<h3>Terlytsia & Stepan (Ukraine) — Spitalnick, Spitalneck, Spitalnik</h3><ul><li><strong>Abraham Spitalnick (1875–1938) & Rebecca Rosenfeld</strong> (Hartford, Newark, Toms River & Delray Beach) — Son of Israel; naturalized in Rhode Island in 1898. Children: Nathan (1898–1972; children Alvin E. 1922–2005, Adele Slitt 1928–2010, Eleanor Rosenblatt 1930–2012), William (1900–2000), Bertha Baum (1902–2005), Edward (1904–1975; daughter Beverly Conley 1927–2001), and Ida Lazer.</li>
+<li><strong>Four 1834–1858 Petrikov Census Houses (90 records)</strong> (Petrikov, Belarus) — Households of Mordukh ben Meer (b. 1774), Gets ben Dovid (b. 1784), Shloma ben Shmoylo (b. 1794), and Iosel' ben Yuda / Girsh ben Khaim.</li>
+</ul>
+<h3>Terlytsia & Stepan (Ukraine) — Spitalnick, Spitalneck, Spitalnik</h3><ul>
+<li><strong>Abraham Spitalnick (1875–1938) & Rebecca Rosenfeld</strong> (Hartford, Newark, Toms River & Delray Beach) — Son of Israel; naturalized in Rhode Island in 1898. Children: Nathan (1898–1972; children Alvin E. 1922–2005, Adele Slitt 1928–2010, Eleanor Rosenblatt 1930–2012), William (1900–2000), Bertha Baum (1902–2005), Edward (1904–1975; daughter Beverly Conley 1927–2001), and Ida Lazer.</li>
 <li><strong>Harry Herschel Spitalneck (1883–1967) & Rose</strong> (Newark & Maplewood, NJ) — Brother of Abraham; naturalized in Newark in 1924. Children include Raymond (1912–1966, m. Evelyn Feins Hyman), Joseph, and Donald.</li>
 <li><strong>David Spitalnick (1877–1914) & Minnie</strong> (Newark, NJ) — Arrived Sept. 1901 on the S.S. Statendam to join brother Abraham. Children: Jacob, Bertha, and Rose.</li>
 <li><strong>Max Spitalnick (b. 1875) & Gussie Schneir</strong> (Brooklyn, Miami & Los Angeles) — Settled in Brooklyn; children include Charles (b. 1898; son Melvin R. 1923–2001, North Hollywood), Harry (1906–1979, m. Reba Liebman; daughter Claire Korman 1929–2004), Samuel, and Hyman J. (1916–1992, Miami).</li>
-<li><strong>William Spitalnick (b. 1865) & Betsey</strong> (Brooklyn, Bronx & Orange County, CA) — Son Sam (1898–1985, Orange County, CA) arrived Nov. 1902 on the S.S. Kroonland and married Elsie Kern; grandson Erwin 'Ed' Spitalnick (1920–2006, Fullerton, CA).</li>
-<li><strong>Israel & Yitzchak Spitalnick (19th century)</strong> (Terlytsia, Ukraine) — Fathers of the brothers who emigrated to Hartford and Newark around 1898–1904.</li></ul>
-<h3>Turov (Belarus) — Spitalnik, Spetalnick</h3><ul><li><strong>Jacob Spetalnick (1873–1940) & Genendel Friedman</strong> (Bronx, NY) — Son of Morris; arrived from Turov in 1922 on the S.S. George Washington.</li>
-<li><strong>Isidore Spitalnik (1878–1931) & Ella Ginsberg</strong> (Bronx, NY) — Son of Elias; buried in the Turover society plot at Mount Zion Cemetery in Queens.</li>
-<li><strong>Morris & Elias Spitalnik (19th century)</strong> (Turov, Belarus) — Parents of the Bronx immigrant branches from Turov.</li></ul>
-<h3>Narovlya & Mozyr (Belarus) — Shpitalnick, Spitalnick, Shpitalnik</h3><ul><li><strong>Abe Shpitalnick (1872–1949) & Beila (1875–1941)</strong> (Philadelphia, PA) — Abe arrived May 1908 on the S.S. Estonia; Beila arrived Oct. 1923 on the S.S. Zeeland. Children: Sol (d. 1956), Mary Kernitsky (1895–1961), Dora Samuels, and Meyer (d. 1962).</li>
+<li><strong>Israel & Yitzchak Spitalnick (19th century)</strong> (Terlytsia, Ukraine) — Fathers of the brothers who emigrated to Hartford and Newark around 1898–1904.</li>
+</ul>
+<h3>Turov (Belarus) — Spitalnik, Spetalnick</h3><ul>
+<li><strong>Jacob Spetalnick (1873–1940) & Genendel Friedman</strong> (Bronx, NY & Saskatchewan) — Son of Morris; arrived from Turov in 1922 on the S.S. George Washington. Son Ralph Spetalnick (1924–c.1974, Bronx → Regina, SK; m. Minnie).</li>
+<li><strong>Isidore Spitalnik (1878–1931) & Ella Ginsberg</strong> (Bronx, NY) — Son of Elias; buried in the Turover society plot at Mount Zion Cemetery in Queens. Daughter Fay Spitalnik (c.1904–1959, Bronx).</li>
+<li><strong>Morris & Elias Spitalnik (19th century)</strong> (Turov, Belarus) — Parents of the Bronx immigrant branches from Turov.</li>
+</ul>
+<h3>Narovlya & Mozyr (Belarus) — Shpitalnick, Spitalnick, Shpitalnik</h3><ul>
+<li><strong>Abe Shpitalnick (1872–1949) & Beila (1875–1941)</strong> (Philadelphia, PA) — Abe arrived May 1908 on the S.S. Estonia; Beila arrived Oct. 1923 on the S.S. Zeeland. Children: Sol (d. 1956), Mary Kernitsky (1895–1961), Dora Samuels, and Meyer (d. 1962).</li>
 <li><strong>Lev Shpitalnik & Basya Burstein</strong> (Mozyr › New York) — Daughter Roza Solomovich (1928–2006).</li>
 <li><strong>Boris Spitalnik (remained in Narovlya)</strong> (Narovlya, Belarus) — Son of Abe & Beila who remained behind in Narovlya when his mother emigrated in 1923.</li>
 <li><strong>Gita Shpitalnik (b. 1907) & children Yefim & Roza</strong> (Mozyr › Kabardino-Balkaria) — Evacuated east into southern Russia during World War II.</li>
-<li><strong>Kalinkovichi 1834–1858 Census Families</strong> (Kalinkovichi, Belarus) — 19th-century households of Yosel', Davyd, and Movsha Shpytal'nik.</li></ul>
-<h3>Minsk & Davydovka (Belarus) — Spitalnick, Spitulnik, Spetalnek</h3><ul><li><strong>Aaron Harris Spitalnick (b. ~1881) & Sarah (b. 1882)</strong> (St Marylebone, London, England) — 1911 and 1921 England censuses place eldest son Morris (b. 1900, m. Betsy Steinberg) as born in Minsk, Belarus; London-born children Samuel (1906), Sophia (1911), and Annie (1916).</li>
+<li><strong>Kalinkovichi 1834–1858 Census Families</strong> (Kalinkovichi, Belarus) — 19th-century households of Yosel', Davyd, and Movsha Shpytal'nik.</li>
+</ul>
+<h3>Minsk & Davydovka (Belarus) — Spitalnick, Spitulnik, Spetalnek</h3><ul>
+<li><strong>Aaron Harris Spitalnick (b. ~1881) & Sarah (b. 1882)</strong> (St Marylebone, London, England) — 1911 and 1921 England censuses place eldest son Morris (b. 1900, m. Betsy Steinberg) as born in Minsk, Belarus; London-born children Samuel (1906), Sophia (1911), and Annie (1916).</li>
 <li><strong>Joseph R. Spitalnick (b. 1887) & Sara Chertok</strong> (Scranton, Los Angeles & Miami) — Arrived 1907 from Davydovka / Minsk on the S.S. Friesland. Connected to the Hornell branch through Dorothy Spitalnick of Scranton.</li>
 <li><strong>Frank Spitulnik (1886–1956) & Rose Cominsky</strong> (Hornell & Rochester, NY) — Settled in western New York; includes Harry H. Spitulnik (1919–1971), Sol J. Spitulnik (father of Jerry E. Spitulnik & Susan Spitulnik Platt, d. 2020), and Ben Spitulnik, who married Dorothy Spitalnick of Scranton, PA.</li>
-<li><strong>Minsk & Pinsk Archival Families</strong> (Minsk & Pinsk, Belarus) — Over 50 historical European records across Minsk and Pinsk who remained in Belarus.</li></ul>
-<h3>Lyakhavichy (Belarus) — Spitalnik, Spitalnick</h3><ul><li><strong>Israel Spitalnik (1886–1928) & Pauline Bushel</strong> (Brooklyn & Miami) — Israel (1886–1928) › Moses 'Moe' B. Spitalnik (b. 1908) & Hannah Litt</li>
-<li><strong>Lechowich 19th-Century Households</strong> (Lyakhavichy, Belarus) — Ancestral town of Israel Spitalnik prior to emigration.</li></ul>
-<h3>Grodno & Janów (Belarus) — Spitalnik, Szpitalnik</h3><ul><li><strong>Jacob Spitalnik (1889–1975) & Rose Sivek (1890–1934)</strong> (Manhattan, Bronx, New Rochelle & Roslyn, NY) — Son of Chaim Wolf Spitalnik (b. ~1855) and Lime Korik (b. ~1855); immigrated around 1905 from the Janów / Grodno / Białystok area (a sister emigrated to London) and owned a kosher delicatessen on the Upper East Side. After Rose Sivek's early death, he remarried Frances. Sons (all deceased): Reuben (who took the name Spencer), Irving (Roslyn, NY; m. Pearl Schargel), and Leonard (m. Marion Gilbert).</li>
-<li><strong>Grodno & Białystok Records</strong> (Grodno / Białystok) — Nineteenth- and early-twentieth-century families who remained in the borderlands.</li></ul>
-<h3>Polotsk (Belarus) — Spitalnick, Spitalny</h3><ul><li><strong>Joseph Spitalnick (b. 1893) & Rose Giskin</strong> (New York, NY) — Arrived 1914 from Polotsk on the S.S. Amerika under the spelling Hersch Spitalny.</li>
-<li><strong>Polotsk & Vitebsk Records</strong> (Polotsk, Belarus) — Northern Belarusian families recorded in Vitebsk Governorate archives.</li></ul>
-<h3>Kovno (Kaunas) (Lithuania) — Spitalnick, Spitalneck, Spitalnik</h3><ul><li><strong>Joseph Spitalnick (b. 1877) & Rose Katz</strong> (Bronx & Manhattan) — Arrived 1904 from Kovno on the S.S. New York.</li>
-<li><strong>Harry Spitalneck (b. 1892) & Dora Crystal</strong> (Brooklyn & Bronx) — Son of Shepsen & Hanna Cohen; son Morris Spitalnick (1918–2011) married Ruth Strumwasser.</li>
-<li><strong>Kovno Interwar & Holocaust Families</strong> (Kaunas, Lithuania) — 42 European records under Shpitalnik and Spitalnikas in Lithuanian civil and wartime archives.</li></ul>
-<h3>Širvintos & Bagaslaviškis (Lithuania) — Spitalnik, Shpitalnik, Spitalnick</h3><ul><li><strong>Solomon Spitalnik (b. 1889) & Anna Freed</strong> (Brooklyn, NY) — Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric.</li>
+<li><strong>Minsk & Pinsk Archival Families</strong> (Minsk & Pinsk, Belarus) — Over 50 historical European records across Minsk and Pinsk who remained in Belarus.</li>
+</ul>
+<h3>Lyakhavichy (Belarus) — Spitalnik, Spitalnick</h3><ul>
+<li><strong>Israel Spitalnik (1883/1886–1928) & Pauline Bushel</strong> (Brooklyn & Miami) — 1914 petition gives Yanovo, Russia (born Dec. 25, 1883; also associated with Lyakhavichy/Lechowich). Children: Moses 'Moe' B. Spitalnik (1907–1978, NY → FL; m. Hannah Litt), Miriam Spitalnik Hilk (1909–1992, NY), and Florence Spitalnik Roberts (1917–2006, NY → VA).</li>
+<li><strong>Lechowich 19th-Century Households</strong> (Lyakhavichy, Belarus) — Ancestral town of Israel Spitalnik prior to emigration.</li>
+</ul>
+<h3>Grodno & Janów (Belarus) — Spitalnik, Szpitalnik</h3><ul>
+<li><strong>Jacob Spitalnik (1889–1975) & Rose Sivek (1890–1934)</strong> (Manhattan, Bronx, New Rochelle & Roslyn, NY) — Son of Chaim Wolf Spitalnik (b. ~1855) and Lime Korik (b. ~1855); immigrated around 1905 from the Janów / Grodno / Białystok area (a sister emigrated to London) and owned a kosher delicatessen on the Upper East Side. After Rose Sivek's early death, he remarried Frances. Sons (all deceased): Reuben (who took the name Spencer), Irving (Roslyn, NY; m. Pearl Schargel), and Leonard (m. Marion Gilbert).</li>
+<li><strong>Grodno & Białystok Records</strong> (Grodno / Białystok) — Nineteenth- and early-twentieth-century families who remained in the borderlands.</li>
+</ul>
+<h3>Polotsk (Belarus) — Spitalnick, Spitalny</h3><ul>
+<li><strong>Joseph Spitalnick (b. 1893) & Rose Giskin</strong> (Bronx, NY & Florida) — Arrived 1914 from Polotsk on the S.S. Amerika under the spelling Hersch Spitalny. Sons: Alexander (1921–1944; daughter Carole 1943–1948) and Samuel (1923–2008, Bronx → FL; son Morey 1955–1979).</li>
+<li><strong>Polotsk & Vitebsk Records</strong> (Polotsk, Belarus) — Northern Belarusian families recorded in Vitebsk Governorate archives.</li>
+</ul>
+<h3>Kovno (Kaunas) (Lithuania) — Spitalnick, Spitalneck, Spitalnik</h3><ul>
+<li><strong>Joseph Spitalnick (b. 1877) & Rose Katz</strong> (Bronx & Manhattan) — Arrived 1904 from Kovno on the S.S. New York.</li>
+<li><strong>Harry Spitalneck (b. 1892) & Dora Crystal</strong> (Brooklyn & Bronx) — Son of Shepsen & Hanna Cohen; son Morris Samuel Spitalnick (1917–2011) married Ruth Strumwasser.</li>
+<li><strong>Kovno Interwar & Holocaust Families</strong> (Kaunas, Lithuania) — 42 European records under Shpitalnik and Spitalnikas in Lithuanian civil and wartime archives.</li>
+</ul>
+<h3>Širvintos & Bagaslaviškis (Lithuania) — Spitalnik, Shpitalnik, Spitalnick</h3><ul>
+<li><strong>Solomon Spitalnik (b. 1889) & Anna Freed</strong> (Brooklyn & Rochester, NY) — Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric. Daughter Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY); granddaughter Joellen Albert-Smithe Goldman (c. 1950–2019, Penfield, NY).</li>
 <li><strong>Movsha Vulfowicz Shpitalnik (b. 1748) & descendants</strong> (Bagaslaviškis / Širvintos) — 36 archival records spanning 1748–1915, including son Borukh Vulf (b. 1803).</li>
-<li><strong>Pinkhos Shpitalnik (b. 1824) & descendants</strong> (Širvintos / Musninkai) — 35 archival records spanning 1828–1911, including sons Isroel (b. 1859), Aizik (b. 1862), and Zelman (b. 1866).</li></ul>
-<h3>Vilna (Vilnius) (Lithuania) — Spitalnik, Spetalnick, Shpitalnik</h3><ul><li><strong>Louis Spitalnik (b. 1890) & Molly</strong> (Yonkers, NY) — Born in Vilna; settled in Yonkers.</li>
-<li><strong>Hyman Spetalnick (1893–1974) & Sarah Kitt</strong> (Brooklyn & Kingston, NY) — Born in Vilna; sons Max, William & Herbert.</li>
+<li><strong>Pinkhos Shpitalnik (b. 1824) & descendants</strong> (Širvintos / Musninkai) — 35 archival records spanning 1828–1911, including sons Isroel (b. 1859), Aizik (b. 1862), and Zelman (b. 1866).</li>
+</ul>
+<h3>Vilna (Vilnius) (Lithuania) — Spitalnik, Spetalnick, Shpitalnik</h3><ul>
+<li><strong>Louis Spitalnik (b. 1890) & Molly</strong> (Yonkers, NY & Florida) — Born in Vilna; settled in Yonkers. Children: Philip (1908–1989, NY → FL; daughter Cherie Spitalnik Becker 1936–1999), Jack (1912–1987, NY; son Jeffrey 1939–2009), and Ida Spitalnik Goldstein (1914–2008, NY → FL); son Paul adopted the surname Spencer.</li>
+<li><strong>Hyman Spetalnick (1893–1974) & Sarah Kitt</strong> (Brooklyn, Kingston, Arizona & Florida) — Born in Vilna; sons Max/Mack Spetalnik (1914–1996, NY), William Spetalnick (1918–2005, NY → AZ), and Herbert Spetalnik (1924–1993, NY → FL).</li>
 <li><strong>Kivel ben Eliash Shpitalnik (b. 1774) & descendants</strong> (Vilna, Lithuania) — Early tax-list lineage documented from 1774 through 1892.</li>
-<li><strong>Movsha (son of Mortkhel) & Meyer (b. 1861) lines</strong> (Vilna, Lithuania) — Over 70 combined records across Lithuanian revision, military, and passport archives (1822–1925).</li></ul>
-<h3>Chepovichi & Kyiv (Ukraine) — Spitalnick, Shpitalnik, Shpitalnick</h3><ul><li><strong>William Spitalnick (1864–1938) & Bluma</strong> (New York & Saddle Brook, NJ) — Son of Yitzchak; settled in New York and New Jersey.</li>
-<li><strong>Joseph Spitalnick (b. 1889) & Tillie Radus</strong> (Bronx, NY) — Arrived Nov. 1902 from Kyiv on the S.S. Kroonland.</li>
+<li><strong>Movsha (son of Mortkhel) & Meyer (b. 1861) lines</strong> (Vilna, Lithuania) — Over 70 combined records across Lithuanian revision, military, and passport archives (1822–1925).</li>
+</ul>
+<h3>Chepovichi & Kyiv (Ukraine) — Spitalnick, Shpitalnik, Shpitalnick</h3><ul>
+<li><strong>William Spitalnick (c.1864–1938) & Bluma Rackitty</strong> (New York, New Jersey & California) — Settled in New York and New Jersey (deed 143, Riverside Cemetery). Son Samuel 'Sam' Spitalnick (1898–1985, NY → Orange County, CA; m. Elsie Kern; son Erwin 'Ed' 1920–2006, Fullerton, CA). Probable older son Joseph Spitalnick (b. 1889, arr. Nov. 1902 from Kyiv on S.S. Kroonland; m. Tillie Radus; daughter Ruth Spitalnick Wolfson 1912–2006).</li>
 <li><strong>Yontl (1916–1994) & Yakov (1920–2005) Shpitalnik</strong> (Brooklyn, NY) — Sons of Peyse & Reyzl Kofman of Chepovichi.</li>
-<li><strong>Kyiv, Boguslav & Kharkov Soviet-Era Families</strong> (Ukraine) — Over 30 European and wartime records of families who remained in Ukraine.</li></ul>
-<h3>Kobelyaki (Ukraine) — Spetalnick, Spitalnick</h3><ul><li><strong>David Spetalnick (1875–1930) & Mary Balachorery</strong> (Philadelphia & Atlantic City) — Sailed from Hamburg in May 1904 on the S.S. Pretoria; sons Hiam (b. 1906) and Joseph (b. 1911).</li>
-<li><strong>Kobelyaki 19th-Century Records</strong> (Kobelyaki, Poltava) — Home town of David Spetalnick prior to his 1904 departure.</li></ul>
-<h3>Sharovka (Ukraine) — Spitalnik, Spitalnick</h3><ul><li><strong>Aaron Spitalnik (1881–1952) & Lena</strong> (Chicago & Bronx) — Son of Morris & Lena Maranz; arrived March 1910 in Galveston, Texas on the S.S. Chemnitz.</li>
-<li><strong>Morris & Lena Maranz Spitalnik</strong> (Sharovka, Podolia) — Parents of Aaron Spitalnik in Podolia.</li></ul>
-<h3>Ataki & Soroca (Moldova (Bessarabia)) — Spitalnic, Spitalnick</h3><ul><li><strong>Harry Spitalnic (b. 1875) & Riva Fox</strong> (Brooklyn, Yonkers & Los Angeles) — Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927, m. Rae Lieberman); great-grandson Barry Allen Spitalnic (d. 2006).</li>
-<li><strong>Isaac (Jack) Spitalnick (1882–1968) & Leah</strong> (London, Montreal, Winnipeg, Minneapolis & California) — Son of Moshe; lived in London (daughter Mildred b. 1911) before sailing to Montreal in 1912 on the S.S. Virginian and living in Winnipeg (daughter Rose b. 1913) en route to Minneapolis.</li>
-<li><strong>Alick (d. 1941) & Hana Spitalnic</strong> (Soroca › Melbourne, Australia) — Emigrated from Soroca, Bessarabia to Melbourne in 1938 on the Remo (with Beila Spitalnik, ~1864–1940); Hana naturalized in Victoria in 1944. Children: Sophie Lipp, Maurice (Morry), and Solomon (Sol) Spitalnic.</li>
-<li><strong>Bessarabian River Towns</strong> (Ataki & Soroca, Moldova) — Origin of the Spitalnic spelling variant along the Romanian/Moldovan border.</li></ul>
-<h3>Odrzywół & Łódź (Poland) — Szpitalnik</h3><ul><li><strong>Ita Spitalnik Fridman (b. 1914) & Icek Fridman (b. 1909)</strong> (Odrzywół, Poland › Mandatory Palestine / Israel) — Born 1914 in Odrzywół, Poland; naturalized in Mandatory Palestine on Nov. 20, 1945 (Israel State Archives file 0014a7g).</li>
+<li><strong>Kyiv, Boguslav & Kharkov Soviet-Era Families</strong> (Ukraine) — Over 30 European and wartime records of families who remained in Ukraine.</li>
+</ul>
+<h3>Kobelyaki (Ukraine) — Spetalnick, Spitalnick</h3><ul>
+<li><strong>David Spetalnick (1875–1930) & Mary Balachorery</strong> (Philadelphia, Atlantic City & Florida) — Sailed from Hamburg in May 1904 on the S.S. Pretoria. Sons: Theodore H. Spitalnick (1906–1939, PA → NJ; son David A. Spitalnick 1935/36–2019, Atlantic City) and Joseph Spitalnick (1911–1984, NJ → FL).</li>
+<li><strong>Kobelyaki 19th-Century Records</strong> (Kobelyaki, Poltava) — Home town of David Spetalnick prior to his 1904 departure.</li>
+</ul>
+<h3>Sharovka (Ukraine) — Spitalnik, Spitalnick</h3><ul>
+<li><strong>Aaron Spitalnik (1881–1952) & Lena</strong> (Chicago & Bronx) — Son of Morris & Lena Maranz; arrived March 1910 in Galveston, Texas on the S.S. Chemnitz. Son Louis Phillip Spitalnik (1912–1974, Chicago → NY).</li>
+<li><strong>Morris & Lena Maranz Spitalnik</strong> (Sharovka, Podolia) — Parents of Aaron Spitalnik in Podolia.</li>
+</ul>
+<h3>Ataki & Soroca (Moldova (Bessarabia)) — Spitalnic, Spitalnick</h3><ul>
+<li><strong>Harry Spitalnic (b. 1875) & Riva Fox</strong> (Brooklyn, Yonkers & Los Angeles) — Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927, m. Rae Lieberman); great-grandson Barry Allen Spitalnic (d. 2006).</li>
+<li><strong>Isaac (Jack) Spitalnick (1882–1968) & Leah</strong> (London, Montreal, Winnipeg, Minneapolis & California) — Son of Moshe; lived in London before sailing to Montreal in 1912 on the S.S. Virginian and living in Winnipeg en route to Minneapolis. Daughters: Mildred Spitalnick Kapel (1911–2010, London → Fargo → CA), Rose Spitalnick Stillman (1913–1979, Winnipeg → MN), and Sarah (1915–1915).</li>
+<li><strong>Alick (d. 1941) & Hana Spitalnic</strong> (Soroca › Melbourne, Australia) — Hana arrived in Melbourne in Sept. 1938 aboard the Remo with four children from Soroca, Bessarabia to join her husband; naturalized in Victoria in 1944. Children include Sophie Spitalnic Lipp (1926–2023; son Dr. Jeffrey Lipp 1951–1997), Maurice (Morry) Spitalnic (1928–2017), and Solomon (Sol) Spitalnic (1932–2016).</li>
+<li><strong>Bessarabian River Towns</strong> (Ataki & Soroca, Moldova) — Origin of the Spitalnic spelling variant along the Romanian/Moldovan border.</li>
+</ul>
+<h3>Odrzywół & Łódź (Poland) — Szpitalnik</h3><ul>
+<li><strong>Ita Spitalnik Fridman (b. 1914) & Icek Fridman (b. 1909)</strong> (Odrzywół, Poland › Mandatory Palestine / Israel) — Ita (born 1914 in Odrzywół, Poland) is named as wife on Icek Fridman's Mandatory Palestine naturalization file dated Nov. 20, 1945 (Israel State Archives file 0014a7g).</li>
 <li><strong>Fajwel Szpitalnik (b. 1810) & descendants</strong> (Odrzywół & Przysucha, Poland) — 46 records spanning 1810–1939: Fajwel › Szmul (1838–1894) › Jankel Luzer (b. 1862).</li>
 <li><strong>Szaul (b. 1889) & Frymet Ita Szpitalnik</strong> (Łódź, Poland) — 30 records from Łódź Ghetto registers and Yad Vashem Pages of Testimony, including Moszek Icek (b. 1909) & Sura Chaja (b. 1910).</li>
-<li><strong>Warsaw, Otwock & Piotrków Trybunalski Families</strong> (Central Poland) — 44 additional Polish Szpitalnik records documented across pre-war registers and Holocaust memorials.</li></ul>
-<h3>Additional Documented Diaspora Branches</h3><ul><li><strong>Morris Spitolnick / Spitalnick (1903–1984) & Eva Bloom (1907–1997)</strong> (Brooklyn, NY & Tampa / Port St. Lucie, FL) — Arrived 1923 from Russia (naturalized 1954 as Morris Spitalnick; wife Eva Bloom born Ostrow). Sons: Harold Spitolnick (1929–2019, USMC, m. Connie) and Harvey. Siblings included Joseph, Irving, and Jennie Zebof. Exact Russian town still being researched.</li>
-<li><strong>Morris (b. ~1853) › Jacob (b. ~1873) & Annie Spitalnick (b. ~1875)</strong> (St George in the East / Stepney, London, England) — Largest historical British Spitalnick clan (29 Mary Ann St & 17 Philip St, Cable St). Children: Israel/Ernest (b. ~1896, m. Annie Resnick), Mark/Max (b. 1899, m. Blumah Gersch), Sarah (b. ~1904, m. Isaac Pins/Pearce), Solomon (b. 1905, m. Leah Leibovitch), Simon (b. ~1908, m. Annie Schroot), Milly (b. 1911), and Judah (b. ~1914, m. Ray Clements). Exact Russian town unindexed in 1911–1921 UK censuses.</li>
+<li><strong>Warsaw, Otwock & Piotrków Trybunalski Families</strong> (Central Poland) — 44 additional Polish Szpitalnik records documented across pre-war registers and Holocaust memorials.</li>
+</ul>
+<h3>Additional Documented Branches (Old-World Town TBD)</h3><ul>
+<li><strong>Morris Spitolnick / Spitalnick (1903–1984) & Eva Bloom (1907–1997)</strong> (Brooklyn, NY & Tampa / Port St. Lucie, FL) — Arrived 1923 from Russia (naturalized 1954 as Morris Spitalnick; wife Eva Bloom born Ostrow). Sons: Harold Spitolnick (1929–2019, USMC, m. Connie) and Harvey. Siblings included Joseph, Irving, and Jennie Zebof. Exact Russian town still being researched.</li>
+<li><strong>Morris (b. ~1853) › Jacob (c.1872–1919) & Annie Spitalnick (b. ~1875)</strong> (St George in the East / Stepney, London, England) — Largest historical British Spitalnick clan (29 Mary Ann St & 17 Philip St, Cable St). Children: Israel/Ernest (c.1896–1947, m. Annie Resnick; daughter Mildred Shindler 1922–2015), Mark/Max (1899–1960, m. Blumah Gersch), Sarah (b. ~1904, m. Isaac Pins/Pearce), Solomon (1905, m. Leah Leibovitch), Simon Spital (1908–1981, legally shortened surname to Spital), Milly (1911), and Judah/John Spital (1914–1985, m. Ray Clements). Exact Russian town unindexed in 1911–1921 UK censuses.</li>
 <li><strong>Moises Spitalnik (1903–1976) & Ismael Spitalnik (1919–1999)</strong> (La Plata & Buenos Aires, Argentina) — Part of the Argentine Spitalnik community: Moises Spitalnik (b. Sept. 19, 1903 in Poland, son of Isaac Spitalnik & Sofia Zeltner, buried La Plata); Ismael Spitalnik (1919–1999, Buenos Aires tango bandoneonist and composer); early Buenos Aires burials include Juana (~1926–1933), Elias (d. 1968), and Meier (d. 1971).</li>
-<li><strong>Rubin Spitelnik (1860–1937) & Ida Daxe</strong> (Brooklyn, NY) — Arrived around 1882 from Russia (parents Meyer & Frieda). Sons: Morris (b. 1888), Isadore (b. 1890), Meyer (b. 1895), and Raphael/Ralph (1897–1970, m. Mattie Kahn). Exact Russian town unrecorded in pre-1906 U.S. files.</li></ul>
+<li><strong>Rubin Spitelnik (1860–1937) & Ida Daxe</strong> (Brooklyn, NY & Connecticut) — Arrived around 1882 from Russia (parents Meyer & Frieda). Sons: Morris (b. 1888), Isadore (1890–1943, Brooklyn), Michael (1894–1918), Meyer (b. 1895), and Raphael/Ralph (1897–1970, m. Mattie Kahn; children Arnold Spencer 1924–1982 and Helene Spencer Turner 1927–2001). Exact Russian town unrecorded in pre-1906 U.S. files.</li>
+</ul>
         </div>
       </details>
     </div>
@@ -729,13 +805,13 @@
         <strong>Note on related names:</strong> This atlas covers Eastern European Jewish branches of <em>Spitalnick, Spitalnik, Shpitalnik, Szpitalnik, Spitulnik, Spitolnick, Spitelnik,</em> and <em>Spitalnic</em>. Two related surnames are excluded to avoid false connections: <em>Spitalny</em>, a parallel name meaning "of the hospital" with a largely distinct footprint in Slovakia, Silesia, and parts of the Russian Empire (though a few families crossed between the two spellings in America), and the non-Jewish Czech surname <em>Špitálník</em>, which emigrated separately from Bohemia to Nebraska and Illinois.
       </p>
       <p>
-        To protect privacy, only confirmed deceased ancestors from public historical records are listed on this site.
+        Information on this site is drawn from historical archives and publicly accessible online records; living generations on the visual trees are anonymized by country. If you spot a correction or would prefer any detail updated or anonymized, please <a href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Site%20Update">email Jason Spitalnick</a>.
       </p>
     </div>
   </footer>
 
-  <script src="data.js?v=16"></script>
-  <script src="trees.js?v=3"></script>
+  <script src="data.js?v=17"></script>
+  <script src="trees.js?v=4"></script>
   <script>
     const NS = 'http://www.w3.org/2000/svg';
     const TOWNS = window.STUDY_DATA.towns;
@@ -960,38 +1036,64 @@
       `;
     }
 
-    // ==================== ANCESTOR-NAME-ONLY LOOKUP ====================
+    // ==================== TOKENIZED ANCESTOR & PLACE LOOKUP ====================
     const ALL_ANCESTORS = [];
     TOWNS.forEach(t => {
-      t.usFamilies.forEach(f => ALL_ANCESTORS.push({ ...f, townId: t.id, townName: t.name, region: t.region, mode: 'us' }));
-      t.euroFamilies.forEach(f => ALL_ANCESTORS.push({ ...f, townId: t.id, townName: t.name, region: t.region, mode: 'euro' }));
+      t.usFamilies.forEach(f => ALL_ANCESTORS.push({ ...f, townId: t.id, townName: t.name, region: t.region, spellings: t.spellings, mode: 'us' }));
+      t.euroFamilies.forEach(f => ALL_ANCESTORS.push({ ...f, townId: t.id, townName: t.name, region: t.region, spellings: t.spellings, mode: 'euro' }));
     });
     (window.STUDY_DATA.unplacedHistorical || []).forEach(u => {
-      ALL_ANCESTORS.push({ ...u, townId: '', mode: 'us' });
+      ALL_ANCESTORS.push({ ...u, townId: '', spellings: '', mode: 'us' });
     });
 
+    function normText(s) {
+      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function quickSearch(term) {
+      const inp = document.getElementById('ancestor-search');
+      if (!inp) return;
+      inp.value = term;
+      renderLookup();
+      inp.focus();
+    }
+
     function renderLookup() {
-      const q = (document.getElementById('ancestor-search').value || '').trim().toLowerCase();
+      const raw = (document.getElementById('ancestor-search').value || '').trim();
       const box = document.getElementById('lookup-results');
-      if (!q) {
+      if (!raw) {
         box.innerHTML = '';
         return;
       }
 
-      const matches = ALL_ANCESTORS.filter(a => (a.name + ' ' + a.detail).toLowerCase().includes(q));
+      const tokens = normText(raw).split(/\s+/).filter(Boolean);
+      const matches = ALL_ANCESTORS.filter(a => {
+        const hay = normText([a.name, a.places, a.detail, a.townName, a.region, a.spellings].join(' '));
+        return tokens.every(tok => hay.includes(tok));
+      });
       if (!matches.length) {
-        box.innerHTML = '<p style="font-size:0.88rem;color:var(--muted);padding:8px 2px;">No ancestor with that name is listed yet.</p>';
+        box.innerHTML = '<p style="font-size:0.88rem;color:var(--muted);padding:8px 2px;">No ancestor or place matching that search is listed yet.</p>';
         return;
       }
-      box.innerHTML = matches.map(a => `
-        <div class="result-row" onclick="jumpToAncestor('${a.townId}', '${a.mode}')">
-          <div>
-            <div class="result-name">${a.name}</div>
-            <div class="result-sub">${a.detail}</div>
+      box.innerHTML = matches.map(a => {
+        const hasTree = a.townId && window.TOWN_TREES && Object.prototype.hasOwnProperty.call(window.TOWN_TREES, a.townId);
+        const actionLabel = a.townId ? 'View on map →' : (a.name.includes('Stepney') ? 'View London tree →' : 'Origin still being researched');
+        const clickFn = a.townId
+          ? `jumpToAncestor('${a.townId}', '${a.mode}')`
+          : (a.name.includes('Stepney') ? `selectTree('london');document.getElementById('petrikov-tree').scrollIntoView({behavior:'smooth'});` : '');
+        return `
+          <div class="result-row" ${clickFn ? `onclick="${clickFn}"` : 'style="cursor:default;"'}>
+            <div>
+              <div class="result-name">${a.name}</div>
+              <div class="result-sub">${a.detail}</div>
+            </div>
+            <div class="result-town">
+              <div>${a.townName} · ${a.region}</div>
+              <div style="font-size:0.76rem;color:var(--accent);margin-top:2px;">${actionLabel}${hasTree ? ' · Has tree' : ''}</div>
+            </div>
           </div>
-          <div class="result-town">${a.townName} · ${a.region}</div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function jumpToAncestor(townId, mode) {
@@ -1001,12 +1103,13 @@
       document.getElementById('atlas').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Pan & Zoom
+    // Pan & Zoom (wheel zooms only with Ctrl/Cmd so ordinary page scroll passes through)
     (function() {
       const frame = document.getElementById('map-canvas');
       const svg = document.getElementById('map-svg');
       let dragging = false, startPt = null, startVb = null;
       frame.addEventListener('wheel', (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
         e.preventDefault();
         const rect = svg.getBoundingClientRect();
         const mx = (e.clientX - rect.left) / rect.width;
@@ -1152,20 +1255,27 @@
       }
     }
 
-    (function initTreesFromHash() {
+    function syncTreeFromHash(scrollIfMatch) {
       const h = (window.location.hash || '').toLowerCase();
       let initial = 'petrikov';
+      let matched = false;
       if (h.startsWith('#tree=')) {
         const cand = h.slice(6);
-        if (cand === 'janow') initial = 'grodno';
-        else if (window.TOWN_TREES && window.TOWN_TREES[cand]) initial = cand;
+        if (cand === 'janow') { initial = 'grodno'; matched = true; }
+        else if (window.TOWN_TREES && Object.prototype.hasOwnProperty.call(window.TOWN_TREES, cand)) {
+          initial = cand; matched = true;
+        }
+      }
+      selectTree(initial, false);
+      if (matched && scrollIfMatch) {
         setTimeout(() => {
           const sec = document.getElementById('petrikov-tree');
           if (sec) sec.scrollIntoView({ behavior: 'smooth' });
         }, 120);
       }
-      selectTree(initial, false);
-    })();
+    }
+    syncTreeFromHash(true);
+    window.addEventListener('hashchange', () => syncTreeFromHash(true));
   </script>
 </body>
 </html>

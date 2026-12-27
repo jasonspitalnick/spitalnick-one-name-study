@@ -45,8 +45,7 @@ window.STUDY_DATA = {
         { name: "Abraham Spitalnick (1875–1938) & Rebecca Rosenfeld", places: "Hartford, Newark, Toms River & Delray Beach", detail: "Son of Israel; naturalized in Rhode Island in 1898. Children: Nathan (1898–1972; children Alvin E. 1922–2005, Adele Slitt 1928–2010, Eleanor Rosenblatt 1930–2012), William (1900–2000), Bertha Baum (1902–2005), Edward (1904–1975; daughter Beverly Conley 1927–2001), and Ida Lazer." },
         { name: "Harry Herschel Spitalneck (1883–1967) & Rose", places: "Newark & Maplewood, NJ", detail: "Brother of Abraham; naturalized in Newark in 1924. Children include Raymond (1912–1966, m. Evelyn Feins Hyman), Joseph, and Donald." },
         { name: "David Spitalnick (1877–1914) & Minnie", places: "Newark, NJ", detail: "Arrived Sept. 1901 on the S.S. Statendam to join brother Abraham. Children: Jacob, Bertha, and Rose." },
-        { name: "Max Spitalnick (b. 1875) & Gussie Schneir", places: "Brooklyn, Miami & Los Angeles", detail: "Settled in Brooklyn; children include Charles (b. 1898; son Melvin R. 1923–2001, North Hollywood), Harry (1906–1979, m. Reba Liebman; daughter Claire Korman 1929–2004), Samuel, and Hyman J. (1916–1992, Miami)." },
-        { name: "William Spitalnick (b. 1865) & Betsey", places: "Brooklyn, Bronx & Orange County, CA", detail: "Son Sam (1898–1985, Orange County, CA) arrived Nov. 1902 on the S.S. Kroonland and married Elsie Kern; grandson Erwin 'Ed' Spitalnick (1920–2006, Fullerton, CA)." }
+        { name: "Max Spitalnick (b. 1875) & Gussie Schneir", places: "Brooklyn, Miami & Los Angeles", detail: "Settled in Brooklyn; children include Charles (b. 1898; son Melvin R. 1923–2001, North Hollywood), Harry (1906–1979, m. Reba Liebman; daughter Claire Korman 1929–2004), Samuel, and Hyman J. (1916–1992, Miami)." }
       ],
       euroFamilies: [
         { name: "Israel & Yitzchak Spitalnick (19th century)", places: "Terlytsia, Ukraine", detail: "Fathers of the brothers who emigrated to Hartford and Newark around 1898–1904." }
@@ -132,7 +131,7 @@ window.STUDY_DATA = {
       usStory: "A town southwest of Minsk that anchored a well-documented Brooklyn and Miami Spitalnik family.",
       euroStory: "Historically known as Lechowich, linking the Minsk and Pinsk Jewish communities.",
       usFamilies: [
-        { name: "Israel Spitalnik (1886–1928) & Pauline Bushel", places: "Brooklyn & Miami", detail: "Children: Moses 'Moe' B. Spitalnik (1907–1978, NY → FL; m. Hannah Litt), Miriam Spitalnik Hilk (1909–1992, NY), and Florence Spitalnik Roberts (1917–2006, NY → VA)." }
+        { name: "Israel Spitalnik (1883/1886–1928) & Pauline Bushel", places: "Brooklyn & Miami", detail: "1914 petition gives Yanovo, Russia (born Dec. 25, 1883; also associated with Lyakhavichy/Lechowich). Children: Moses 'Moe' B. Spitalnik (1907–1978, NY → FL; m. Hannah Litt), Miriam Spitalnik Hilk (1909–1992, NY), and Florence Spitalnik Roberts (1917–2006, NY → VA)." }
       ],
       euroFamilies: [
         { name: "Lechowich 19th-Century Households", places: "Lyakhavichy, Belarus", detail: "Ancestral town of Israel Spitalnik prior to emigration." }
@@ -193,7 +192,7 @@ window.STUDY_DATA = {
       euroStory: "In interwar Lithuania, local clerks added the ending -as (Spitalnikas), which appears across dozens of Lithuanian passport and Holocaust records.",
       usFamilies: [
         { name: "Joseph Spitalnick (b. 1877) & Rose Katz", places: "Bronx & Manhattan", detail: "Arrived 1904 from Kovno on the S.S. New York." },
-        { name: "Harry Spitalneck (b. 1892) & Dora Crystal", places: "Brooklyn & Bronx", detail: "Son of Shepsen & Hanna Cohen; son Morris Spitalnick (1918–2011) married Ruth Strumwasser." }
+        { name: "Harry Spitalneck (b. 1892) & Dora Crystal", places: "Brooklyn & Bronx", detail: "Son of Shepsen & Hanna Cohen; son Morris Samuel Spitalnick (1917–2011) married Ruth Strumwasser." }
       ],
       euroFamilies: [
         { name: "Kovno Interwar & Holocaust Families", places: "Kaunas, Lithuania", detail: "42 European records under Shpitalnik and Spitalnikas in Lithuanian civil and wartime archives." }
@@ -256,7 +255,7 @@ window.STUDY_DATA = {
       usStory: "Illustrates how immigration era shaped spelling: early 1900s arrivals from Kyiv became Spitalnick, while late-20th-century Soviet emigrants from Chepovichi kept Shpitalnik.",
       euroStory: "Connects the Pripyat River communities of Belarus southward into northern and central Ukraine.",
       usFamilies: [
-        { name: "William Spitalnick (1864–1938) & Bluma Rackitty", places: "New York, New Jersey & California", detail: "Son of Yitzchak; settled in New York and New Jersey. Sons include Joseph (b. 1889, arr. Nov. 1902 from Kyiv on S.S. Kroonland; m. Tillie Radus; daughter Ruth Spitalnick Wolfson 1912–2006) and Samuel (1898–1985, NY → CA; son Erwin 1920–2006)." },
+        { name: "William Spitalnick (c.1864–1938) & Bluma Rackitty", places: "New York, New Jersey & California", detail: "Settled in New York and New Jersey (deed 143, Riverside Cemetery). Son Samuel 'Sam' Spitalnick (1898–1985, NY → Orange County, CA; m. Elsie Kern; son Erwin 'Ed' 1920–2006, Fullerton, CA). Probable older son Joseph Spitalnick (b. 1889, arr. Nov. 1902 from Kyiv on S.S. Kroonland; m. Tillie Radus; daughter Ruth Spitalnick Wolfson 1912–2006)." },
         { name: "Yontl (1916–1994) & Yakov (1920–2005) Shpitalnik", places: "Brooklyn, NY", detail: "Sons of Peyse & Reyzl Kofman of Chepovichi." }
       ],
       euroFamilies: [
@@ -319,7 +318,7 @@ window.STUDY_DATA = {
       usFamilies: [
         { name: "Harry Spitalnic (b. 1875) & Riva Fox", places: "Brooklyn, Yonkers & Los Angeles", detail: "Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927, m. Rae Lieberman); great-grandson Barry Allen Spitalnic (d. 2006)." },
         { name: "Isaac (Jack) Spitalnick (1882–1968) & Leah", places: "London, Montreal, Winnipeg, Minneapolis & California", detail: "Son of Moshe; lived in London before sailing to Montreal in 1912 on the S.S. Virginian and living in Winnipeg en route to Minneapolis. Daughters: Mildred Spitalnick Kapel (1911–2010, London → Fargo → CA), Rose Spitalnick Stillman (1913–1979, Winnipeg → MN), and Sarah (1915–1915)." },
-        { name: "Alick (d. 1941) & Hana Spitalnic", places: "Soroca › Melbourne, Australia", detail: "Emigrated from Soroca, Bessarabia to Melbourne in 1938 on the Remo (with Beila Spitalnik, ~1864–1940); Hana naturalized in Victoria in 1944. Children: Sophie Spitalnic Lipp (1926–2023; son Dr. Jeffrey Lipp 1951–1997), Maurice (Morry) Spitalnic (1928–2017), and Solomon (Sol) Spitalnic (1932–2016)." }
+        { name: "Alick (d. 1941) & Hana Spitalnic", places: "Soroca › Melbourne, Australia", detail: "Hana arrived in Melbourne in Sept. 1938 aboard the Remo with four children from Soroca, Bessarabia to join her husband; naturalized in Victoria in 1944. Children include Sophie Spitalnic Lipp (1926–2023; son Dr. Jeffrey Lipp 1951–1997), Maurice (Morry) Spitalnic (1928–2017), and Solomon (Sol) Spitalnic (1932–2016)." }
       ],
       euroFamilies: [
         { name: "Bessarabian River Towns", places: "Ataki & Soroca, Moldova", detail: "Origin of the Spitalnic spelling variant along the Romanian/Moldovan border." }
@@ -339,7 +338,7 @@ window.STUDY_DATA = {
       usStory: "Very few families from central Poland emigrated to the United States; one documented survivor, Ita Spitalnik Fridman (b. 1914 in Odrzywół), reached Mandatory Palestine and naturalized in 1945.",
       euroStory: "Large Polish Szpitalnik communities in Odrzywół, Łódź, Warsaw, and Piotrków Trybunalski remained in Poland until World War II and were devastated in the Holocaust.",
       usFamilies: [
-        { name: "Ita Spitalnik Fridman (b. 1914) & Icek Fridman (b. 1909)", places: "Odrzywół, Poland › Mandatory Palestine / Israel", detail: "Born 1914 in Odrzywół, Poland; naturalized in Mandatory Palestine on Nov. 20, 1945 (Israel State Archives file 0014a7g)." }
+        { name: "Ita Spitalnik Fridman (b. 1914) & Icek Fridman (b. 1909)", places: "Odrzywół, Poland › Mandatory Palestine / Israel", detail: "Ita (born 1914 in Odrzywół, Poland) is named as wife on Icek Fridman's Mandatory Palestine naturalization file dated Nov. 20, 1945 (Israel State Archives file 0014a7g)." }
       ],
       euroFamilies: [
         { name: "Fajwel Szpitalnik (b. 1810) & descendants", places: "Odrzywół & Przysucha, Poland", detail: "46 records spanning 1810–1939: Fajwel › Szmul (1838–1894) › Jankel Luzer (b. 1862)." },
