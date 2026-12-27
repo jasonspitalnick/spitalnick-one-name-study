@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary Source Archive — The Spitalnick One-Name Study</title>
+  <meta name="description" content="Curated gallery of public-domain primary source documents from the Spitalnick One-Name Study: ship manifests, naturalization petitions, NYC marriage certificates, Russian Imperial voter lists, and wartime records." />
+  <link rel="canonical" href="https://jasonspitalnick.github.io/spitalnick-one-name-study/documents.html" />
+  <meta property="og:title" content="Primary Source Archive — The Spitalnick One-Name Study" />
+  <meta property="og:description" content="Handwritten ship manifests, naturalization petitions, marriage records, and Old-World archives tracing the Spitalnick surname." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jasonspitalnick.github.io/spitalnick-one-name-study/documents.html" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --subtle: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --faint: #94a3b8;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; gap: 16px;
+    }
+    .logo { font-weight: 700; font-size: 0.96rem; letter-spacing: -0.02em; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .nav-right { display: flex; gap: 20px; align-items: center; font-size: 0.88rem; flex-wrap: wrap; }
+    .nav-right a { color: var(--muted); font-weight: 500; }
+    .nav-right a:hover, .nav-right a.active { color: var(--ink); font-weight: 600; text-decoration: none; }
+
+    .hero { padding: 48px 0 28px; border-bottom: 1px solid var(--border); background: var(--subtle); }
+    .hero h1 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); letter-spacing: -0.03em; margin: 0 0 10px; line-height: 1.15; }
+    .hero p { color: var(--muted); max-width: 720px; margin: 0 0 16px; font-size: 1rem; }
+    .contribute-note {
+      display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; font-size: 0.88rem; color: var(--muted);
+    }
+
+    .filters { padding: 22px 0 8px; display: flex; flex-direction: column; gap: 10px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filter-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); font-weight: 600; margin-right: 4px; }
+    .pill {
+      padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 500;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; transition: all .15s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .count-bar { font-size: 0.84rem; color: var(--faint); padding: 8px 0 16px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+      padding-bottom: 64px;
+    }
+    .card {
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      background: #ffffff; display: flex; flex-direction: column;
+      transition: transform .15s, box-shadow .15s; cursor: pointer;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.07); }
+    .thumb-wrap {
+      height: 210px; background: #f1f5f9; overflow: hidden; position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .thumb-wrap img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
+    }
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .badge.type { background: #f1f5f9; color: #475569; }
+    .card h3 { margin: 2px 0 0; font-size: 0.98rem; line-height: 1.3; letter-spacing: -0.01em; }
+    .card p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .card .meta { margin-top: auto; padding-top: 8px; font-size: 0.78rem; color: var(--faint); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,0.86);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner {
+      background: #ffffff; border-radius: 14px; max-width: 980px; width: 100%;
+      max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .lb-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .lb-head h2 { margin: 0; font-size: 1.02rem; letter-spacing: -0.01em; }
+    .lb-actions { display: flex; gap: 12px; align-items: center; font-size: 0.84rem; }
+    .lb-close {
+      border: 1px solid var(--border); background: #ffffff; border-radius: 8px;
+      padding: 4px 10px; cursor: pointer; font-weight: 600; color: var(--ink);
+    }
+    .lb-img-wrap {
+      overflow: auto; background: #0f172a; text-align: center; flex: 1; padding: 12px;
+    }
+    .lb-img-wrap img { max-width: 100%; height: auto; border-radius: 4px; }
+    .lb-foot {
+      padding: 12px 18px; border-top: 1px solid var(--border); background: var(--subtle);
+      font-size: 0.86rem; color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+      font-size: 0.84rem; color: var(--faint);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="logo" href="index.html"><span class="logo-dot"></span>Spitalnick Surname Atlas</a>
+      <div class="nav-right">
+        <a href="index.html#atlas">Map</a>
+        <a href="index.html#petrikov-tree">Visual Trees</a>
+        <a href="index.html#lookup">Find an Ancestor</a>
+        <a href="documents.html" class="active">Primary Sources</a>
+        <a href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Family%20Documents">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Primary Source Archive</h1>
+      <p>
+        A curated gallery of public-domain and archival records documenting Spitalnick, Spitalnik, Shpitalnik, and Spitalnic ancestors across Eastern Europe, the United States, and Australia. Every record shown here involves confirmed deceased individuals.
+      </p>
+      <div class="contribute-note">
+        <span>Have a ship manifest, naturalization petition, gravestone photo, or old family document to share?</span>
+        <a href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Document%20Scan">Email Jason Spitalnick →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="filters">
+      <div class="filter-row" id="town-filters"></div>
+      <div class="filter-row" id="type-filters"></div>
+    </div>
+    <div class="count-bar" id="count-bar"></div>
+    <div class="grid" id="doc-grid"></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLb()">
+    <div class="lb-inner">
+      <div class="lb-head">
+        <h2 id="lb-title"></h2>
+        <div class="lb-actions">
+          <a id="lb-open" href="#" target="_blank" rel="noopener">Open full size ↗</a>
+          <button class="lb-close" onclick="closeLb()">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lb-foot" id="lb-foot"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      The Spitalnick One-Name Study · Public-domain and archival records only · <a href="index.html">Back to the Atlas</a>
+    </div>
+  </footer>
+
+  <script>
+    const DOCUMENTS = [
+      {
+        file: "docs/petrikov-duma-1906-p1.jpg",
+        title: "Petrikov Russian Imperial Duma Voter List (Page 1)",
+        year: "1906–1907",
+        town: "Petrikov",
+        type: "Old-World & Wartime",
+        source: "Minsk Governorate Imperial Duma Voter Rolls",
+        desc: "Early twentieth-century Russian Empire electoral roll for Petrikov (Mozyr District, Minsk Governorate) recording Jewish household heads prior to emigration."
+      },
+      {
+        file: "docs/petrikov-duma-1906-p2.jpg",
+        title: "Petrikov Russian Imperial Duma Voter List (Page 2)",
+        year: "1906–1907",
+        town: "Petrikov",
+        type: "Old-World & Wartime",
+        source: "Minsk Governorate Imperial Duma Voter Rolls",
+        desc: "Continuation of the Petrikov Imperial Duma voter roll documenting local Spitalnick-era community households in Mozyr District."
+      },
+      {
+        file: "docs/usher-baila-manifest-1920.jpg",
+        title: "S.S. New Rochelle Passenger Manifest — Usher Spitalnick & Baila Goodman",
+        year: "1920",
+        town: "Petrikov",
+        type: "Ship Manifest",
+        source: "NARA Ellis Island Passenger Arrival Records (Sept. 18, 1920)",
+        desc: "Documents Usher (Oscar) Spitalnick sailing from Danzig to New York alongside his older sister Baila (Tante Beila) Goodman and her ten-year-old daughter Golde, listing Petrikov as their hometown."
+      },
+      {
+        file: "docs/usher-baila-detained-1920.jpg",
+        title: "Ellis Island Record of Detained Aliens — Usher Spitalnick & Beile Gutman",
+        year: "1920",
+        town: "Petrikov",
+        type: "Ship Manifest",
+        source: "NARA Ellis Island Detained Aliens List (Sept. 1920)",
+        desc: "Ellis Island detention sheet confirming Usher Spitalnick and sister Beile Gutman (Goodman) were met in New York by family upon arrival on the S.S. New Rochelle."
+      },
+      {
+        file: "docs/gedale-baila-goodman-1922.jpg",
+        title: "Naturalization Petition — Gedale & Baila (Spitalnick) Goodman",
+        year: "1922",
+        town: "Petrikov",
+        type: "Naturalization",
+        source: "U.S. District Court, Southern District of New York (#57164)",
+        desc: "Naturalization petition of Gedale Goodman in New York naming wife Baila (older sister of Oscar Spitalnick) and confirming their shared Petrikov origin."
+      },
+      {
+        file: "docs/usher-eva-marriage-1923.jpg",
+        title: "NYC Marriage Certificate — Usher Spitalnick & Eva Forman",
+        year: "1923",
+        town: "Petrikov",
+        type: "Vital Record",
+        source: "NYC Municipal Archives Historical Vital Records",
+        desc: "1923 Brooklyn marriage record of Usher (Oscar) Spitalnick and Eva Forman, recording Usher's parents as Elya Reuven Spitalnick and Sara Esther."
+      },
+      {
+        file: "docs/usher-spitalnick-declaration-1924.jpg",
+        title: "Declaration of Intention — Usher Spitalnick",
+        year: "1924",
+        town: "Petrikov",
+        type: "Naturalization",
+        source: "U.S. Naturalization Records, New York (1924)",
+        desc: "First citizenship papers filed by Usher Spitalnick in New York, recording his birth in Petrikov, Belarus and 1920 arrival on the S.S. New Rochelle."
+      },
+      {
+        file: "docs/usher-spitalnick-petition-1927.jpg",
+        title: "Petition for Naturalization — Usher Spitalnick",
+        year: "1927",
+        town: "Petrikov",
+        type: "Naturalization",
+        source: "U.S. Naturalization Records, New York (1927)",
+        desc: "Final citizenship petition of Usher (Oscar) Spitalnick confirming his Brooklyn residence, wife Eva Forman, and Petrikov birthplace."
+      },
+      {
+        file: "docs/petrikov-evacuees-1942.jpg",
+        title: "WWII Wartime Evacuation List — Petrikov",
+        year: "1942",
+        town: "Petrikov",
+        type: "Old-World & Wartime",
+        source: "Soviet WWII Evacuation Records (1942)",
+        desc: "Wartime evacuation register documenting Petrikov residents who fled eastward into the Soviet interior ahead of the German advance."
+      },
+      {
+        file: "docs/chinya-falkovich-evacuee-1942.jpg",
+        title: "WWII Evacuation Card — Chinya Spitalnick Falkovich",
+        year: "1942",
+        town: "Petrikov",
+        type: "Old-World & Wartime",
+        source: "Soviet WWII Evacuation Records (Kursk / Zhernovskiy)",
+        desc: "1942 evacuation card for Chinya Spitalnick Falkovich (1896–1986), sister of Oscar, Baila, Shmuylo, and Pinye, who survived the war in Kursk, Russia."
+      },
+      {
+        file: "docs/elya-reuven-yad-vashem.jpg",
+        title: "Yad Vashem Page of Testimony — Elya Reuven Shpitalnik",
+        year: "1941",
+        town: "Petrikov",
+        type: "Holocaust Memorial",
+        source: "Yad Vashem Central Database (#8589195)",
+        desc: "Memorial testimony recording Elya Reuven Shpitalnik (1864–1941), tailor of Petrikov, who was murdered during the 1941 German occupation."
+      },
+      {
+        file: "docs/sara-ester-yad-vashem.jpg",
+        title: "Yad Vashem Page of Testimony — Sara Esther Shpitalnik",
+        year: "1941",
+        town: "Petrikov",
+        type: "Holocaust Memorial",
+        source: "Yad Vashem Central Database (#8589196)",
+        desc: "Memorial testimony recording Sara Esther Shpitalnik (1870–1941) of Petrikov, murdered alongside her husband Elya Reuven in 1941."
+      },
+      {
+        file: "docs/israel-spitalnik-petition-1914.jpg",
+        title: "Declaration (1911) & Petition (1914) — Israel Spitalnik",
+        year: "1914",
+        town: "Lyakhavichy / Yanovo",
+        type: "Naturalization",
+        source: "U.S. Naturalization Petition #41014 (New York)",
+        desc: "Primary anchor for the Brooklyn/Miami Spitalnik branch: names Israel Spitalnik, wife Pauline (Bushel), and son Moses ('Moe') born Nov. 17, 1907."
+      },
+      {
+        file: "docs/moses-hannah-marriage-1943.jpg",
+        title: "NYC Marriage License — Moses B. Spitalnik & Hannah Litt",
+        year: "1943",
+        town: "Lyakhavichy / Yanovo",
+        type: "Vital Record",
+        source: "NYC Municipal Archives (#28582, Brooklyn, 1943)",
+        desc: "1943 marriage license and affidavit of Moses Bernard Spitalnik (1907–1978) and Hannah Litt, matching his exact Nov. 17, 1907 birthdate from his father's 1914 petition."
+      },
+      {
+        file: "docs/harry-dora-marriage-1917.jpg",
+        title: "NYC Marriage Certificate — Harry Spitalnik & Dora Crystal",
+        year: "1917",
+        town: "Kovno",
+        type: "Vital Record",
+        source: "NYC Municipal Archives (#2008, 1917)",
+        desc: "Connects the Brooklyn/Bronx Kovno branch back a generation, recording Harry Spitalneck's parents as Shepsen Spitalneck and Hanna Cohen."
+      },
+      {
+        file: "docs/morris-ruth-marriage-1946.jpg",
+        title: "NYC Marriage License — Morris Samuel Spitalnick & Ruth Strumwasser",
+        year: "1946",
+        town: "Kovno",
+        type: "Vital Record",
+        source: "NYC Municipal Archives (#26838, Brooklyn, 1946)",
+        desc: "1946 Brooklyn marriage license of Morris Samuel Spitalnick (1917–2011) and Ruth Strumwasser, confirming Morris as the son of Harry Spitalneck and Dora Crystal."
+      },
+      {
+        file: "docs/soroca-melbourne-remo-1938.jpg",
+        title: "Remo Passenger Arrival Record — Soroca to Melbourne, Australia",
+        year: "1938",
+        town: "Ataki & Soroca",
+        type: "Ship Manifest",
+        source: "National Archives of Australia (NAA #6842206)",
+        desc: "Documents the 1938 arrival of Hana and Sol Spitalnic in Melbourne aboard the Remo from Soroca, Bessarabia — anchoring the Australian Spitalnic branch."
+      },
+      {
+        file: "docs/joseph-zaivy-petition-1939.jpg",
+        title: "Naturalization Petition — Joseph Zaivy Spitalnick",
+        year: "1939",
+        town: "Other U.S.",
+        type: "Naturalization",
+        source: "U.S. Naturalization Petition #269602 (1939)",
+        desc: "1939 naturalization petition documenting Joseph Zaivy Spitalnick in the United States, preserved as part of the broader American Spitalnick bridge archive."
+      }
+    ];
+
+    let activeTown = "All";
+    let activeType = "All Types";
+
+    const towns = ["All", ...new Set(DOCUMENTS.map(d => d.town))];
+    const types = ["All Types", ...new Set(DOCUMENTS.map(d => d.type))];
+
+    function renderFilters() {
+      document.getElementById('town-filters').innerHTML =
+        '<span class="filter-label">Town</span>' +
+        towns.map(t => `<button class="pill ${t === activeTown ? 'active' : ''}" onclick="setTown('${t}')">${t}</button>`).join('');
+      document.getElementById('type-filters').innerHTML =
+        '<span class="filter-label">Type</span>' +
+        types.map(t => `<button class="pill ${t === activeType ? 'active' : ''}" onclick="setType('${t}')">${t}</button>`).join('');
+    }
+
+    function setTown(t) { activeTown = t; renderFilters(); renderGrid(); }
+    function setType(t) { activeType = t; renderFilters(); renderGrid(); }
+
+    function renderGrid() {
+      const list = DOCUMENTS.filter(d =>
+        (activeTown === "All" || d.town === activeTown) &&
+        (activeType === "All Types" || d.type === activeType)
+      );
+      document.getElementById('count-bar').textContent = `Showing ${list.length} of ${DOCUMENTS.length} primary source documents · Click any document to inspect full size`;
+      document.getElementById('doc-grid').innerHTML = list.map((d, idx) => {
+        const origIdx = DOCUMENTS.indexOf(d);
+        return `
+          <article class="card" onclick="openLb(${origIdx})">
+            <div class="thumb-wrap">
+              <img src="${d.file}" alt="${d.title}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="badges">
+                <span class="badge">${d.town}</span>
+                <span class="badge type">${d.type} · ${d.year}</span>
+              </div>
+              <h3>${d.title}</h3>
+              <p>${d.desc}</p>
+              <div class="meta">${d.source}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openLb(idx) {
+      const d = DOCUMENTS[idx];
+      document.getElementById('lb-title').textContent = `${d.title} (${d.year})`;
+      document.getElementById('lb-img').src = d.file;
+      document.getElementById('lb-img').alt = d.title;
+      document.getElementById('lb-open').href = d.file;
+      document.getElementById('lb-foot').innerHTML = `<strong>${d.town} · ${d.source}:</strong> ${d.desc}`;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLb() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lb-img').src = '';
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
