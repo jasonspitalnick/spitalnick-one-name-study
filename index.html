@@ -4,6 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Global Story of the Spitalnick Name</title>
+  <meta name="description" content="A Jewish genealogy and one-name study tracing the Spitalnick, Spitalnik, Shpitalnik, Szpitalnik, Spitulnik, and Spitalnic families from Petrikov, Terlytsia, Minsk, Kovno, Janów, and Ataki across the United States, United Kingdom, Israel, Australia, Argentina, and Canada." />
+  <link rel="canonical" href="https://jasonspitalnick.github.io/spitalnick-one-name-study/" />
+  <meta property="og:title" content="The Global Story of the Spitalnick Name" />
+  <meta property="og:description" content="Interactive map, visual family trees, and ancestor search tracing the Ashkenazi surname Spitalnick and its variants across Eastern Europe and the global diaspora." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jasonspitalnick.github.io/spitalnick-one-name-study/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "The Global Story of the Spitalnick Name — One-Name Study",
+    "description": "Historical genealogy study of confirmed deceased ancestors bearing the Ashkenazi surname Spitalnick and spelling variants (Spitalnik, Shpitalnik, Szpitalnik, Spitulnik, Spitalnic, Spitolnick, Spetalnick, Spitelnik) across Belarus, Ukraine, Lithuania, Poland, Moldova, the United States, United Kingdom, Israel, Australia, Argentina, and Canada.",
+    "url": "https://jasonspitalnick.github.io/spitalnick-one-name-study/",
+    "creator": { "@type": "Person", "name": "Jason Spitalnick" },
+    "keywords": ["Spitalnick", "Spitalnik", "Shpitalnik", "Szpitalnik", "Spitulnik", "Spitalnic", "Spitolnick", "Petrikov", "Terlytsia", "Minsk", "Kovno", "Ataki", "Jewish genealogy", "One-Name Study"]
+  }
+  </script>
   <style>
     :root {
       --bg: #ffffff;
@@ -529,26 +546,26 @@
     </div>
   </section>
 
-  <!-- PETRIKOV VISUAL FAMILY TREE -->
+  <!-- INTERACTIVE VISUAL FAMILY TREES -->
   <section id="petrikov-tree" class="section" style="padding-bottom:16px;">
     <div class="wrap">
-      <h2>Case Study: The Petrikov Family Tree</h2>
+      <h2>Visual Family Trees by Town</h2>
       <p class="sub">
-        A visual look at the Spitalnick and Shpitalnik families of Petrikov, Belarus — starting with Elya Reuven and Sara Esther and showing the full breadth of Petrikov branches that left for America alongside those who stayed in Belarus, Russia, and Israel. Click any box for details.
+        Explore how individual towns' branches split between families who stayed in Eastern Europe and those who emigrated. Select a town below, scroll left or right to compare branches, and click any box for historical details.
       </p>
+
+      <div id="tree-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
 
       <div class="tree-shell">
         <div class="tree-legend">
           <span><strong style="display:inline-block;width:14px;height:10px;background:#ccfbf1;border:1.5px solid #0d9488;border-radius:3px;vertical-align:middle;margin-right:4px;"></strong> Shaded solid box = Emigrated</span>
           <span><strong style="display:inline-block;width:14px;height:10px;background:repeating-linear-gradient(-45deg,#fff,#fff 2px,#e2e8f0 2px,#e2e8f0 4px);border:1.5px dashed #64748b;border-radius:3px;vertical-align:middle;margin-right:4px;"></strong> Light hatched box = Stayed in Europe / USSR</span>
-          <span>Each color is a separate Petrikov branch · Scroll left/right to view all four families</span>
+          <span id="tree-meta-label">Each color is a separate branch · Confirmed deceased only</span>
         </div>
-        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;">
+        <div id="tree-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;">
           <svg id="petrikov-svg" viewBox="0 0 2640 335" style="width:2640px;height:335px;display:block;"></svg>
         </div>
-        <div id="tree-note" class="tree-note">
-          <strong>Elya Reuven (1864–1941) &amp; Sara Esther (1870–1941):</strong> Tailor in Petrikov, listed as member #105 of the Petrikov Great Synagogue in 1924. Both were murdered during the 1941 German occupation.
-        </div>
+        <div id="tree-note" class="tree-note"></div>
       </div>
     </div>
   </section>
@@ -604,6 +621,7 @@
   </footer>
 
   <script src="data.js?v=16"></script>
+  <script src="trees.js?v=1"></script>
   <script>
     const NS = 'http://www.w3.org/2000/svg';
     const TOWNS = window.STUDY_DATA.towns;
@@ -814,13 +832,15 @@
         listsHtml = renderFamilyCards(t.usFamilies, 'Came to America') + renderFamilyCards(t.euroFamilies, 'Stayed in Europe');
       }
 
+      const hasTree = window.TOWN_TREES && window.TOWN_TREES[t.id];
       document.getElementById('inspector').innerHTML = `
         <div class="insp-kicker">${t.region}</div>
         <div class="insp-title">${t.name}</div>
         <div class="insp-meta">
-          ${layer !== 'euro' ? `<div><strong>U.S. destinations:</strong> ${t.destinations}</div>` : ''}
+          ${layer !== 'euro' ? `<div><strong>U.S. / Diaspora destinations:</strong> ${t.destinations}</div>` : ''}
           <div><strong>Spellings:</strong> ${t.spellings}</div>
         </div>
+        ${hasTree ? `<div style="margin:8px 0 4px;"><a href="#tree=${t.id}" onclick="selectTree('${t.id}');document.getElementById('petrikov-tree').scrollIntoView({behavior:'smooth'});return false;" style="font-size:0.85rem;font-weight:600;">View visual family tree →</a></div>` : ''}
         <p class="insp-story">${story}</p>
         ${listsHtml}
       `;
@@ -902,72 +922,49 @@
     selectTown('petrikov');
     renderLookup();
 
-    // ==================== PETRIKOV VISUAL FAMILY TREE ====================
-    (function drawPetrikovTree() {
+    // ==================== MULTI-TOWN VISUAL FAMILY TREES ====================
+    const TREE_TONES = {
+      teal:   { emigFill: '#ccfbf1', stayStripe: '#99f6e4', stroke: '#0d9488', title: '#0f172a', sub: '#0f766e' },
+      indigo: { emigFill: '#e0e7ff', stayStripe: '#c7d2fe', stroke: '#4f46e5', title: '#0f172a', sub: '#4338ca' },
+      amber:  { emigFill: '#fef3c7', stayStripe: '#fde68a', stroke: '#d97706', title: '#0f172a', sub: '#b45309' },
+      rose:   { emigFill: '#ffe4e6', stayStripe: '#fecdd3', stroke: '#be123c', title: '#0f172a', sub: '#9f1239' }
+    };
+
+    let activeTreeId = 'petrikov';
+
+    function renderTreeTabs() {
+      const container = document.getElementById('tree-tabs');
+      if (!container || !window.TOWN_TREES) return;
+      container.innerHTML = Object.entries(window.TOWN_TREES).map(([id, cfg]) => {
+        const active = id === activeTreeId;
+        return `<button onclick="selectTree('${id}')" style="padding:7px 14px;border-radius:999px;font-size:0.86rem;font-weight:600;cursor:pointer;border:1px solid ${active ? '#4f46e5' : '#cbd5e1'};background:${active ? '#4f46e5' : '#ffffff'};color:${active ? '#ffffff' : '#334155'};transition:all .15s;">${cfg.label}</button>`;
+      }).join('');
+    }
+
+    function selectTree(id, updateHash = true) {
+      if (!window.TOWN_TREES || !window.TOWN_TREES[id]) id = 'petrikov';
+      activeTreeId = id;
+      const cfg = window.TOWN_TREES[id];
+      renderTreeTabs();
+
       const svg = document.getElementById('petrikov-svg');
       if (!svg) return;
+      svg.innerHTML = '';
+      svg.setAttribute('viewBox', `0 0 ${cfg.width} 335`);
+      svg.style.width = `${cfg.width}px`;
+      svg.style.height = '335px';
 
-      const NODES = [
-        // ==================== BAND 1: BRANCH 1 (TEAL) — ELYA REUVEN & SARA ESTHER ====================
-        { id: 'elya', x: 580, y: 42, w: 330, h: 56, title: 'Elya Reuven & Sara Esther Spitalnick', sub: '1864–1941 · Petrikov Great Synagogue #105', tone: 'teal', status: 'stayed', note: 'Elya Reuven (Elya Abramovich) Spitalnick (1864–1941), tailor in Petrikov, and wife Sara Esther (1870–1941). Both stayed in Petrikov and were murdered during the 1941 German occupation.' },
+      const meta = document.getElementById('tree-meta-label');
+      if (meta) meta.textContent = `${cfg.subtitle} · Scroll left/right to compare branches`;
+      const note = document.getElementById('tree-note');
+      if (note) note.innerHTML = cfg.defaultNote;
 
-        // Row 2: All 6 confirmed children in separate boxes
-        { id: 'shmuylo', x: 195, y: 158, w: 192, h: 54, title: 'Shmuylo & Chaya Shpitalnik', sub: 'b. ~1880 · Petrikov', tone: 'teal', status: 'stayed', note: 'Confirmed older brother of Baila, Chinya, Oscar, Chariva, and Pinye. Shmuylo Elyev Shpitalnik (age 44 in 1924) prayed alongside Elya at the Petrikov Great Synagogue; wife Chaya.' },
-        { id: 'baila', x: 410, y: 158, w: 168, h: 54, title: 'Baila & Gedale Goodman', sub: '~1890–1982 · NY 1920', tone: 'teal', status: 'emigrated', note: 'Baila (Tante Beila) Spitalnick Goodman sailed from Danzig on the S.S. New Rochelle alongside brother Usher (Sept. 18, 1920) with daughter Golde to join husband Gedale Goodman (d. 1973) in the Bronx. Both buried in Petrikower YMBA, United Hebrew Cemetery, Staten Island.' },
-        { id: 'chinya', x: 560, y: 158, w: 118, h: 54, title: 'Chinya Falkovich', sub: '1896–1986 · Kursk', tone: 'teal', status: 'stayed', note: 'Chinya Spitalnick Falkovich (1896–1986), married Nohim Falkovich; evacuated from Belarus to Kursk in 1942.' },
-        { id: 'oscar', x: 730, y: 158, w: 176, h: 54, title: 'Oscar (Usher) & Eva', sub: '1897–1990 · NY 1920', tone: 'teal', status: 'emigrated', note: 'Sailed from Danzig on the S.S. New Rochelle with sister Baila, arriving in New York on Sept. 18, 1920. Married Eva Forman (1902–1991) in Brooklyn in 1923.' },
-        { id: 'chariva', x: 900, y: 158, w: 132, h: 54, title: 'Chariva Uretskaya', sub: 'b. ~1900 · Belarus', tone: 'teal', status: 'stayed', note: 'Chariva Spitalnick Uretskaya (b. ~1900), married Iche (Isak) Uretsky; remained in Belarus/USSR.' },
-        { id: 'pinye', x: 1054, y: 158, w: 142, h: 54, title: 'Pinye & Ginda', sub: '1904–1989 · Moscow', tone: 'teal', status: 'stayed', note: 'Pinye (Pinchus) Ilyevich Spitalnick married Ginda Sadovsky, survived WWII, and lived in Malakhovka outside Moscow.' },
+      const scroller = document.getElementById('tree-scroll');
+      if (scroller) scroller.scrollLeft = 0;
 
-        // Row 3: Confirmed deceased grandchildren in separate boxes
-        { id: 'abram', x: 58, y: 274, w: 96, h: 52, title: 'Abram', sub: 'b. 1907 · USSR', tone: 'teal', status: 'stayed', note: 'Abram Samuilovich Shpitalnik (b. ~1907, Petrikov), Soviet WWII colonel; later descendants emigrated to Connecticut.' },
-        { id: 'liev', x: 158, y: 274, w: 86, h: 52, title: 'Liev', sub: 'b. 1908 · USSR', tone: 'teal', status: 'stayed', note: 'Lev (Liev) Samuilovich Shpitalnik (b. 1908, Petrikov), brother of Abram, Evsey, and Sonia.' },
-        { id: 'evsey_sh', x: 256, y: 274, w: 94, h: 52, title: 'Evsey', sub: 'd. 1998 · Haifa', tone: 'teal', status: 'emigrated', note: 'Evsey (Yevsey) Samuilovich Shpitalnik, son of Shmuel and Chaya; emigrated to Israel and died Nov. 15, 1998 in Haifa (Sde Yehoshua Cemetery).' },
-        { id: 'sonia', x: 344, y: 274, w: 66, h: 52, title: 'Sonia', sub: 'USSR', tone: 'teal', status: 'stayed', note: 'Sonia Shpitalnik, sister of Abram, Liev, and Evsey.' },
-        { id: 'golde', x: 448, y: 274, w: 114, h: 52, title: 'Golde Goodman', sub: 'b. ~1910 · NY', tone: 'teal', status: 'emigrated', note: 'Golde Goodman (age 10 on the Sept. 18, 1920 S.S. New Rochelle manifest with mother Baila and Uncle Usher). Family records also name daughter Bertha Goodman.' },
-        { id: 'irving', x: 612, y: 274, w: 118, h: 52, title: 'Irving Spitalnick', sub: '1931–2019 · NY', tone: 'teal', status: 'emigrated', note: 'Irving Spitalnick (1931–2019), son of Oscar (Usher) Spitalnick and Eva Forman.' },
-        { id: 'ruth', x: 734, y: 274, w: 108, h: 52, title: 'Ruth Cherry', sub: 'New York', tone: 'teal', status: 'emigrated', note: 'Ruth Spitalnick Cherry, daughter of Oscar (Usher) Spitalnick and Eva Forman.' },
-        { id: 'florence', x: 856, y: 274, w: 118, h: 52, title: 'Florence Silfen', sub: 'New York', tone: 'teal', status: 'emigrated', note: 'Florence Spitalnick Silfen, daughter of Oscar (Usher) Spitalnick and Eva Forman.' },
-
-        // ==================== FOUR INDEPENDENT PETRIKOV BRANCHES SIDE BY SIDE ====================
-        // Branch 2 (Indigo): Aaron & Anna Spitalnik
-        { id: 'aaron', x: 1455, y: 42, w: 224, h: 56, title: 'Aaron & Anna Spitalnik', sub: '1870–1948 · Detroit / NY', tone: 'indigo', status: 'emigrated', note: 'Born May 1870 and married Anna Lieberman in May 1889 in Petrikov; arrived Dec. 1911 on the S.S. Kursk; buried in the Petrikower YMBA plot at United Hebrew Cemetery, Staten Island. 1936 petition also names children Chaya, Anna, Rose, and Hyman.' },
-        { id: 'mamie', x: 1390, y: 158, w: 136, h: 54, title: 'Mamie Zaretzky', sub: '1892–1976 · NY', tone: 'indigo', status: 'emigrated', note: 'Mamie (Meede) Spitalnik Zaretzky (1892–1976), married Hyman Zaretzky in NYC; all five children (Marcia, Anne, Elaine, Miriam, Harvey) are confirmed deceased.' },
-        { id: 'helen', x: 1655, y: 158, w: 124, h: 54, title: 'Helen Chalup', sub: '1908–2006 · NY', tone: 'indigo', status: 'emigrated', note: 'Helen (Elka) Spitalnick Chalup (1908–2006), married Harry Chalup in Brooklyn in 1928; 1938 petition and 1940 census name children Leslie/Lester and Adrienne.' },
-        { id: 'marcia_e', x: 1218, y: 274, w: 92, h: 52, title: 'Marcia Eber', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Marcia (Zaretzky) Eber (m. Mac Eber), confirmed deceased daughter of Mamie Spitalnik Zaretzky.' },
-        { id: 'anne_l', x: 1318, y: 274, w: 94, h: 52, title: 'Anne Lishnoff', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Anne (Zaretzky) Lishnoff (m. Malcolm Lishnoff), confirmed deceased daughter of Mamie Spitalnik Zaretzky.' },
-        { id: 'elaine_f', x: 1418, y: 274, w: 92, h: 52, title: 'Elaine Fine', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Elaine (Zaretzky) Fine (m. Harold Fine), confirmed deceased daughter of Mamie Spitalnik Zaretzky.' },
-        { id: 'miriam_b', x: 1524, y: 274, w: 108, h: 52, title: 'Miriam Berkowitz', sub: '1927–2022 · NY', tone: 'indigo', status: 'emigrated', note: 'Miriam "Mitzie" (Zaretzky) Berkowitz (Aug. 19, 1927 – May 17, 2022, Rockland County, NY; buried Cedar Park Cemetery, Paramus, NJ).' },
-        { id: 'harvey_z', x: 1640, y: 274, w: 112, h: 52, title: 'Harvey Zaretzky', sub: '1931–2011 · NY', tone: 'indigo', status: 'emigrated', note: 'Harvey Eli Zaretzky (Oct. 7, 1931 – May 9, 2011, Wesley Hills / Monsey, NY), son of Mamie Spitalnik Zaretzky and Hyman Zaretzky.' },
-
-        // Branch 3 (Amber): Abe & Beila Shpitalnick
-        { id: 'abe', x: 2000, y: 42, w: 230, h: 56, title: 'Abe & Beila Shpitalnick', sub: '1872–1949 · Philadelphia', tone: 'amber', status: 'emigrated', note: 'Abe Shpitalnick (b. 1872, nearby Narovlya; arr. 1908 on S.S. Estonia) and wife Beila (b. ~1875 in Petrikov; arr. 1923 on S.S. Zeeland, leaving son Boris in Narovlya). Settled in Philadelphia.' },
-        { id: 'mary', x: 1815, y: 158, w: 106, h: 54, title: 'Mary Kernitsky', sub: '1895–1961 · PA', tone: 'amber', status: 'emigrated', note: 'Mary Spitalnick Kernitsky (1895–1961), married Morris Kernitsky in Philadelphia in 1922; buried Montefiore Cemetery, Abington, PA.' },
-        { id: 'dora', x: 1921, y: 158, w: 94, h: 54, title: 'Dora Samuels', sub: 'Philadelphia', tone: 'amber', status: 'emigrated', note: 'Dora Spitalnick Samuels, named in Abe\'s 1922 naturalization petition and brother Sol\'s 1956 Philadelphia obituary.' },
-        { id: 'sol', x: 2019, y: 158, w: 94, h: 54, title: 'Sol Spitalny', sub: '1908–1956 · PA', tone: 'amber', status: 'emigrated', note: 'Sol Spitalny (1908–1956), married Minnie Ledis (1913–2005) in Philadelphia in 1936; buried Montefiore Cemetery, PA.' },
-        { id: 'meyer', x: 2117, y: 158, w: 94, h: 54, title: 'Meyer', sub: '1909–1962 · PA', tone: 'amber', status: 'emigrated', note: 'Meyer Spitalnick (1909–1962), married Sylvia Levin in Philadelphia in 1939; buried Roosevelt Memorial Park, PA.' },
-        { id: 'boris_abe', x: 2207, y: 158, w: 76, h: 54, title: 'Boris', sub: 'Narovlya', tone: 'amber', status: 'stayed', note: 'Son Boris Shpitalnik remained in Narovlya, Belarus when mother Beila emigrated to Philadelphia in 1923.' },
-        { id: 'rubin_k', x: 1815, y: 274, w: 118, h: 52, title: 'Rubin Kernitsky', sub: '1923–1995 · PA', tone: 'amber', status: 'emigrated', note: 'Confirmed deceased son of Mary Spitalnick Kernitsky and Morris Kernitsky (Jan. 13, 1923 – Oct. 9, 1995, Philadelphia, PA).' },
-        { id: 'george_sp', x: 2019, y: 274, w: 136, h: 52, title: 'Dr. George Spitalny', sub: 'Immunologist · PA/NJ', tone: 'amber', status: 'emigrated', note: 'Dr. George L. Spitalny, Ph.D., confirmed deceased son of Sol Spitalny and Minnie Ledis; immunologist at Princeton, Bristol-Myers Squibb, BioWa, and ERAD Therapeutics.' },
-
-        // Branch 4 (Rose): Shmuel & Chasya Shpitalnik (Belka — aligned to Oscar's Row 2 & Irving's Row 3)
-        { id: 'belka', x: 2458, y: 158, w: 256, h: 54, title: 'Shmuel & Chasya Shpitalnik', sub: '1896/1900–1941 · Belka', tone: 'rose', status: 'stayed', note: 'Shmuel (b. 1896) and Chasya (b. 1900) Shpitalnik of Belka, immediately outside Petrikov — Oscar\'s generation. Murdered in 1941–1942 (Belarus Book of Memory).' },
-        { id: 'volf', x: 2320, y: 274, w: 74, h: 52, title: 'Volf', sub: '1920s–41', tone: 'rose', status: 'stayed', note: 'Volf Shpitalnik (b. 1920s), Irving\'s generation; murdered in Belka in 1941–1942.' },
-        { id: 'evsey_b', x: 2402, y: 274, w: 76, h: 52, title: 'Evsey', sub: '1920s–41', tone: 'rose', status: 'stayed', note: 'Evsey Shpitalnik (b. 1920s), Irving\'s generation; murdered in Belka in 1941–1942.' },
-        { id: 'golda_b', x: 2486, y: 274, w: 76, h: 52, title: 'Golda', sub: '1920s–41', tone: 'rose', status: 'stayed', note: 'Golda Shpitalnik (b. 1920s), Irving\'s generation; murdered in Belka in 1941–1942.' },
-        { id: 'vladimir_b', x: 2576, y: 274, w: 88, h: 52, title: 'Vladimir', sub: '1920s–41', tone: 'rose', status: 'stayed', note: 'Vladimir Shpitalnik (b. 1920s), Irving\'s generation; murdered in Belka in 1941–1942.' }
-      ];
-
-      const TONES = {
-        teal:   { emigFill: '#ccfbf1', stayStripe: '#99f6e4', stroke: '#0d9488', title: '#0f172a', sub: '#0f766e' },
-        indigo: { emigFill: '#e0e7ff', stayStripe: '#c7d2fe', stroke: '#4f46e5', title: '#0f172a', sub: '#4338ca' },
-        amber:  { emigFill: '#fef3c7', stayStripe: '#fde68a', stroke: '#d97706', title: '#0f172a', sub: '#b45309' },
-        rose:   { emigFill: '#ffe4e6', stayStripe: '#fecdd3', stroke: '#be123c', title: '#0f172a', sub: '#9f1239' }
-      };
-
-      // Define subtle diagonal hatch patterns for "Stayed in Europe / USSR" nodes per branch color
+      // Hatch patterns for "Stayed in Europe / USSR"
       const defs = el('defs', {});
-      Object.entries(TONES).forEach(([key, t]) => {
+      Object.entries(TREE_TONES).forEach(([key, t]) => {
         const pat = el('pattern', { id: `hatch-${key}`, width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
         pat.appendChild(el('rect', { width: 8, height: 8, fill: '#ffffff' }));
         pat.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: t.stayStripe, 'stroke-width': 2.4 }));
@@ -975,44 +972,26 @@
       });
       svg.appendChild(defs);
 
-      // Subtle vertical dividers separating the four independent Petrikov branches
-      [1152, 1742, 2266].forEach(xPos => {
+      (cfg.dividers || []).forEach(xPos => {
         svg.appendChild(el('line', { x1: xPos, y1: 16, x2: xPos, y2: 315, stroke: '#e2e8f0', 'stroke-width': '1' }));
       });
 
-      const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
-
-      function connect(aId, bId) {
+      const byId = Object.fromEntries(cfg.nodes.map(n => [n.id, n]));
+      (cfg.edges || []).forEach(([aId, bId]) => {
         const a = byId[aId], b = byId[bId];
-        const t = TONES[a.tone];
+        if (!a || !b) return;
+        const t = TREE_TONES[a.tone] || TREE_TONES.teal;
         const x1 = a.x, y1 = a.y + a.h / 2;
         const x2 = b.x, y2 = b.y - b.h / 2;
         const midY = (y1 + y2) / 2;
         svg.appendChild(el('path', {
           d: `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`,
-          fill: 'none',
-          stroke: t.stroke,
-          'stroke-width': '1.7',
-          'stroke-opacity': '0.8'
+          fill: 'none', stroke: t.stroke, 'stroke-width': '1.7', 'stroke-opacity': '0.8'
         }));
-      }
+      });
 
-      // Confirmed parent-child links within each independent Petrikov branch
-      ['shmuylo', 'baila', 'chinya', 'oscar', 'chariva', 'pinye'].forEach(c => connect('elya', c));
-      ['abram', 'liev', 'evsey_sh', 'sonia'].forEach(c => connect('shmuylo', c));
-      connect('baila', 'golde');
-      ['irving', 'ruth', 'florence'].forEach(c => connect('oscar', c));
-
-      ['mamie', 'helen'].forEach(c => connect('aaron', c));
-      ['marcia_e', 'anne_l', 'elaine_f', 'miriam_b', 'harvey_z'].forEach(c => connect('mamie', c));
-      ['mary', 'dora', 'sol', 'meyer', 'boris_abe'].forEach(c => connect('abe', c));
-      connect('mary', 'rubin_k');
-      connect('sol', 'george_sp');
-      ['volf', 'evsey_b', 'golda_b', 'vladimir_b'].forEach(c => connect('belka', c));
-
-      // Draw nodes
-      NODES.forEach(n => {
-        const t = TONES[n.tone];
+      cfg.nodes.forEach(n => {
+        const t = TREE_TONES[n.tone] || TREE_TONES.teal;
         const stayed = n.status === 'stayed';
         const g = el('g', { class: 'tree-node' });
         g.appendChild(el('rect', {
@@ -1033,6 +1012,25 @@
         });
         svg.appendChild(g);
       });
+
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, '', `#tree=${id}`);
+      }
+    }
+
+    (function initTreesFromHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      let initial = 'petrikov';
+      if (h.startsWith('#tree=')) {
+        const cand = h.slice(6);
+        if (cand === 'janow') initial = 'grodno';
+        else if (window.TOWN_TREES && window.TOWN_TREES[cand]) initial = cand;
+        setTimeout(() => {
+          const sec = document.getElementById('petrikov-tree');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+      selectTree(initial, false);
     })();
   </script>
 </body>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jasonspitalnick.github.io/spitalnick-one-name-study/sitemap.xml
