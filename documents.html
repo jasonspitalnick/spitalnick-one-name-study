@@ -135,6 +135,21 @@
       border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
       font-size: 0.84rem; color: var(--faint);
     }
+    .idx-section { border-top: 1px solid var(--border); padding: 40px 0 64px; }
+    .idx-section h2 { font-family: Georgia, "Iowan Old Style", serif; margin: 0 0 8px; font-size: 1.55rem; }
+    .idx-section .sub { color: var(--muted); margin: 0 0 18px; font-size: 0.94rem; }
+    .idx-search {
+      width: 100%; max-width: 480px; padding: 10px 14px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 0.92rem; margin-bottom: 14px;
+    }
+    .idx-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+    .idx-table th, .idx-table td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .idx-table th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); }
+    .ext-pill {
+      display: inline-block; margin: 2px 6px 2px 0; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--subtle); font-size: 0.76rem; color: var(--accent);
+    }
+    .ext-pill:hover { background: var(--accent-soft); text-decoration: none; }
   </style>
 </head>
 <body>
@@ -172,6 +187,22 @@
     </div>
     <div class="count-bar" id="count-bar"></div>
     <div class="grid" id="doc-grid"></div>
+
+    <section class="idx-section" id="indexed-records">
+      <h2>Indexed Primary Records (External Links)</h2>
+      <p class="sub">Direct links to verified censuses, vital records, naturalizations, gravestones, obituaries, and official notices hosted on FamilySearch, Ancestry, NYC Historical Vital Records, the London Gazette, and cemetery archives.</p>
+      <input id="idx-search" class="idx-search" type="text" placeholder="Filter by ancestor name, town, or record type…" oninput="renderIndexed()" />
+      <div class="filter-row" id="idx-town-filters" style="margin-bottom:12px;"></div>
+      <div class="count-bar" id="idx-count"></div>
+      <div style="overflow-x:auto;">
+        <table class="idx-table">
+          <thead>
+            <tr><th>Ancestor</th><th>Dates</th><th>Branch / Lineage</th><th>Town</th><th>Primary Record Links</th></tr>
+          </thead>
+          <tbody id="idx-tbody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLb()">
@@ -352,6 +383,105 @@
         desc: "Personal statement and arrival declaration of Hana Spitalnic arriving in Melbourne aboard the Remo with four children from Soroca, Bessarabia to join her husband already in Australia."
       },
       {
+        file: "docs/usher-baila-manifest-1920-p2.jpg",
+        title: "S.S. New Rochelle Passenger Manifest (Page 2) — Destinations & Contacts",
+        year: "1920",
+        town: "Petrikov",
+        type: "Ship Manifest",
+        source: "NARA Ellis Island Passenger Arrival Records (List 28, facing page; Sept. 18, 1920)",
+        desc: "Right-hand facing page of the S.S. New Rochelle manifest recording destination addresses and family contacts in New York for Baila, Golde, and Usher."
+      },
+      {
+        file: "docs/bertha-goodman-marriage-1946.jpg",
+        title: "NYC Marriage Affidavit — Bertha Goodman & Hyman Resnick",
+        year: "1946",
+        town: "Petrikov",
+        type: "Vital Record",
+        source: "NYC Municipal Archives (1946)",
+        desc: "Records Bertha Goodman (born Sept. 3, 1921) as the daughter of Gedale Goodman and Bella Spitalnick, confirming Baila (Tante Beila) Goodman's second daughter alongside Golde."
+      },
+      {
+        file: "docs/chinya-falkovich-gravestone.jpg",
+        title: "Gravestone — Chinya Spitalnick Falkovich (1896–1986)",
+        year: "1986",
+        town: "Petrikov",
+        type: "Gravestone",
+        source: "Kursk Jewish Cemetery Archive (hojc.ru/ru/tombs/3025)",
+        desc: "Portrait gravestone in Kursk, Russia for Chinya Spitalnick Falkovich (1896–1986), sister of Oscar, Baila, Shmuylo, and Pinye."
+      },
+      {
+        file: "docs/morris-ruth-1950-census.jpg",
+        title: "1950 U.S. Federal Census — Morris & Ruth Spitalnick Household (Brooklyn)",
+        year: "1950",
+        town: "Kovno",
+        type: "Census",
+        source: "U.S. Census Bureau (Kings County, NY, ED 24-23, Sheet 11)",
+        desc: "1950 Brooklyn federal census sheet showing Morris Samuel Spitalnick and Ruth Strumwasser's household."
+      },
+      {
+        file: "docs/morris-ruth-1946-index.jpg",
+        title: "NYC Marriage License Index — Morris Spitalnick & Ruth Strumwasser",
+        year: "1946",
+        town: "Kovno",
+        type: "Vital Record",
+        source: "NYC Marriage License Index (#26838, Brooklyn, 1946)",
+        desc: "Official Brooklyn marriage index entry pairing Morris Spitalnick and Ruth Strumwasser under license #26838."
+      },
+      {
+        file: "docs/nathan-spitalnick-gravestone.jpg",
+        title: "Gravestone — Nathan Spitalnick (1898–1972)",
+        year: "1972",
+        town: "Terlytsia & Stepan",
+        type: "Gravestone",
+        source: "Hartford, CT (Find a Grave #169120218)",
+        desc: "Monument for Nathan Spitalnick (1898–1972), eldest son of Terlytsia immigrant Abraham Spitalnick and Rebecca Rosenfeld."
+      },
+      {
+        file: "docs/mae-hahn-spitalnick-gravestone.jpg",
+        title: "Gravestone — Mae Hahn Spitalnick",
+        year: "20th c.",
+        town: "Terlytsia & Stepan",
+        type: "Gravestone",
+        source: "Hartford, CT (Find a Grave #169120297)",
+        desc: "Monument for Mae Hahn Spitalnick, wife of Nathan Spitalnick (1898–1972) in Hartford, Connecticut."
+      },
+      {
+        file: "docs/charles-agnes-spitalnick-gravestone.jpg",
+        title: "Gravestone — Charles J. & Agnes M. Spitalnick",
+        year: "20th c.",
+        town: "Other U.S.",
+        type: "Gravestone",
+        source: "Find a Grave (#157576699)",
+        desc: "Shared monument for Charles J. and Agnes M. Spitalnick preserved in the study's inscription archive."
+      },
+      {
+        file: "docs/melbourne-sophie-leon-lipp.jpg",
+        title: "Memorial Monument — Sophie Spitalnic Lipp (1926–2023) & Leon Lipp",
+        year: "2023",
+        town: "Ataki & Soroca",
+        type: "Gravestone",
+        source: "Melbourne Chevra Kadisha (#30396)",
+        desc: "Melbourne monument for Soroca-born Sophie Spitalnic Lipp (1926–2023) and husband Leon Lipp, documenting their family including son Dr. Jeffrey Lipp (1951–1997)."
+      },
+      {
+        file: "docs/melbourne-maurice-simone.jpg",
+        title: "Memorial Monument — Maurice ('Morry') Spitalnic (1928–2017) & Simone",
+        year: "2017",
+        town: "Ataki & Soroca",
+        type: "Gravestone",
+        source: "Melbourne Chevra Kadisha (#47145)",
+        desc: "Shared Melbourne monument for Soroca-born Maurice 'Morry' Spitalnic (1928–2017) and Simone Rochman Spitalnic."
+      },
+      {
+        file: "docs/melbourne-solomon-ellen.jpg",
+        title: "Memorial Monument — Solomon ('Sol') Spitalnic (1932–2016) & Ellen Beer",
+        year: "2016",
+        town: "Ataki & Soroca",
+        type: "Gravestone",
+        source: "Melbourne Chevra Kadisha (#45087)",
+        desc: "Shared Melbourne monument for Solomon 'Sol' Spitalnic (1932–2016) and Ellen Beer Spitalnic."
+      },
+      {
         file: "docs/joseph-zaivy-petition-1939.jpg",
         title: "Naturalization Petition — Joseph Spitalnick (formerly Zaivy Spitalnic)",
         year: "1939",
@@ -426,6 +556,45 @@
 
     renderFilters();
     renderGrid();
+  </script>
+  <script src="indexed-records.js?v=1"></script>
+  <script>
+    const IDX_RECS = window.INDEXED_RECORDS || [];
+    let idxTown = "All";
+    const idxTowns = ["All", ...Array.from(new Set(IDX_RECS.map(r => r.town))).sort()];
+
+    function setIdxTown(t) { idxTown = t; renderIdxFilters(); renderIndexed(); }
+
+    function renderIdxFilters() {
+      document.getElementById('idx-town-filters').innerHTML =
+        '<span class="filter-label">Town</span>' +
+        idxTowns.map(t => `<button class="pill ${t === idxTown ? 'active' : ''}" onclick="setIdxTown('${t.replace(/'/g, "\\'")}')">${t}</button>`).join('');
+    }
+
+    function renderIndexed() {
+      const q = (document.getElementById('idx-search').value || '').trim().toLowerCase();
+      const toks = q ? q.split(/\s+/).filter(Boolean) : [];
+      const list = IDX_RECS.filter(r => {
+        if (idxTown !== "All" && r.town !== idxTown) return false;
+        if (!toks.length) return true;
+        const hay = [r.name, r.dates, r.lineage, r.location, r.town, ...r.links.map(l => l.label)].join(' ').toLowerCase();
+        return toks.every(tok => hay.includes(tok));
+      });
+      const totalLinks = list.reduce((s, r) => s + r.links.length, 0);
+      document.getElementById('idx-count').textContent = `Showing ${list.length} documented ancestors (${totalLinks} external primary-record links)`;
+      document.getElementById('idx-tbody').innerHTML = list.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td style="white-space:nowrap;">${r.dates}</td>
+          <td>${r.lineage}<div style="font-size:0.78rem;color:var(--faint);">${r.location}</div></td>
+          <td><span class="badge">${r.town}</span></td>
+          <td>${r.links.map(l => `<a class="ext-pill" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('')}</td>
+        </tr>
+      `).join('');
+    }
+
+    renderIdxFilters();
+    renderIndexed();
   </script>
 </body>
 </html>
