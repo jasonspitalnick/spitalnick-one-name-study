@@ -230,6 +230,231 @@
   <script>
     const DOCUMENTS = [
       {
+        file: "docs/turov-arthur-jean-1928-affidavit.jpg",
+        title: "Featured — 1928 Marriage Affidavit Solving the Turov Branch (Arthur Spetalnick & Jean Greenberg)",
+        year: "1928",
+        town: "Turov",
+        type: "Vital Record",
+        source: "NYC Municipal Archives (Bronx License #3424, p. 3; May 29, 1928)",
+        desc: "Centerpiece discovery: Arthur Spetalnick of 1245 Ward Ave., Bronx signs his parents as Jacob Spetalnick and Gena Friedman — proving he was brother to Ralph Spetalnick and connecting Ronald Spetalnick's five sons directly to Turov, Belarus."
+      },
+      {
+        file: "docs/turov-arthur-jean-1928-cert.jpg",
+        title: "NYC Marriage Certificate — Arthur Spetalnick & Jean Greenberg",
+        year: "1928",
+        town: "Turov",
+        type: "Vital Record",
+        source: "NYC Municipal Archives (Bronx #3514; June 10, 1928)",
+        desc: "Marriage certificate recording the June 10, 1928 wedding of Arthur Spetalnick and Jean Greenberg, naming parents Jacob and Geana Friedman."
+      },
+      {
+        file: "docs/turov-jacob-1940-death.jpg",
+        title: "NYC Death Certificate — Jacob Spitalnick (1245 Ward Ave., Bronx)",
+        year: "1940",
+        town: "Turov",
+        type: "Vital Record",
+        source: "NYC Municipal Archives (Bronx #1431; Feb. 9, 1940)",
+        desc: "Records the death of Turov immigrant Jacob Spitalnick on Feb. 9, 1940 at 1245 Ward Avenue, Bronx (wife Jennie, reported age 62)."
+      },
+      {
+        file: "docs/turov-arthur-jennie-1950-3606228.jpg",
+        title: "1950 U.S. Census — Arthur & Jean Spetalnick Household (Queens, NY)",
+        year: "1950",
+        town: "Turov",
+        type: "Census",
+        source: "NARA 1950 Census (Queens, NY, ED 41-2151A, Sheet 8, Schedule 3606228)",
+        desc: "Records Arthur, Jean, Ronald (20), and Lenore (14) in Queens, with widowed Jennie and Lillian in a separate household in the same building."
+      },
+      {
+        file: "docs/stepney-simon-spital-gazette-1944.jpg",
+        title: "London Gazette Legal Name Change — Simon Spitalnick to Simon Spital",
+        year: "1944",
+        town: "London (Stepney)",
+        type: "Naturalization",
+        source: "The London Gazette (Issue 36800, p. 5306, Notice 173; Nov. 17, 1944)",
+        desc: "Official British public notice announcing Simon Spitalnick's intention to legally shorten his surname to Simon Spital — explaining the UK Spital branch."
+      },
+      {
+        file: "docs/kyiv-william-1938-death.jpg",
+        title: "NYC Death Certificate — William Spitalnik (Husband of Bluma)",
+        year: "1938",
+        town: "Chepovichi & Kyiv",
+        type: "Vital Record",
+        source: "NYC Municipal Archives (Bronx #9872; Nov. 13, 1938)",
+        desc: "Records William Spitalnik (jewelry salesman, husband of Bluma, died Nov. 13, 1938 aged 69) with parents listed as Israel and Bessie Weinstein."
+      },
+      {
+        file: "docs/kobelyaki-joseph-alice-1950-3407169.jpg",
+        title: "1950 U.S. Census — Joseph & Alice Spitalnick (Atlantic City, NJ)",
+        year: "1950",
+        town: "Kobelyaki",
+        type: "Census",
+        source: "NARA 1950 Census (Atlantic City, NJ, ED 22-37, Sheet 17, Schedule 3407169)",
+        desc: "Records Joseph and Alice (indexed Spitanick) at 203 Vermont Avenue with daughter Nancy (5) and son Theodore (7) — matching Theodore Harvey's 1958 high school address."
+      },
+      {
+        file: "docs/kobelyaki-theodore-nancy-nj-1970-index-06234.jpg",
+        title: "NJ Marriage Index — Theodore H. Spitalnick & Nancy R. Lipschutz",
+        year: "1970",
+        town: "Kobelyaki",
+        type: "Vital Record",
+        source: "NJ Dept. of Health Groom Index (1970, p. 851, File #06234)",
+        desc: "March 1970 Atlantic City marriage index entry for Theodore H. Spitalnick and Nancy R. Lipschutz, bridging the Atlantic City and Georgia branches."
+      },
+      {
+        file: "docs/minsk-frank-rose-1950-3627377.jpg",
+        title: "1950 U.S. Census — Frank & Rose Spitulnik (Hornell, NY)",
+        year: "1950",
+        town: "Minsk & Davydovka",
+        type: "Census",
+        source: "NARA 1950 Census (Steuben County, NY, ED 51-75, Sheet 71, Schedule 3627377)",
+        desc: "Hornell household of Minsk immigrants Frank (64) and Rose Cominsky Spitulnik (60) with daughter Pauline (20)."
+      },
+      {
+        file: "docs/minsk-ben-dorothy-1950-3627684.jpg",
+        title: "1950 U.S. Census — Ben & Dorothy Spitulnik (Hornell, NY, Sheet 1)",
+        year: "1950",
+        town: "Minsk & Davydovka",
+        type: "Census",
+        source: "NARA 1950 Census (Steuben County, NY, ED 51-81, Sheet 1, Schedule 3627684)",
+        desc: "Documents Bennie Spitulnik of Hornell and wife Dorothy Spitalnick of Scranton (uniting the two Minsk branches) with son Jack (8)."
+      },
+      {
+        file: "docs/minsk-hornell-continuation-isadore-1950-3627637.jpg",
+        title: "1950 U.S. Census — Hornell Continuation & Isadore Spitulnik Household (Sheet 2)",
+        year: "1950",
+        town: "Minsk & Davydovka",
+        type: "Census",
+        source: "NARA 1950 Census (Steuben County, NY, ED 51-81, Sheet 2, Schedule 3627637)",
+        desc: "Continuation of Bennie & Dorothy's household (daughter Arlene, 5) followed by Isadore and Dorothy Spitulnik with sons Michael, Gary, and Robert."
+      },
+      {
+        file: "docs/minsk-harry-hornell-1950-3627730.jpg",
+        title: "1950 U.S. Census — Harry H. Spitulnik Household (Hornell, NY)",
+        year: "1950",
+        town: "Minsk & Davydovka",
+        type: "Census",
+        source: "NARA 1950 Census (Steuben County, NY, ED 51-91, Sheet 6, Schedule 3627730)",
+        desc: "Hornell household of Harry H. Spitulnik (30), son of Frank and Rose, with his wife and children."
+      },
+      {
+        file: "docs/minsk-sol-florence-1950-5034721.jpg",
+        title: "1950 U.S. Census — Sol & Florence Spitulnik (Towanda, PA)",
+        year: "1950",
+        town: "Minsk & Davydovka",
+        type: "Census",
+        source: "NARA 1950 Census (Bradford County, PA, ED 8-59, Sheet 72, Schedule 5034721)",
+        desc: "Records Sol J. and Florence Legumsky Spitulnik with children Jerry (11) and Susan (8) in Towanda, Bradford County, PA."
+      },
+      {
+        file: "docs/minsk-joseph-sarah-1950-5261659.jpg",
+        title: "1950 U.S. Census — Joseph & Sarah Spitalnick (Scranton, PA)",
+        year: "1950",
+        town: "Minsk & Davydovka",
+        type: "Census",
+        source: "NARA 1950 Census (Scranton, PA, ED 79-149, Sheet 1, Schedule 5261659)",
+        desc: "Scranton household of Davydovka/Minsk immigrants Joseph R. (62) and Sarah Chertok Spitalnick (61) with son David (24)."
+      },
+      {
+        file: "docs/terlytsia-harry-rose-1950-3374456.jpg",
+        title: "1950 U.S. Census — Harry Herschel & Rose Spitalneck (Newark, NJ)",
+        year: "1950",
+        town: "Terlytsia & Stepan",
+        type: "Census",
+        source: "NARA 1950 Census (Newark, NJ, ED 30-309, Sheet 5, Schedule 3374456)",
+        desc: "Newark household of Terlytsia immigrant Harry Herschel (65) and Rose (61) with sons Joseph and Donald."
+      },
+      {
+        file: "docs/terlytsia-raymond-evelyn-1950-3343589.jpg",
+        title: "1950 U.S. Census — Raymond & Evelyn Spitalnick (Maplewood, NJ)",
+        year: "1950",
+        town: "Terlytsia & Stepan",
+        type: "Census",
+        source: "NARA 1950 Census (Essex County, NJ, ED 7-142, Sheet 3, Schedule 3343589)",
+        desc: "Maplewood household of Raymond Spitalnick (son of Harry Herschel & Rose) and Evelyn Feins Hyman with their children."
+      },
+      {
+        file: "docs/terlytsia-edward-elsie-1950-3446996.jpg",
+        title: "1950 U.S. Census — Edward & Elsie Spitalnick (Newark, NJ)",
+        year: "1950",
+        town: "Terlytsia & Stepan",
+        type: "Census",
+        source: "NARA 1950 Census (Newark, NJ, ED 30-641, Sheet 3, Schedule 3446996)",
+        desc: "Newark household of Edward Spitalnick (45, son of Abraham & Rebecca) and wife Elsie A. (43)."
+      },
+      {
+        file: "docs/terlytsia-max-gussie-1950-3574660.jpg",
+        title: "1950 U.S. Census — Max & Gussie Spitalnick (Brooklyn, NY)",
+        year: "1950",
+        town: "Terlytsia & Stepan",
+        type: "Census",
+        source: "NARA 1950 Census (Kings County, NY, ED 24-1748, Sheet 2, Schedule 3574660)",
+        desc: "Brooklyn household of Russia-born Max (79) and Gussie Schneir Spitalnick (74) of the Terlytsia/Stepan branch."
+      },
+      {
+        file: "docs/terlytsia-melvin-edith-1950-3916253.jpg",
+        title: "1950 U.S. Census — Melvin & Edith Spitalnick (Manhattan, NY)",
+        year: "1950",
+        town: "Terlytsia & Stepan",
+        type: "Census",
+        source: "NARA 1950 Census (New York County, NY, ED 31-142, Sheet 10, Schedule 3916253)",
+        desc: "Manhattan household of Melvin R. Spitalnick (26, grandson of Max & Gussie) with mother Edith (49)."
+      },
+      {
+        file: "docs/terlytsia-erwin-mildred-1950-399229.jpg",
+        title: "1950 U.S. Census — Erwin ('Ed') & Mildred Spitalnick (Los Angeles, CA)",
+        year: "1950",
+        town: "Chepovichi & Kyiv",
+        type: "Census",
+        source: "NARA 1950 Census (Los Angeles, CA, ED 66-1001, Sheet 6, Schedule 399229)",
+        desc: "Los Angeles household of Erwin 'Ed' Spitalnick (son of Sam & Elsie, grandson of William & Bluma) and Mildred with sons William R. and Alan R."
+      },
+      {
+        file: "docs/vilna-jack-alice-1950-3856846.jpg",
+        title: "1950 U.S. Census — Jack & Alice Spitalnik (Yonkers, NY)",
+        year: "1950",
+        town: "Vilna (Vilnius)",
+        type: "Census",
+        source: "NARA 1950 Census (Yonkers, NY, ED 74-8, Sheet 11, Schedule 3856846)",
+        desc: "Yonkers household of Jack (son of Vilna immigrants Louis & Molly) and Alice Spitalnik with children Jeffrey, Dale, and Jane."
+      },
+      {
+        file: "docs/vilna-herbert-evelyn-1950-3821120.jpg",
+        title: "1950 U.S. Census — Herbert & Evelyn Spetalnik (Brooklyn, NY)",
+        year: "1950",
+        town: "Vilna (Vilnius)",
+        type: "Census",
+        source: "NARA 1950 Census (Kings County, NY, ED 24-3171, Sheet 16, Schedule 3821120)",
+        desc: "Brooklyn household of Herbert Spetalnik (26, son of Vilna immigrants Hyman & Sarah Kitt) and Evelyn with one-year-old daughter Ellyn."
+      },
+      {
+        file: "docs/vilna-herman-sarah-1950-3862078.jpg",
+        title: "1950 U.S. Census — Herman & Sarah Spetalnick (Brooklyn, NY)",
+        year: "1950",
+        town: "Vilna (Vilnius)",
+        type: "Census",
+        source: "NARA 1950 Census (Kings County, NY, ED 24-3546, Sheet 16, Schedule 3862078)",
+        desc: "Brooklyn household of Herman/Hyman and Sarah Spetalnick of the Vilna branch."
+      },
+      {
+        file: "docs/sirvintos-abraham-mildred-1950-3639236.jpg",
+        title: "1950 U.S. Census — Abraham I. & Mildred Spitelnik (Bronx, NY)",
+        year: "1950",
+        town: "Širvintos",
+        type: "Census",
+        source: "NARA 1950 Census (Bronx, NY, ED 3-45, Sheet 2, Schedule 3639236)",
+        desc: "Bronx household of Abraham I. Spitelnik and Mildred with sons Michael E. and Lloyd I. (probable Širvintos branch lead)."
+      },
+      {
+        file: "docs/sirvintos-solomon-beatrice-lead-1950-3639188.jpg",
+        title: "1950 U.S. Census — Solomon & Beatrice Spitalnik Lead (Bronx, NY)",
+        year: "1950",
+        town: "Širvintos",
+        type: "Census",
+        source: "NARA 1950 Census (Bronx, NY, ED 3-45, Sheet 9, Schedule 3639188)",
+        desc: "Bronx household in the same enumeration district as Abraham I. Spitelnik showing Solomon (60) and Beatrice (51); held as an active research lead."
+      },
+      {
         file: "docs/petrikov-duma-1906-p1.jpg",
         title: "Petrikov Russian Imperial Duma Voter List (1907, Entry #1985)",
         year: "1907",

@@ -18,7 +18,7 @@ window.STUDY_DATA = {
       usFamilies: [
         { name: "Oscar (Usher) Spitalnick (1897–1990) & Eva Forman (1902–1991)", places: "Brooklyn, Bronx & Great Neck", detail: "Son of Elya Reuven (1864–1941). Sailed from Danzig on the S.S. New Rochelle with sister Baila, arriving in New York on Sept. 18, 1920. Children: Irving, Ruth Spitalnick Cherry, and Florence Spitalnick Silfen." },
         { name: "Baila (Tante Beila) Spitalnick Goodman (~1890–1982) & Gedale Goodman (d. 1973)", places: "Petrikov › Bronx, NY", detail: "Daughter of Elya Reuven and older sister of Oscar. Arrived Sept. 18, 1920 on the S.S. New Rochelle with daughter Golde and brother Usher; buried in the Petrikower YMBA plot at United Hebrew Cemetery, Staten Island." },
-        { name: "Aaron Spitalnik (1870–1948) & Anna Lieberman", places: "Detroit & Bronx", detail: "Born and married in Petrikov; arrived Dec. 1911 on the S.S. Kursk. Children include Helen Chalup (1908–2006) and Mamie Zaretsky." }
+        { name: "Aaron Spitalnik (1870–1948) & Anna Lieberman", places: "Detroit & Bronx", detail: "Born and married in Petrikov; arrived Dec. 1911 on the S.S. Kursk. Children include Helen Chalup (1908–2006; children Leslie d. 2019, Adrienne, Rochelle) and Mamie Zaretsky (1892–1976; grandson Michael Zaretzky d. 2013)." }
       ],
       euroFamilies: [
         { name: "Elya Reuven (1864–1941) & Sara Esther Spitalnick (1870–1941)", places: "Petrikov, Belarus", detail: "Tailor in Petrikov; both murdered during the 1941 German occupation." },
@@ -65,7 +65,7 @@ window.STUDY_DATA = {
       usStory: "An ancient town along the Pripyat River just 25 miles west of Petrikov. Two distinct families from Turov settled in the Bronx in the early 1900s.",
       euroStory: "Sat just upriver from Petrikov along the Pripyat; its Spitalnick families likely shared earlier roots with neighboring Mozyr-district towns.",
       usFamilies: [
-        { name: "Jacob Spetalnick (1873–1940) & Genendel Friedman", places: "Bronx, NY & Saskatchewan", detail: "Son of Morris; arrived from Turov in 1922 on the S.S. George Washington. Son Ralph Spetalnick (1924–c.1974, Bronx → Regina, SK; m. Minnie)." },
+        { name: "Jacob Spetalnick (c.1877–1940) & Genendel (Gena/Jennie) Friedman", places: "Bronx, Queens & Saskatchewan", detail: "Arrived from Turov in 1922 on the S.S. George Washington (lived at 1245 Ward Ave., Bronx). Confirmed sons: Arthur Spetalnick (1905/07–1987, m. Jean Greenberg 1928; son Ronald & daughter Lenore) and Ralph Spetalnick (1924–c.1974, Bronx → Regina, SK; m. Minnie); also Morris, Max, and Lillian." },
         { name: "Isidore Spitalnik (1878–1931) & Ella Ginsberg", places: "Bronx, NY", detail: "Son of Elias; buried in the Turover society plot at Mount Zion Cemetery in Queens. Daughter Fay Spitalnik (c.1904–1959, Bronx)." }
       ],
       euroFamilies: [
@@ -255,7 +255,7 @@ window.STUDY_DATA = {
       usStory: "Illustrates how immigration era shaped spelling: early 1900s arrivals from Kyiv became Spitalnick, while late-20th-century Soviet emigrants from Chepovichi kept Shpitalnik.",
       euroStory: "Connects the Pripyat River communities of Belarus southward into northern and central Ukraine.",
       usFamilies: [
-        { name: "William Spitalnick (c.1864–1938) & Bluma Rackitty", places: "New York, New Jersey & California", detail: "Settled in New York and New Jersey (deed 143, Riverside Cemetery). Son Samuel 'Sam' Spitalnick (1898–1985, NY → Orange County, CA; m. Elsie Kern; son Erwin 'Ed' 1920–2006, Fullerton, CA). Probable older son Joseph Spitalnick (b. 1889, arr. Nov. 1902 from Kyiv on S.S. Kroonland; m. Tillie Radus; daughter Ruth Spitalnick Wolfson 1912–2006)." },
+        { name: "William Spitalnick (c.1864/69–1938) & Bluma Rackitty", places: "New York, New Jersey & California", detail: "Settled in New York and New Jersey (deed 143, Riverside Cemetery; 1938 Bronx death cert #9872 records parents Israel & Bessie Weinstein). Son Samuel 'Sam' Spitalnick (1898–1985, NY → Orange County, CA; m. Elsie Kern; son Erwin 'Ed' 1920–2006, Fullerton, CA). Probable older son Joseph Spitalnick (b. 1889, arr. Nov. 1902 from Kyiv on S.S. Kroonland; m. Tillie Radus; daughter Ruth Spitalnick Wolfson 1912–2006)." },
         { name: "Yontl (1916–1994) & Yakov (1920–2005) Shpitalnik", places: "Brooklyn, NY", detail: "Sons of Peyse & Reyzl Kofman of Chepovichi." }
       ],
       euroFamilies: [
