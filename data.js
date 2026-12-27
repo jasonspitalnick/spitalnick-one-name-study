@@ -42,11 +42,11 @@ window.STUDY_DATA = {
       usStory: "The largest single source of American Spitalnicks. Between 1898 and 1910, several brothers and cousins left this area near Uman and built families across Connecticut, New Jersey, and New York.",
       euroStory: "Central Ukrainian shtetl cluster near Uman that served as the launching point for seven interconnected American households.",
       usFamilies: [
-        { name: "Abraham Spitalnick (1875–1938) & Rebecca Rosenfeld", places: "Hartford & Newark", detail: "Son of Israel; naturalized in Rhode Island in 1898. Children include Nathan (1898–1966), Edward, and Ida Lazer." },
-        { name: "Harry Herschel Spitalneck (1883–1967) & Rose", places: "Newark & Maplewood, NJ", detail: "Brother of Abraham; naturalized in Newark in 1924. Children include Raymond (1912–1966), Joseph, and Donald." },
+        { name: "Abraham Spitalnick (1875–1938) & Rebecca Rosenfeld", places: "Hartford, Newark, Toms River & Delray Beach", detail: "Son of Israel; naturalized in Rhode Island in 1898. Children: Nathan (1898–1972; children Alvin E. 1922–2005, Adele Slitt 1928–2010, Eleanor Rosenblatt 1930–2012), William (1900–2000), Bertha Baum (1902–2005), Edward (1904–1975; daughter Beverly Conley 1927–2001), and Ida Lazer." },
+        { name: "Harry Herschel Spitalneck (1883–1967) & Rose", places: "Newark & Maplewood, NJ", detail: "Brother of Abraham; naturalized in Newark in 1924. Children include Raymond (1912–1966, m. Evelyn Feins Hyman), Joseph, and Donald." },
         { name: "David Spitalnick (1877–1914) & Minnie", places: "Newark, NJ", detail: "Arrived Sept. 1901 on the S.S. Statendam to join brother Abraham. Children: Jacob, Bertha, and Rose." },
-        { name: "Max Spitalnick (b. 1875) & Gussie Schneir", places: "Brooklyn, Miami & Los Angeles", detail: "Settled in Brooklyn; children include Charles (b. 1898), Harry (1906–1979), Samuel, and Hyman." },
-        { name: "William Spitalnick (b. 1865) & Betsey", places: "Brooklyn, Bronx & Los Angeles", detail: "Son Sam (b. 1898) arrived Nov. 1902 on the S.S. Kroonland and married Elsie Kern; grandson Erwin settled in Los Angeles." }
+        { name: "Max Spitalnick (b. 1875) & Gussie Schneir", places: "Brooklyn, Miami & Los Angeles", detail: "Settled in Brooklyn; children include Charles (b. 1898; son Melvin R. 1923–2001, North Hollywood), Harry (1906–1979, m. Reba Liebman; daughter Claire Korman 1929–2004), Samuel, and Hyman J. (1916–1992, Miami)." },
+        { name: "William Spitalnick (b. 1865) & Betsey", places: "Brooklyn, Bronx & Orange County, CA", detail: "Son Sam (1898–1985, Orange County, CA) arrived Nov. 1902 on the S.S. Kroonland and married Elsie Kern; grandson Erwin 'Ed' Spitalnick (1920–2006, Fullerton, CA)." }
       ],
       euroFamilies: [
         { name: "Israel & Yitzchak Spitalnick (19th century)", places: "Terlytsia, Ukraine", detail: "Fathers of the brothers who emigrated to Hartford and Newark around 1898–1904." }
