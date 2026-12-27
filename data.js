@@ -132,7 +132,7 @@ window.STUDY_DATA = {
       usStory: "A town southwest of Minsk that anchored a well-documented Brooklyn and Miami Spitalnik family.",
       euroStory: "Historically known as Lechowich, linking the Minsk and Pinsk Jewish communities.",
       usFamilies: [
-        { name: "Israel Spitalnik (1886–1928) & Pauline Bushel", places: "Brooklyn & Miami", detail: "Israel (1886–1928) › Moses 'Moe' B. Spitalnik (b. 1908) & Hannah Litt" }
+        { name: "Israel Spitalnik (1886–1928) & Pauline Bushel", places: "Brooklyn & Miami", detail: "Children: Moses 'Moe' B. Spitalnik (1907–1978, NY → FL; m. Hannah Litt), Miriam Spitalnik Hilk (1909–1992, NY), and Florence Spitalnik Roberts (1917–2006, NY → VA)." }
       ],
       euroFamilies: [
         { name: "Lechowich 19th-Century Households", places: "Lyakhavichy, Belarus", detail: "Ancestral town of Israel Spitalnik prior to emigration." }
@@ -213,7 +213,7 @@ window.STUDY_DATA = {
       usStory: "One of the oldest documented Spitalnick strongholds in Europe, sending Solomon Spitalnik to Brooklyn in 1907.",
       euroStory: "Lithuanian tax lists preserve two massive multi-generation families who remained in this district for over 160 years, beginning in 1748.",
       usFamilies: [
-        { name: "Solomon Spitalnik (b. 1889) & Anna Freed", places: "Brooklyn, NY", detail: "Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric." }
+        { name: "Solomon Spitalnik (b. 1889) & Anna Freed", places: "Brooklyn & Rochester, NY", detail: "Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric. Daughter Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY); granddaughter Joellen Albert-Smithe Goldman (c. 1950–2019, Penfield, NY)." }
       ],
       euroFamilies: [
         { name: "Movsha Vulfowicz Shpitalnik (b. 1748) & descendants", places: "Bagaslaviškis / Širvintos", detail: "36 archival records spanning 1748–1915, including son Borukh Vulf (b. 1803)." },
@@ -234,8 +234,8 @@ window.STUDY_DATA = {
       usStory: "Sent two documented families to New York in the early 1900s while remaining the single largest Old-World home of the surname.",
       euroStory: "More than 220 tax lists, conscription files, and interwar passports trace Vilna Spitalnik families back to 1774.",
       usFamilies: [
-        { name: "Louis Spitalnik (b. 1890) & Molly", places: "Yonkers, NY", detail: "Born in Vilna; settled in Yonkers." },
-        { name: "Hyman Spetalnick (1893–1974) & Sarah Kitt", places: "Brooklyn & Kingston, NY", detail: "Born in Vilna; sons Max, William & Herbert." }
+        { name: "Louis Spitalnik (b. 1890) & Molly", places: "Yonkers, NY & Florida", detail: "Born in Vilna; settled in Yonkers. Children: Philip (1908–1989, NY → FL; daughter Cherie Spitalnik Becker 1936–1999), Jack (1912–1987, NY; son Jeffrey 1939–2009), and Ida Spitalnik Goldstein (1914–2008, NY → FL); son Paul adopted the surname Spencer." },
+        { name: "Hyman Spetalnick (1893–1974) & Sarah Kitt", places: "Brooklyn, Kingston, Arizona & Florida", detail: "Born in Vilna; sons Max/Mack Spetalnik (1914–1996, NY), William Spetalnick (1918–2005, NY → AZ), and Herbert Spetalnik (1924–1993, NY → FL)." }
       ],
       euroFamilies: [
         { name: "Kivel ben Eliash Shpitalnik (b. 1774) & descendants", places: "Vilna, Lithuania", detail: "Early tax-list lineage documented from 1774 through 1892." },
@@ -278,7 +278,7 @@ window.STUDY_DATA = {
       usStory: "The easternmost bridged town in the study, across the Dnieper River in Poltava province.",
       euroStory: "A smaller Left-Bank Ukrainian Jewish community east of the Dnieper.",
       usFamilies: [
-        { name: "David Spetalnick (1875–1930) & Mary Balachorery", places: "Philadelphia & Atlantic City", detail: "Sailed from Hamburg in May 1904 on the S.S. Pretoria; sons Hiam (b. 1906) and Joseph (b. 1911)." }
+        { name: "David Spetalnick (1875–1930) & Mary Balachorery", places: "Philadelphia, Atlantic City & Florida", detail: "Sailed from Hamburg in May 1904 on the S.S. Pretoria. Sons: Theodore H. Spitalnick (1906–1939, PA → NJ; son David A. Spitalnick 1935/36–2019, Atlantic City) and Joseph Spitalnick (1911–1984, NJ → FL)." }
       ],
       euroFamilies: [
         { name: "Kobelyaki 19th-Century Records", places: "Kobelyaki, Poltava", detail: "Home town of David Spetalnick prior to his 1904 departure." }
