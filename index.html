@@ -534,16 +534,16 @@
     <div class="wrap">
       <h2>Case Study: The Petrikov Family Tree</h2>
       <p class="sub">
-        A visual look at how one town's branches connect across Belarus, Russia, and New York — including confirmed historical lineages (solid lines) and probable Petrikov connections currently under research (dashed lines). Click any box for details.
+        A visual look at the Spitalnick and Shpitalnik families of Petrikov, Belarus — starting with Elya Reuven and Sara Esther and showing the full breadth of Petrikov branches that left for America alongside those who stayed in Belarus, Russia, and Israel. Click any box for details.
       </p>
 
       <div class="tree-shell">
         <div class="tree-legend">
-          <span><strong>───</strong> Confirmed historical link</span>
-          <span><strong>- - -</strong> Probable Petrikov connection (under research)</span>
+          <span><strong>───</strong> Confirmed family link</span>
+          <span><strong>- - -</strong> Same town / probable Petrikov relatives (under research)</span>
           <span>Only confirmed deceased ancestors are shown</span>
         </div>
-        <svg id="petrikov-svg" viewBox="0 0 1040 470" style="width:100%;min-width:780px;height:auto;display:block;"></svg>
+        <svg id="petrikov-svg" viewBox="0 0 1180 375" style="width:100%;min-width:860px;height:auto;display:block;"></svg>
         <div id="tree-note" class="tree-note">
           <strong>Elya Reuven (1864–1941) &amp; Sara Esther (1870–1941):</strong> Tailor in Petrikov, listed as member #105 of the Petrikov Great Synagogue in 1924. Both were murdered during the 1941 German occupation.
         </div>
@@ -906,27 +906,25 @@
       if (!svg) return;
 
       const NODES = [
-        // Row 1: 1774–1858 Imperial Tax Censuses (4 Houses)
-        { id: 'rev1', x: 160, y: 36, w: 195, h: 46, title: 'Mordukh ben Meer', sub: 'b. 1774 · 1834–58 Census', tone: 'slate', note: 'One of four Petrikov Shpitalnik households in imperial tax censuses (38 records; sons Dovid, Shender, Abram, Leyba).' },
-        { id: 'rev2', x: 385, y: 36, w: 195, h: 46, title: 'Gets ben Dovid', sub: 'b. 1784 · 1834–58 Census', tone: 'slate', note: 'Second Petrikov census house (30 records; sons Yankel, Aron, Abram, Iosel).' },
-        { id: 'rev3', x: 610, y: 36, w: 195, h: 46, title: 'Shloma ben Shmoylo', sub: 'b. 1794 · 1834–58 Census', tone: 'slate', note: 'Third Petrikov census house (13 records; sons Abram and Movsha).' },
-        { id: 'rev4', x: 835, y: 36, w: 195, h: 46, title: 'Iosel ben Yuda / Girsh', sub: '1834–58 Census House', tone: 'slate', note: 'Fourth Petrikov census house, linked to the Bregman family who later preserved Elya and Sara Esther\'s Yad Vashem testimonies.' },
+        // Row 1: Turn-of-the-Century Petrikov Families (starting at Elya Reuven & Sara Esther)
+        { id: 'elya', x: 340, y: 52, w: 300, h: 56, title: 'Elya Reuven & Sara Esther', sub: '1864–1941 · Petrikov Great Synagogue #105', tone: 'teal', note: 'Elya Reuven (Elya Abramovich) Spitalnick (1864–1941), tailor in Petrikov, and wife Sara Esther (1870–1941). Both were murdered in Petrikov during the 1941 German occupation.' },
+        { id: 'aaron', x: 755, y: 52, w: 168, h: 56, title: 'Aaron & Anna Spitalnik', sub: '1870–1948 · Left 1911 › NY', tone: 'amber', note: 'Born May 1870 and married Anna Lieberman in May 1889 in Petrikov; arrived Dec. 1911 on the S.S. Kursk; buried in the Petrikower YMBA plot at United Hebrew Cemetery, Staten Island (same plot as Baila Goodman).' },
+        { id: 'abe', x: 932, y: 52, w: 162, h: 56, title: 'Abe & Beila Shpitalnick', sub: '1872–1949 · Left › Phila.', tone: 'amber', note: 'Abe Shpitalnick (b. 1872, nearby Narovlya; arr. 1908 on S.S. Estonia) and wife Beila (b. ~1875 in Petrikov; arr. 1923 on S.S. Zeeland, leaving son Boris in Narovlya). Settled in Philadelphia.' },
+        { id: 'belka', x: 1098, y: 52, w: 150, h: 56, title: 'Shmuel & Chasya', sub: 'Belka · Stayed · 1941', tone: 'amber', note: 'Shmuel (b. 1896) and Chasya (b. 1900) Shpitalnik of Belka, a village immediately outside Petrikov. Murdered in 1941–1942 (Belarus Book of Memory).' },
 
-        // Row 2: 19th-Century Patriarchs
-        { id: 'elya', x: 430, y: 145, w: 280, h: 56, title: 'Elya Reuven & Sara Esther', sub: '1864–1941 · Petrikov Great Synagogue #105', tone: 'teal', note: 'Elya Reuven (Elya Abramovich) Spitalnick (1864–1941), tailor in Petrikov, and wife Sara Esther (1870–1941). Both were murdered in Petrikov in 1941.' },
-        { id: 'aaron', x: 855, y: 145, w: 250, h: 56, title: 'Aaron Spitalnik & Anna Lieberman', sub: '1870–1948 · Petrikov › Detroit / Bronx', tone: 'amber', note: 'Born May 1870 and married 1889 in Petrikov; arrived Dec. 1911 on the S.S. Kursk; buried in the Petrikower YMBA plot on Staten Island.' },
+        // Row 2: Next Generation — Who Left vs. Who Stayed
+        { id: 'shmuylo', x: 85, y: 185, w: 146, h: 56, title: 'Shmuylo & Chaya', sub: 'b. ~1880 · Stayed', tone: 'teal', note: 'Confirmed older brother of Baila, Oscar, and Pinye. Shmuylo Elyev Shpitalnik (age 44 in 1924) prayed alongside Elya at the Petrikov Great Synagogue; wife Chaya.' },
+        { id: 'baila', x: 222, y: 185, w: 114, h: 56, title: 'Baila Goodman', sub: '~1890–1982 · Left', tone: 'teal', note: 'Baila (Tante Beila) Spitalnick Goodman sailed from Danzig on the S.S. New Rochelle alongside brother Usher (Sept. 18, 1920) with daughter Golde to join husband Gedale Goodman in the Bronx. Buried in Petrikower YMBA, Staten Island.' },
+        { id: 'oscar', x: 356, y: 185, w: 138, h: 56, title: 'Oscar (Usher) & Eva', sub: '1897–1990 · Left', tone: 'teal', note: 'Sailed from Danzig on the S.S. New Rochelle with sister Baila, arriving in New York on Sept. 18, 1920. Married Eva Forman (1902–1991) in Brooklyn in 1923.' },
+        { id: 'pinye', x: 484, y: 185, w: 102, h: 56, title: 'Pinye (1904–89)', sub: 'Stayed · Moscow', tone: 'teal', note: 'Pinye (Pinchus) Ilyevich Spitalnick married Ginda Sadovsky, survived WWII, and lived in Malakhovka outside Moscow.' },
+        { id: 'sisters', x: 600, y: 185, w: 112, h: 56, title: 'Chinya & Chariva', sub: 'Stayed · Kursk', tone: 'teal', note: 'Chinya Spitalnick Falkovich (1896–1986) evacuated to Kursk in 1942; sister Chariva Spitalnick Uretskaya (b. ~1900) also remained in Belarus/USSR.' },
+        { id: 'aaronkids', x: 755, y: 185, w: 168, h: 56, title: 'Helen Chalup & Mamie', sub: '1908–2006 · New York', tone: 'amber', note: 'Daughters of Aaron Spitalnik and Anna Lieberman of Petrikov (Detroit and Bronx, NY).' },
+        { id: 'abekids', x: 932, y: 185, w: 162, h: 56, title: 'Sol, Meyer & Mary', sub: 'Philadelphia, PA', tone: 'amber', note: 'Children of Abe and Beila Shpitalnick in Philadelphia (Sol Spitalny d. 1956, Mary Kernitsky d. 1961, Meyer Spitalnick d. 1962; son Boris remained in Narovlya).' },
+        { id: 'belkakids', x: 1098, y: 185, w: 150, h: 56, title: 'Volf, Evsey, Golda', sub: '& Vladimir · 1941', tone: 'amber', note: 'Four younger relatives (born 1920–1928) murdered alongside Shmuel and Chasya Shpitalnik in Belka in 1941–1942.' },
 
-        // Row 3: Next Generation
-        { id: 'shmuylo', x: 112, y: 270, w: 184, h: 56, title: 'Shmuylo (Samul)', sub: 'b. ~1880 · Petrikov 1924', tone: 'teal', note: 'Confirmed older brother of Oscar, Baila, and Pinye. Shmuylo Elyev Shpitalnik (age 44 in 1924) prayed alongside Elya at the Petrikov Great Synagogue; wife Chaya.' },
-        { id: 'baila', x: 280, y: 270, w: 136, h: 56, title: 'Baila Goodman', sub: '~1890–1982 · NY 1920', tone: 'teal', note: 'Baila (Tante Beila) Spitalnick Goodman sailed from Danzig on the S.S. New Rochelle alongside brother Usher (Sept. 18, 1920) to join husband Gedale Goodman in the Bronx. Buried in Petrikower YMBA, United Hebrew Cemetery, Staten Island.' },
-        { id: 'oscar', x: 452, y: 270, w: 190, h: 56, title: 'Oscar (Usher) & Eva', sub: '1897–1990 · S.S. New Rochelle', tone: 'teal', note: 'Sailed from Danzig on the S.S. New Rochelle with sister Baila, arriving in New York on Sept. 18, 1920. Married Eva Forman (1902–1991) in Brooklyn in 1923.' },
-        { id: 'pinye', x: 616, y: 270, w: 124, h: 56, title: 'Pinye (1904–89)', sub: 'Petrikov › Moscow', tone: 'teal', note: 'Pinye (Pinchus) Ilyevich Spitalnick married Ginda Sadovsky and lived in Malakhovka outside Moscow.' },
-        { id: 'sisters', x: 744, y: 270, w: 118, h: 56, title: 'Chinya & Chariva', sub: 'Kursk / Belarus', tone: 'teal', note: 'Chinya Spitalnick Falkovich (1896–1986) evacuated to Kursk in 1942; sister Chariva Spitalnick Uretskaya (b. ~1900).' },
-        { id: 'aaronkids', x: 912, y: 270, w: 185, h: 56, title: 'Helen Chalup & Mamie', sub: '1908–2006 · New York', tone: 'amber', note: 'Daughters of Aaron Spitalnik and Anna Lieberman of Petrikov.' },
-
-        // Row 4: Confirmed Deceased Grandchildren
-        { id: 'abram', x: 130, y: 390, w: 225, h: 54, title: 'Abram Samulovich (b. ~1907)', sub: 'WWII Colonel · Bros Liev & Evsey', tone: 'teal', note: 'Confirmed grandson of Elya Reuven. Petrikov-born Soviet WWII colonel alongside brothers Liev (b. 1908) and Evsey (d. 1998, Haifa, Israel) and sister Sonia; later descendants moved to Connecticut.' },
-        { id: 'oscarkids', x: 452, y: 390, w: 300, h: 54, title: 'Irving · Ruth Cherry · Florence Silfen', sub: 'Confirmed deceased children of Oscar & Eva', tone: 'teal', note: 'The three children of Oscar (Usher) Spitalnick and Eva Forman in New York.' }
+        // Row 3: Confirmed Deceased Grandchildren
+        { id: 'abram', x: 135, y: 312, w: 245, h: 54, title: 'Abram (1907) · Liev · Evsey · Sonia', sub: 'USSR · Haifa, Israel · CT branch', tone: 'teal', note: 'Confirmed grandchildren of Elya Reuven via Shmuylo and Chaya: WWII Colonel Abram Samulovich (b. ~1907; descendants in Connecticut), Liev (b. 1908), Evsey (d. Nov. 15, 1998, Haifa, Israel), and Sonia.' },
+        { id: 'oscarkids', x: 420, y: 312, w: 280, h: 54, title: 'Irving · Ruth Cherry · Florence Silfen', sub: 'Confirmed deceased children of Oscar & Eva', tone: 'teal', note: 'The three children of Oscar (Usher) Spitalnick and Eva Forman in New York.' }
       ];
 
       const TONES = {
@@ -952,16 +950,17 @@
         }));
       }
 
-      // Dashed bridge from 1834–58 census houses to Elya
-      ['rev1', 'rev2', 'rev3', 'rev4'].forEach(r => connect(r, 'elya', true));
-      // Dashed possible cousin link between Elya & Aaron
-      svg.appendChild(el('line', {
-        x1: byId.elya.x + byId.elya.w / 2, y1: byId.elya.y,
-        x2: byId.aaron.x - byId.aaron.w / 2, y2: byId.aaron.y,
-        stroke: '#d97706', 'stroke-width': '1.5', 'stroke-dasharray': '5 4'
-      }));
-      const cLbl = el('text', { x: 650, y: 138, 'text-anchor': 'middle', 'font-size': '11', fill: '#b45309' });
-      cLbl.textContent = 'Possible Petrikov cousins';
+      // Dashed horizontal links across the four turn-of-the-century Petrikov branches
+      [['elya', 'aaron'], ['aaron', 'abe'], ['abe', 'belka']].forEach(([leftId, rightId]) => {
+        const l = byId[leftId], r = byId[rightId];
+        svg.appendChild(el('line', {
+          x1: l.x + l.w / 2, y1: l.y,
+          x2: r.x - r.w / 2, y2: r.y,
+          stroke: '#d97706', 'stroke-width': '1.5', 'stroke-dasharray': '5 4'
+        }));
+      });
+      const cLbl = el('text', { x: 580, y: 44, 'text-anchor': 'middle', 'font-size': '11', fill: '#b45309' });
+      cLbl.textContent = 'Other Petrikov branches';
       svg.appendChild(cLbl);
 
       // Elya's confirmed children
@@ -970,9 +969,13 @@
       connect('elya', 'oscar', false);
       connect('elya', 'pinye', false);
       connect('elya', 'sisters', false);
-      connect('aaron', 'aaronkids', false);
       connect('shmuylo', 'abram', false);
       connect('oscar', 'oscarkids', false);
+
+      // Other Petrikov branches (confirmed within each family)
+      connect('aaron', 'aaronkids', false);
+      connect('abe', 'abekids', false);
+      connect('belka', 'belkakids', false);
 
       // Draw nodes
       NODES.forEach(n => {
