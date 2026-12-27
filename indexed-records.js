@@ -389,7 +389,7 @@ window.INDEXED_RECORDS = [
     "dates": "17 Nov 1907–13 Sep 1978",
     "lineage": "Israel Spitalnik + Pauline Bushel → son Moses",
     "location": "New York City, including the Bronx in 1940 and Manhattan in 1950 → Broward County, FL",
-    "town": "Petrikov / Israel",
+    "town": "Lyakhavichy / Yanovo",
     "links": [
       {
         "label": "1914 petition 41014",
@@ -418,7 +418,7 @@ window.INDEXED_RECORDS = [
     "dates": "21 Feb 1909–28 Jul 1992",
     "lineage": "Israel Spitalnik + Pauline Bushel → daughter Miriam",
     "location": "Manhattan, NY. Death locality disputed.",
-    "town": "Petrikov / Israel",
+    "town": "Lyakhavichy / Yanovo",
     "links": [
       {
         "label": "1914 petition, Mary with exact DOB",
@@ -447,7 +447,7 @@ window.INDEXED_RECORDS = [
     "dates": "17 Oct 1917–22 Mar 2006",
     "lineage": "Israel Spitalnik + Pauline Bushel → daughter Florence",
     "location": "New York City → Springfield, Fairfax County, VA",
-    "town": "Petrikov / Israel",
+    "town": "Lyakhavichy / Yanovo",
     "links": [
       {
         "label": "1930 census X4PM-Z7V",
