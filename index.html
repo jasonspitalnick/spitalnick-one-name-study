@@ -585,7 +585,8 @@
         <div class="tree-legend">
           <span><strong style="display:inline-block;width:14px;height:10px;background:#ccfbf1;border:1.5px solid #0d9488;border-radius:3px;vertical-align:middle;margin-right:4px;"></strong> Shaded solid box = Emigrated</span>
           <span><strong style="display:inline-block;width:14px;height:10px;background:repeating-linear-gradient(-45deg,#fff,#fff 2px,#e2e8f0 2px,#e2e8f0 4px);border:1.5px dashed #64748b;border-radius:3px;vertical-align:middle;margin-right:4px;"></strong> Light hatched box = Stayed in Europe / USSR</span>
-          <span id="tree-meta-label">Each color is a separate branch · Confirmed deceased only</span>
+          <span><strong style="display:inline-block;width:14px;height:10px;background:#f8fafc;border:1.3px dashed #94a3b8;border-radius:6px;vertical-align:middle;margin-right:4px;"></strong> Dashed gray pill = Living (anonymized by country)</span>
+          <span id="tree-meta-label">Each color is a separate branch</span>
         </div>
         <div id="tree-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;">
           <svg id="petrikov-svg" viewBox="0 0 2640 335" style="width:2640px;height:335px;display:block;"></svg>
@@ -720,7 +721,7 @@
   </footer>
 
   <script src="data.js?v=16"></script>
-  <script src="trees.js?v=2"></script>
+  <script src="trees.js?v=3"></script>
   <script>
     const NS = 'http://www.w3.org/2000/svg';
     const TOWNS = window.STUDY_DATA.towns;
@@ -1048,10 +1049,11 @@
 
       const svg = document.getElementById('petrikov-svg');
       if (!svg) return;
+      const svgH = cfg.height || 335;
       svg.innerHTML = '';
-      svg.setAttribute('viewBox', `0 0 ${cfg.width} 335`);
+      svg.setAttribute('viewBox', `0 0 ${cfg.width} ${svgH}`);
       svg.style.width = `${cfg.width}px`;
-      svg.style.height = '335px';
+      svg.style.height = `${svgH}px`;
 
       const meta = document.getElementById('tree-meta-label');
       if (meta) meta.textContent = `${cfg.subtitle} · Scroll left/right to compare branches`;
@@ -1072,7 +1074,7 @@
       svg.appendChild(defs);
 
       (cfg.dividers || []).forEach(xPos => {
-        svg.appendChild(el('line', { x1: xPos, y1: 16, x2: xPos, y2: 315, stroke: '#e2e8f0', 'stroke-width': '1' }));
+        svg.appendChild(el('line', { x1: xPos, y1: 16, x2: xPos, y2: svgH - 20, stroke: '#e2e8f0', 'stroke-width': '1' }));
       });
 
       const byId = Object.fromEntries(cfg.nodes.map(n => [n.id, n]));
@@ -1080,32 +1082,51 @@
         const a = byId[aId], b = byId[bId];
         if (!a || !b) return;
         const t = TREE_TONES[a.tone] || TREE_TONES.teal;
+        const isLivEdge = b.status === 'living';
         const x1 = a.x, y1 = a.y + a.h / 2;
         const x2 = b.x, y2 = b.y - b.h / 2;
         const midY = (y1 + y2) / 2;
         svg.appendChild(el('path', {
           d: `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`,
-          fill: 'none', stroke: t.stroke, 'stroke-width': '1.7', 'stroke-opacity': '0.8'
+          fill: 'none',
+          stroke: isLivEdge ? '#94a3b8' : t.stroke,
+          'stroke-width': isLivEdge ? '1.3' : '1.7',
+          'stroke-opacity': isLivEdge ? '0.85' : '0.8',
+          'stroke-dasharray': isLivEdge ? '3 3' : 'none'
         }));
       });
 
       cfg.nodes.forEach(n => {
         const t = TREE_TONES[n.tone] || TREE_TONES.teal;
         const stayed = n.status === 'stayed';
+        const living = n.status === 'living';
         const g = el('g', { class: 'tree-node' });
-        g.appendChild(el('rect', {
-          x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 10,
-          fill: stayed ? `url(#hatch-${n.tone})` : t.emigFill,
-          stroke: t.stroke,
-          'stroke-width': stayed ? '1.5' : '1.9',
-          'stroke-dasharray': stayed ? '5 3' : 'none'
-        }));
-        const t1 = el('text', { x: n.x, y: n.y - 4, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: t.title });
-        t1.textContent = n.title;
-        g.appendChild(t1);
-        const t2 = el('text', { x: n.x, y: n.y + 12, 'text-anchor': 'middle', 'font-size': '10.5', fill: t.sub });
-        t2.textContent = n.sub;
-        g.appendChild(t2);
+        if (living) {
+          g.appendChild(el('rect', {
+            x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 14,
+            fill: '#f8fafc',
+            stroke: '#94a3b8',
+            'stroke-width': '1.3',
+            'stroke-dasharray': '3 3'
+          }));
+          const t1 = el('text', { x: n.x, y: n.y + 4, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '600', fill: '#475569' });
+          t1.textContent = n.title;
+          g.appendChild(t1);
+        } else {
+          g.appendChild(el('rect', {
+            x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 10,
+            fill: stayed ? `url(#hatch-${n.tone})` : t.emigFill,
+            stroke: t.stroke,
+            'stroke-width': stayed ? '1.5' : '1.9',
+            'stroke-dasharray': stayed ? '5 3' : 'none'
+          }));
+          const t1 = el('text', { x: n.x, y: n.y - 4, 'text-anchor': 'middle', 'font-size': '12', 'font-weight': '700', fill: t.title });
+          t1.textContent = n.title;
+          g.appendChild(t1);
+          const t2 = el('text', { x: n.x, y: n.y + 12, 'text-anchor': 'middle', 'font-size': '10.5', fill: t.sub });
+          t2.textContent = n.sub;
+          g.appendChild(t2);
+        }
         g.addEventListener('click', () => {
           document.getElementById('tree-note').innerHTML = `<strong>${n.title}:</strong> ${n.note}`;
         });

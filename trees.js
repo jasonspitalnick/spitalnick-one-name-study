@@ -1,11 +1,12 @@
 // Interactive Visual Family Trees for Major Spitalnick Ancestral Towns
-// Strictly confirmed deceased ancestors only.
-// Each branch uses its own color scheme; status: 'emigrated' (solid tinted box) vs 'stayed' (light hatched box).
+// Deceased ancestors are named; living generations are anonymized as "Living | [Country]".
+// Each branch uses its own color scheme; status: 'emigrated' (solid tinted box), 'stayed' (light hatched box), or 'living' (dashed neutral pill).
 window.TOWN_TREES = {
   petrikov: {
     label: "Petrikov",
     subtitle: "Belarus · 4 documented 20th-century branches",
     width: 2640,
+    height: 490,
     dividers: [1152, 1742, 2266],
     defaultNote: "<strong>Elya Reuven (1864–1941) &amp; Sara Esther (1870–1941):</strong> Tailor in Petrikov, listed as member #105 of the Petrikov Great Synagogue in 1924. Both were murdered during the 1941 German occupation.",
     nodes: [
@@ -17,7 +18,7 @@ window.TOWN_TREES = {
       { id: 'oscar', x: 730, y: 158, w: 176, h: 54, title: 'Oscar (Usher) & Eva', sub: '1897–1990 · NY 1920', tone: 'teal', status: 'emigrated', note: 'Sailed from Danzig on the S.S. New Rochelle with sister Baila, arriving in New York on Sept. 18, 1920. Married Eva Forman (1902–1991) in Brooklyn in 1923.' },
       { id: 'chariva', x: 900, y: 158, w: 132, h: 54, title: 'Chariva Uretskaya', sub: 'b. ~1900 · Belarus', tone: 'teal', status: 'stayed', note: 'Chariva Spitalnick Uretskaya (b. ~1900), married Iche (Isak) Uretsky; remained in Belarus/USSR.' },
       { id: 'pinye', x: 1054, y: 158, w: 142, h: 54, title: 'Pinye & Ginda', sub: '1904–1989 · Moscow', tone: 'teal', status: 'stayed', note: 'Pinye (Pinchus) Ilyevich Spitalnick married Ginda Sadovsky, survived WWII, and lived in Malakhovka outside Moscow.' },
-      { id: 'abram', x: 58, y: 274, w: 96, h: 52, title: 'Abram', sub: 'b. 1907 · USSR', tone: 'teal', status: 'stayed', note: 'Abram Samuilovich Shpitalnik (b. ~1907, Petrikov), Soviet WWII colonel; later descendants emigrated to Connecticut.' },
+      { id: 'abram', x: 58, y: 274, w: 96, h: 52, title: 'Abram', sub: 'b. 1907 · USSR', tone: 'teal', status: 'stayed', note: 'Abram Samuilovich Shpitalnik (b. ~1907, Petrikov), Soviet WWII colonel; later descendants emigrated to the United States.' },
       { id: 'liev', x: 158, y: 274, w: 86, h: 52, title: 'Liev', sub: 'b. 1908 · USSR', tone: 'teal', status: 'stayed', note: 'Lev (Liev) Samuilovich Shpitalnik (b. 1908, Petrikov), brother of Abram, Evsey, and Sonia.' },
       { id: 'evsey_sh', x: 256, y: 274, w: 94, h: 52, title: 'Evsey', sub: 'd. 1998 · Haifa', tone: 'teal', status: 'emigrated', note: 'Evsey (Yevsey) Samuilovich Shpitalnik, son of Shmuel and Chaya; emigrated to Israel and died Nov. 15, 1998 in Haifa (Sde Yehoshua Cemetery).' },
       { id: 'sonia', x: 344, y: 274, w: 66, h: 52, title: 'Sonia', sub: 'USSR', tone: 'teal', status: 'stayed', note: 'Sonia Shpitalnik, sister of Abram, Liev, and Evsey.' },
@@ -25,6 +26,15 @@ window.TOWN_TREES = {
       { id: 'irving', x: 612, y: 274, w: 118, h: 52, title: 'Irving Spitalnick', sub: '1931–2019 · NY', tone: 'teal', status: 'emigrated', note: 'Irving Spitalnick (1931–2019), son of Oscar (Usher) Spitalnick and Eva Forman.' },
       { id: 'ruth', x: 734, y: 274, w: 108, h: 52, title: 'Ruth Cherry', sub: 'New York', tone: 'teal', status: 'emigrated', note: 'Ruth Spitalnick Cherry, daughter of Oscar (Usher) Spitalnick and Eva Forman.' },
       { id: 'florence', x: 856, y: 274, w: 118, h: 52, title: 'Florence Silfen', sub: 'New York', tone: 'teal', status: 'emigrated', note: 'Florence Spitalnick Silfen, daughter of Oscar (Usher) Spitalnick and Eva Forman.' },
+      // Anonymized living descendants — Branch 1
+      { id: 'p_liv_abr1', x: 58, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living generation in the United States descending from Shmuylo Shpitalnik. Names and personal details are withheld for privacy.' },
+      { id: 'p_liv_abr2', x: 58, y: 448, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living generation in the United States descending from Shmuylo Shpitalnik. Names and personal details are withheld for privacy.' },
+      { id: 'p_liv_irv1', x: 612, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living generation in the United States descending from Irving Spitalnick. Names and personal details are withheld for privacy.' },
+      { id: 'p_liv_irv2', x: 612, y: 448, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living generation in the United States descending from Irving Spitalnick. Names and personal details are withheld for privacy.' },
+      { id: 'p_liv_ruth', x: 734, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Ruth Spitalnick Cherry. Names and personal details are withheld for privacy.' },
+      { id: 'p_liv_flor', x: 856, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Florence Spitalnick Silfen. Names and personal details are withheld for privacy.' },
+      { id: 'p_liv_pin1', x: 1054, y: 274, w: 112, h: 34, title: 'Living | Russia', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living generation in Russia descending from Pinye and Ginda Spitalnick. Names and personal details are withheld for privacy.' },
+      { id: 'p_liv_pin2', x: 1054, y: 374, w: 112, h: 34, title: 'Living | Russia', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in Russia descending from Pinye and Ginda Spitalnick. Names and personal details are withheld for privacy.' },
 
       // Branch 2 (Indigo): Aaron & Anna Spitalnik
       { id: 'aaron', x: 1455, y: 42, w: 224, h: 56, title: 'Aaron & Anna Spitalnik', sub: '1870–1948 · Detroit / NY', tone: 'indigo', status: 'emigrated', note: 'Born May 1870 and married Anna Lieberman in May 1889 in Petrikov; arrived Dec. 1911 on the S.S. Kursk; buried in the Petrikower YMBA plot at United Hebrew Cemetery, Staten Island. 1936 petition also names children Chaya, Anna, Rose, and Hyman.' },
@@ -35,6 +45,8 @@ window.TOWN_TREES = {
       { id: 'elaine_f', x: 1418, y: 274, w: 92, h: 52, title: 'Elaine Fine', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Elaine (Zaretzky) Fine (m. Harold Fine), confirmed deceased daughter of Mamie Spitalnik Zaretzky.' },
       { id: 'miriam_b', x: 1524, y: 274, w: 108, h: 52, title: 'Miriam Berkowitz', sub: '1927–2022 · NY', tone: 'indigo', status: 'emigrated', note: 'Miriam "Mitzie" (Zaretzky) Berkowitz (Aug. 19, 1927 – May 17, 2022, Rockland County, NY; buried Cedar Park Cemetery, Paramus, NJ).' },
       { id: 'harvey_z', x: 1640, y: 274, w: 112, h: 52, title: 'Harvey Zaretzky', sub: '1931–2011 · NY', tone: 'indigo', status: 'emigrated', note: 'Harvey Eli Zaretzky (Oct. 7, 1931 – May 9, 2011, Wesley Hills / Monsey, NY), son of Mamie Spitalnik Zaretzky and Hyman Zaretzky.' },
+      { id: 'p_liv_mir', x: 1524, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Miriam Berkowitz. Names and personal details are withheld for privacy.' },
+      { id: 'p_liv_harv', x: 1640, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Harvey Zaretzky. Names and personal details are withheld for privacy.' },
 
       // Branch 3 (Amber): Abe & Beila Shpitalnick
       { id: 'abe', x: 2000, y: 42, w: 230, h: 56, title: 'Abe & Beila Shpitalnick', sub: '1872–1949 · Philadelphia', tone: 'amber', status: 'emigrated', note: 'Abe Shpitalnick (b. 1872, nearby Narovlya; arr. 1908 on S.S. Estonia) and wife Beila (b. ~1875 in Petrikov; arr. 1923 on S.S. Zeeland, leaving son Boris in Narovlya). Settled in Philadelphia.' },
@@ -45,6 +57,7 @@ window.TOWN_TREES = {
       { id: 'boris_abe', x: 2207, y: 158, w: 76, h: 54, title: 'Boris', sub: 'Narovlya', tone: 'amber', status: 'stayed', note: 'Son Boris Shpitalnik remained in Narovlya, Belarus when mother Beila emigrated to Philadelphia in 1923.' },
       { id: 'rubin_k', x: 1815, y: 274, w: 118, h: 52, title: 'Rubin Kernitsky', sub: '1923–1995 · PA', tone: 'amber', status: 'emigrated', note: 'Confirmed deceased son of Mary Spitalnick Kernitsky and Morris Kernitsky (Jan. 13, 1923 – Oct. 9, 1995, Philadelphia, PA).' },
       { id: 'george_sp', x: 2019, y: 274, w: 136, h: 52, title: 'Dr. George Spitalny', sub: 'Immunologist · PA/NJ', tone: 'amber', status: 'emigrated', note: 'Dr. George L. Spitalny, Ph.D., confirmed deceased son of Sol Spitalny and Minnie Ledis; immunologist at Princeton, Bristol-Myers Squibb, BioWa, and ERAD Therapeutics.' },
+      { id: 'p_liv_geo', x: 2019, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in the United States from Dr. George L. Spitalny. Names and personal details are withheld for privacy.' },
 
       // Branch 4 (Rose): Shmuel & Chasya Shpitalnik (Belka)
       { id: 'belka', x: 2458, y: 158, w: 256, h: 54, title: 'Shmuel & Chasya Shpitalnik', sub: '1896/1900–1941 · Belka', tone: 'rose', status: 'stayed', note: 'Shmuel (b. 1896) and Chasya (b. 1900) Shpitalnik of Belka, immediately outside Petrikov — Oscar\'s generation. Murdered in 1941–1942 (Belarus Book of Memory).' },
@@ -58,10 +71,15 @@ window.TOWN_TREES = {
       ['shmuylo','abram'],['shmuylo','liev'],['shmuylo','evsey_sh'],['shmuylo','sonia'],
       ['baila','golde'],
       ['oscar','irving'],['oscar','ruth'],['oscar','florence'],
+      ['abram','p_liv_abr1'],['p_liv_abr1','p_liv_abr2'],
+      ['irving','p_liv_irv1'],['p_liv_irv1','p_liv_irv2'],
+      ['ruth','p_liv_ruth'],['florence','p_liv_flor'],
+      ['pinye','p_liv_pin1'],['p_liv_pin1','p_liv_pin2'],
       ['aaron','mamie'],['aaron','helen'],
       ['mamie','marcia_e'],['mamie','anne_l'],['mamie','elaine_f'],['mamie','miriam_b'],['mamie','harvey_z'],
+      ['miriam_b','p_liv_mir'],['harvey_z','p_liv_harv'],
       ['abe','mary'],['abe','dora'],['abe','sol'],['abe','meyer'],['abe','boris_abe'],
-      ['mary','rubin_k'],['sol','george_sp'],
+      ['mary','rubin_k'],['sol','george_sp'],['george_sp','p_liv_geo'],
       ['belka','volf'],['belka','evsey_b'],['belka','golda_b'],['belka','vladimir_b']
     ]
   },
@@ -70,6 +88,7 @@ window.TOWN_TREES = {
     label: "Terlytsia & Stepan",
     subtitle: "Ukraine · Largest American Spitalnick cluster (5 core households)",
     width: 2200,
+    height: 420,
     dividers: [690, 1085, 1340, 1790],
     defaultNote: "<strong>Terlytsia &amp; Stepan, Ukraine:</strong> Between 1898 and 1910, several brothers and cousins left this central Ukrainian area near Uman and established branches across Hartford, Newark, Brooklyn, Miami, and California.",
     nodes: [
@@ -84,12 +103,15 @@ window.TOWN_TREES = {
       { id: 't_ade', x: 176, y: 274, w: 104, h: 52, title: 'Adele Slitt', sub: '1928–2010 · FL', tone: 'teal', status: 'emigrated', note: 'Adele Rita Spitalnick Slitt (1928–2010, Delray Beach, FL), daughter of Nathan & Mae.' },
       { id: 't_ele', x: 296, y: 274, w: 120, h: 52, title: 'Eleanor Rosenblatt', sub: '1930–2012 · CT', tone: 'teal', status: 'emigrated', note: 'Eleanor Spitalnick Rosenblatt (1930–2012, Bristol, CT), daughter of Nathan & Mae.' },
       { id: 't_bev', x: 525, y: 274, w: 126, h: 52, title: 'Beverly Conley', sub: '1927–2001 · CA', tone: 'teal', status: 'emigrated', note: 'Beverly Nadine Spitalnick Conley (1927–2001, San Mateo, CA), daughter of Edward.' },
+      { id: 't_liv_alv', x: 64, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Alvin E. Spitalnick. Names and personal details are withheld for privacy.' },
+      { id: 't_liv_ade', x: 176, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Adele Spitalnick Slitt. Names and personal details are withheld for privacy.' },
 
       // Branch 2 (Indigo): Harry Herschel & Rose (Newark / Maplewood)
       { id: 't_har', x: 888, y: 42, w: 245, h: 56, title: 'Harry Herschel & Rose', sub: '1883–1967 · Newark / Maplewood', tone: 'indigo', status: 'emigrated', note: 'Brother of Abraham Spitalnick; naturalized in Newark in 1924.' },
       { id: 't_ray', x: 780, y: 158, w: 122, h: 54, title: 'Raymond', sub: '1912–1966 · NJ', tone: 'indigo', status: 'emigrated', note: 'Raymond Spitalnick (1912–1966, Maplewood, NJ; m. Evelyn Feins Hyman).' },
       { id: 't_jos', x: 902, y: 158, w: 96, h: 54, title: 'Joseph', sub: 'New Jersey', tone: 'indigo', status: 'emigrated', note: 'Joseph Spitalnick, son of Harry Herschel & Rose.' },
       { id: 't_don', x: 1006, y: 158, w: 96, h: 54, title: 'Donald', sub: 'New Jersey', tone: 'indigo', status: 'emigrated', note: 'Donald Spitalnick, son of Harry Herschel & Rose.' },
+      { id: 't_liv_ray', x: 780, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Raymond Spitalnick. Names and personal details are withheld for privacy.' },
 
       // Branch 3 (Amber): David & Minnie (Newark)
       { id: 't_dav', x: 1212, y: 42, w: 215, h: 56, title: 'David & Minnie Spitalnick', sub: '1877–1914 · Newark, NJ', tone: 'amber', status: 'emigrated', note: 'Arrived Sept. 1901 on the S.S. Statendam from Terlytsia to join brother Abraham; buried Grove St. Hebrew Cemetery, Newark.' },
@@ -109,16 +131,18 @@ window.TOWN_TREES = {
       // Branch 5 (Teal): William (Velvel) & Betsey (Brooklyn / Orange County, CA)
       { id: 't_wlb', x: 1995, y: 42, w: 240, h: 56, title: 'William (Velvel) & Betsey', sub: 'b. 1865 · Brooklyn › CA', tone: 'teal', status: 'emigrated', note: 'William & Betsey Spitalnick of Manhattan and Brooklyn; children Joe, Jennie, Max, and Sam.' },
       { id: 't_wsm', x: 1995, y: 158, w: 158, h: 54, title: 'Sam Spitalnick', sub: '1898–1985 · Orange Co., CA', tone: 'teal', status: 'emigrated', note: 'Arrived Nov. 1902 on the S.S. Kroonland; married Elsie Kern in 1919.' },
-      { id: 't_erw', x: 1995, y: 274, w: 162, h: 52, title: 'Erwin ("Ed") Spitalnick', sub: '1920–2006 · Fullerton, CA', tone: 'teal', status: 'emigrated', note: 'Son of Sam Spitalnick & Elsie Kern; settled in Los Angeles and Fullerton, CA.' }
+      { id: 't_erw', x: 1995, y: 274, w: 162, h: 52, title: 'Erwin ("Ed") Spitalnick', sub: '1920–2006 · Fullerton, CA', tone: 'teal', status: 'emigrated', note: 'Son of Sam Spitalnick & Elsie Kern; settled in Los Angeles and Fullerton, CA.' },
+      { id: 't_liv_erw', x: 1995, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Erwin ("Ed") Spitalnick. Names and personal details are withheld for privacy.' }
     ],
     edges: [
       ['t_abr','t_nat'],['t_abr','t_wil'],['t_abr','t_ber'],['t_abr','t_edw'],['t_abr','t_ida'],
       ['t_nat','t_alv'],['t_nat','t_ade'],['t_nat','t_ele'],['t_edw','t_bev'],
-      ['t_har','t_ray'],['t_har','t_jos'],['t_har','t_don'],
+      ['t_alv','t_liv_alv'],['t_ade','t_liv_ade'],
+      ['t_har','t_ray'],['t_har','t_jos'],['t_har','t_don'],['t_ray','t_liv_ray'],
       ['t_dav','t_djk'],['t_dav','t_dbe'],['t_dav','t_dro'],
       ['t_max','t_cha'],['t_max','t_hry'],['t_max','t_sam'],['t_max','t_hym'],
       ['t_cha','t_mel'],['t_hry','t_cla'],
-      ['t_wlb','t_wsm'],['t_wsm','t_erw']
+      ['t_wlb','t_wsm'],['t_wsm','t_erw'],['t_erw','t_liv_erw']
     ]
   },
 
@@ -126,6 +150,7 @@ window.TOWN_TREES = {
     label: "Minsk & Davydovka",
     subtitle: "Belarus · Hornell/Rochester NY, Scranton PA & London branches",
     width: 1760,
+    height: 420,
     dividers: [520, 1220],
     defaultNote: "<strong>Minsk &amp; Davydovka, Belarus:</strong> Three emigrant branches trace to Minsk — Hornell/Rochester NY (Spitulnik), Scranton PA (Spitalnick / Spencer), and St Marylebone, London. The Hornell and Scranton branches later united in marriage.",
     nodes: [
@@ -147,6 +172,8 @@ window.TOWN_TREES = {
       { id: 'm_dor', x: 1152, y: 158, w: 108, h: 54, title: 'Dorothy Spitulnik', sub: 'm. Ben (Hornell)', tone: 'indigo', status: 'emigrated', note: 'Dorothy ("Little Dorothy") Spitalnick of Scranton married Ben Spitulnik of Hornell, NY.' },
       { id: 'm_sbk', x: 816, y: 274, w: 116, h: 52, title: 'Samuel H. Book', sub: '1940–2016 · MD', tone: 'indigo', status: 'emigrated', note: 'Samuel H. Book (1940–2016, Cabin John, MD), son of Adele Spitalnick & George Book.' },
       { id: 'm_don', x: 944, y: 274, w: 122, h: 52, title: 'Donald Spencer', sub: '~1955–2022 · FL', tone: 'indigo', status: 'emigrated', note: 'Donald "Don" Spencer (~1955–2022, St. Augustine, FL; m. Vickie Riccardo), son of Lionel P. Spencer.' },
+      { id: 'm_liv_lio', x: 1068, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living generation in the United States descending from Lionel P. Spencer. Names and personal details are withheld for privacy.' },
+      { id: 'm_liv_don', x: 944, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Donald Spencer. Names and personal details are withheld for privacy.' },
 
       // Branch 3 (Amber): Aaron Harris & Sarah (St Marylebone, London)
       { id: 'm_lon', x: 1490, y: 42, w: 250, h: 56, title: 'Aaron Harris & Sarah', sub: 'b. ~1881 · St Marylebone, London', tone: 'amber', status: 'emigrated', note: '1911 and 1921 England censuses (22 Foley St., St Marylebone) record eldest son Morris as born in Minsk, Belarus.' },
@@ -159,7 +186,7 @@ window.TOWN_TREES = {
       ['m_frk','m_har'],['m_frk','m_sol'],['m_frk','m_ben'],
       ['m_sol','m_jer'],['m_sol','m_sus'],
       ['m_jos','m_mry'],['m_jos','m_mil'],['m_jos','m_ade'],['m_jos','m_lio'],['m_jos','m_dav'],['m_jos','m_dor'],
-      ['m_ade','m_sbk'],['m_lio','m_don'],
+      ['m_ade','m_sbk'],['m_lio','m_don'],['m_lio','m_liv_lio'],['m_don','m_liv_don'],
       ['m_lon','m_mor'],['m_lon','m_sam'],['m_lon','m_sop'],['m_lon','m_ann']
     ]
   },
@@ -168,6 +195,7 @@ window.TOWN_TREES = {
     label: "Kovno (Kaunas)",
     subtitle: "Lithuania · Two New York immigrant branches",
     width: 1080,
+    height: 490,
     dividers: [620],
     defaultNote: "<strong>Kovno (Kaunas), Lithuania:</strong> Major Lithuanian Jewish hub that sent two documented branches to New York in the early 1900s.",
     nodes: [
@@ -177,14 +205,19 @@ window.TOWN_TREES = {
       { id: 'k_isi', x: 326, y: 158, w: 116, h: 54, title: 'Irving (Isidore)', sub: '1915–2006 · FL', tone: 'indigo', status: 'emigrated', note: 'Isidore / Irving Spitalnik (1915–2006, Manhattan → Coral Springs, FL), son of Joseph & Rose Katz.' },
       { id: 'k_jac', x: 440, y: 158, w: 96, h: 54, title: 'Jack', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Jack (Jacob) Spitalnik, son of Joseph & Rose Katz.' },
       { id: 'k_fra', x: 546, y: 158, w: 104, h: 54, title: 'Frances Cohen', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Frances Spitalnik Cohen, daughter of Joseph & Rose Katz.' },
+      { id: 'k_liv_har', x: 88, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Harry Spitalnik. Names and personal details are withheld for privacy.' },
+      { id: 'k_liv_isi', x: 326, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Irving (Isidore) Spitalnik. Names and personal details are withheld for privacy.' },
 
       { id: 'k_she', x: 850, y: 42, w: 260, h: 56, title: 'Shepsen & Hanna Cohen', sub: 'Kovno, Lithuania', tone: 'teal', status: 'stayed', note: 'Parents of Harry Spitalneck in Kovno, Lithuania.' },
       { id: 'k_hsp', x: 850, y: 158, w: 245, h: 54, title: 'Harry & Dora Crystal Spitalneck', sub: 'b. 1892 · Brooklyn & Bronx', tone: 'teal', status: 'emigrated', note: 'Harry Spitalneck (b. 1892, Kovno) & Dora Crystal.' },
-      { id: 'k_mor', x: 850, y: 274, w: 255, h: 52, title: 'Morris Samuel & Ruth Strumwasser', sub: '1917–2011 · New York', tone: 'teal', status: 'emigrated', note: 'Morris Samuel Spitalnick (Nov. 14, 1917 – Oct. 8, 2011) married Ruth Strumwasser in NYC in 1946.' }
+      { id: 'k_mor', x: 850, y: 274, w: 255, h: 52, title: 'Morris Samuel & Ruth Strumwasser', sub: '1917–2011 · New York', tone: 'teal', status: 'emigrated', note: 'Morris Samuel Spitalnick (Nov. 14, 1917 – Oct. 8, 2011) married Ruth Strumwasser in NYC in 1946.' },
+      { id: 'k_liv_mor1', x: 850, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living generation in the United States descending from Morris Samuel Spitalnick. Names and personal details are withheld for privacy.' },
+      { id: 'k_liv_mor2', x: 850, y: 448, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living generation in the United States descending from Morris Samuel Spitalnick. Names and personal details are withheld for privacy.' }
     ],
     edges: [
       ['k_jos','k_har'],['k_jos','k_lou'],['k_jos','k_isi'],['k_jos','k_jac'],['k_jos','k_fra'],
-      ['k_she','k_hsp'],['k_hsp','k_mor']
+      ['k_har','k_liv_har'],['k_isi','k_liv_isi'],
+      ['k_she','k_hsp'],['k_hsp','k_mor'],['k_mor','k_liv_mor1'],['k_liv_mor1','k_liv_mor2']
     ]
   },
 
@@ -192,6 +225,7 @@ window.TOWN_TREES = {
     label: "Grodno & Janów",
     subtitle: "Poland / Belarus · Manhattan & Roslyn, NY branch",
     width: 780,
+    height: 490,
     dividers: [],
     defaultNote: "<strong>Grodno &amp; Janów (Białystok region):</strong> Chaim Wolf Spitalnik and Lime Korik's son Jacob emigrated to New York around 1905 and ran an Upper East Side kosher delicatessen, while a sister emigrated to London.",
     nodes: [
@@ -200,11 +234,17 @@ window.TOWN_TREES = {
       { id: 'g_sis', x: 590, y: 158, w: 200, h: 54, title: 'Sister ("Sue")', sub: 'Emigrated to London, UK', tone: 'indigo', status: 'emigrated', note: 'Close relative/sister of Jacob who emigrated to London; had three sons in Leeds and London.' },
       { id: 'g_reu', x: 115, y: 274, w: 145, h: 52, title: 'Reuben Spencer', sub: '1914 · m. Sarah', tone: 'indigo', status: 'emigrated', note: 'Reuben ("Ruby") Spitalnik took the surname Spencer around WWII; married Sarah.' },
       { id: 'g_irv', x: 275, y: 274, w: 145, h: 52, title: 'Irving Spitalnik', sub: '1916–1983 · Roslyn, NY', tone: 'indigo', status: 'emigrated', note: 'Irving Spitalnik (1916–1983, Roslyn, NY; m. Pearl Schargel) — lived next door to Great Neck\'s Irving Spitalnick from Petrikov.' },
-      { id: 'g_leo', x: 435, y: 274, w: 145, h: 52, title: 'Leonard Spitalnik', sub: '1924–1990 · NY', tone: 'indigo', status: 'emigrated', note: 'Leonard Spitalnik (1924–1990, New Rochelle, NY; m. Marion Gilbert).' }
+      { id: 'g_leo', x: 435, y: 274, w: 145, h: 52, title: 'Leonard Spitalnik', sub: '1924–1990 · NY', tone: 'indigo', status: 'emigrated', note: 'Leonard Spitalnik (1924–1990, New Rochelle, NY; m. Marion Gilbert).' },
+      { id: 'g_liv_irv1', x: 275, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living generation in the United States descending from Irving Spitalnik. Names and personal details are withheld for privacy.' },
+      { id: 'g_liv_irv2', x: 275, y: 448, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living generation in the United States descending from Irving Spitalnik. Names and personal details are withheld for privacy.' },
+      { id: 'g_liv_leo', x: 435, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Leonard Spitalnik. Names and personal details are withheld for privacy.' },
+      { id: 'g_liv_uk', x: 590, y: 274, w: 96, h: 34, title: 'Living | UK', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United Kingdom. Names and personal details are withheld for privacy.' }
     ],
     edges: [
       ['g_wlf','g_jac'],['g_wlf','g_sis'],
-      ['g_jac','g_reu'],['g_jac','g_irv'],['g_jac','g_leo']
+      ['g_jac','g_reu'],['g_jac','g_irv'],['g_jac','g_leo'],
+      ['g_irv','g_liv_irv1'],['g_liv_irv1','g_liv_irv2'],
+      ['g_leo','g_liv_leo'],['g_sis','g_liv_uk']
     ]
   },
 
@@ -212,6 +252,7 @@ window.TOWN_TREES = {
     label: "Ataki & Soroca",
     subtitle: "Moldova (Bessarabia) · New York, Minneapolis & Melbourne branches",
     width: 1520,
+    height: 420,
     dividers: [440, 960],
     defaultNote: "<strong>Ataki &amp; Soroca, Moldova (Bessarabia):</strong> Three branches from the Dniester River borderland — two adopting the Romanian-influenced Spitalnic spelling (New York and Melbourne, Australia) and one traveling via London and Winnipeg to Minneapolis.",
     nodes: [
@@ -219,6 +260,7 @@ window.TOWN_TREES = {
       { id: 'b_har', x: 220, y: 42, w: 245, h: 56, title: 'Harry (Gersh) & Riva Fox', sub: 'b. ~1875 · Ataki, Bessarabia', tone: 'amber', status: 'stayed', note: 'Harry (Gersh / Tzvi Hersh) Spitalnic (b. ~1875) & Riva Fox (1878–1936) of Ataki, Moldova.' },
       { id: 'b_sam', x: 220, y: 158, w: 255, h: 54, title: 'Sam & Freida Kraskow Spitalnic', sub: '1900–1962 · S.S. La Savoie 1921', tone: 'amber', status: 'emigrated', note: 'Arrived NY in 1921 on S.S. La Savoie via Bucharest (indexed as Shloma Spotalmia); gravestone reads Shlomo bar Tzvi Hersh.' },
       { id: 'b_lou', x: 220, y: 274, w: 265, h: 52, title: 'Louis & Rae Lieberman › Barry Allen', sub: 'b. 1927 · Bronx & Yonkers (Barry d. 2006)', tone: 'amber', status: 'emigrated', note: 'Louis Spitalnic (b. 1927, m. Rae Lieberman) and son Barry Allen Spitalnic (d. 2006).' },
+      { id: 'b_liv_usa', x: 220, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in the United States from the Ataki Spitalnic branch. Names and personal details are withheld for privacy.' },
 
       // Branch 2 (Teal): Isaac (Jack) & Leah (Ataki/Soroca -> London -> Winnipeg -> Minneapolis)
       { id: 'b_isa', x: 700, y: 42, w: 265, h: 56, title: 'Isaac ("Jack") & Leah Spitalnick', sub: '1882–1968 · London › Winnipeg › MN', tone: 'teal', status: 'emigrated', note: 'Son of Moshe; lived in Mile End, London (1911), sailed to Montreal on S.S. Virginian (1912) for Winnipeg, then settled in Minneapolis and California.' },
@@ -230,12 +272,14 @@ window.TOWN_TREES = {
       { id: 'b_alk', x: 1240, y: 42, w: 260, h: 56, title: 'Alick (d. 1941) & Hana Spitalnic', sub: 'Soroca › Melbourne 1938 (Remo)', tone: 'rose', status: 'emigrated', note: 'Emigrated from Soroca, Bessarabia to Melbourne in 1938 (with Beila Spitalnik, ~1864–1940); Hana naturalized in Victoria in 1944.' },
       { id: 'b_sop', x: 1075, y: 158, w: 126, h: 54, title: 'Sophie Lipp', sub: 'm. 1945 Melbourne', tone: 'rose', status: 'emigrated', note: 'Married Leonardus Lipp at Temple Beth Israel, Melbourne in Dec. 1945.' },
       { id: 'b_mor', x: 1235, y: 158, w: 148, h: 54, title: 'Maurice ("Morry")', sub: 'm. 1951 Carlton, VIC', tone: 'rose', status: 'emigrated', note: 'Married Simone Rochman in Carlton, Melbourne in May 1951.' },
-      { id: 'b_sol', x: 1405, y: 158, w: 142, h: 54, title: 'Solomon ("Sol")', sub: 'm. 1956 Melbourne', tone: 'rose', status: 'emigrated', note: 'Married Ellen Beer at Melbourne Synagogue in May 1956; President of North Eastern Jewish Cricket Club.' }
+      { id: 'b_sol', x: 1405, y: 158, w: 142, h: 54, title: 'Solomon ("Sol")', sub: 'm. 1956 Melbourne', tone: 'rose', status: 'emigrated', note: 'Married Ellen Beer at Melbourne Synagogue in May 1956; President of North Eastern Jewish Cricket Club.' },
+      { id: 'b_liv_aus', x: 1320, y: 274, w: 126, h: 34, title: 'Living | Australia', sub: '', tone: 'rose', status: 'living', note: 'Anonymized living descendants in Australia from the Soroca Spitalnic branch. Names and personal details are withheld for privacy.' }
     ],
     edges: [
-      ['b_har','b_sam'],['b_sam','b_lou'],
+      ['b_har','b_sam'],['b_sam','b_lou'],['b_lou','b_liv_usa'],
       ['b_isa','b_mil'],['b_isa','b_ros'],['b_isa','b_sar'],
-      ['b_alk','b_sop'],['b_alk','b_mor'],['b_alk','b_sol']
+      ['b_alk','b_sop'],['b_alk','b_mor'],['b_alk','b_sol'],
+      ['b_mor','b_liv_aus'],['b_sol','b_liv_aus']
     ]
   }
 };
