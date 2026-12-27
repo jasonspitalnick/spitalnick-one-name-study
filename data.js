@@ -22,7 +22,7 @@ window.STUDY_DATA = {
       ],
       euroFamilies: [
         { name: "Elya Reuven (1864–1941) & Sara Esther Spitalnick (1870–1941)", places: "Petrikov, Belarus", detail: "Tailor in Petrikov; both murdered during the 1941 German occupation." },
-        { name: "Shmuylo (Samul) Shpitalnik (b. ~1880) & Chaya", places: "Petrikov, Belarus › USSR, Israel & Connecticut", detail: "Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Son Abram Samulovich (b. ~1907) served as a colonel in WWII alongside brothers Liev (b. 1908) and Evsey (d. Nov. 15, 1998, Haifa, Israel) and sister Sonia; Abram's descendants later emigrated to Connecticut." },
+        { name: "Shmuylo (Samul) Shpitalnik (b. ~1880) & Chaya", places: "Petrikov, Belarus › USSR, Israel & Connecticut", detail: "Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Son Abram Samulovich (b. ~1907) served as a colonel in WWII alongside brothers Liev (b. 1908) and Evsey (m. Bunya; d. Nov. 15, 1998, Haifa; son Yefim 1946–2015, b. Uzbekistan, d. Israel) and sister Sonia; Abram's descendants later emigrated to Connecticut." },
         { name: "Pinye (Pinchus) Spitalnick (1904–1989) & Ginda Sadovsky", places: "Petrikov › Malakhovka (Moscow)", detail: "Son of Elya Reuven; survived the war and lived outside Moscow." },
         { name: "Chinya Spitalnick Falkovich (1896–1986) & Chariva Uretskaya (b. ~1900)", places: "Petrikov › Kursk, Russia", detail: "Daughters of Elya Reuven; Chinya evacuated east in 1942." },
         { name: "Four 1834–1858 Petrikov Census Houses (90 records)", places: "Petrikov, Belarus", detail: "Households of Mordukh ben Meer (b. 1774), Gets ben Dovid (b. 1784), Shloma ben Shmoylo (b. 1794), and Iosel' ben Yuda / Girsh ben Khaim." }
@@ -319,7 +319,7 @@ window.STUDY_DATA = {
       usFamilies: [
         { name: "Harry Spitalnic (b. 1875) & Riva Fox", places: "Brooklyn, Yonkers & Los Angeles", detail: "Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927, m. Rae Lieberman); great-grandson Barry Allen Spitalnic (d. 2006)." },
         { name: "Isaac (Jack) Spitalnick (1882–1968) & Leah", places: "London, Montreal, Winnipeg, Minneapolis & California", detail: "Son of Moshe; lived in London before sailing to Montreal in 1912 on the S.S. Virginian and living in Winnipeg en route to Minneapolis. Daughters: Mildred Spitalnick Kapel (1911–2010, London → Fargo → CA), Rose Spitalnick Stillman (1913–1979, Winnipeg → MN), and Sarah (1915–1915)." },
-        { name: "Alick (d. 1941) & Hana Spitalnic", places: "Soroca › Melbourne, Australia", detail: "Emigrated from Soroca, Bessarabia to Melbourne in 1938 on the Remo (with Beila Spitalnik, ~1864–1940); Hana naturalized in Victoria in 1944. Children: Sophie Lipp, Maurice (Morry), and Solomon (Sol) Spitalnic." }
+        { name: "Alick (d. 1941) & Hana Spitalnic", places: "Soroca › Melbourne, Australia", detail: "Emigrated from Soroca, Bessarabia to Melbourne in 1938 on the Remo (with Beila Spitalnik, ~1864–1940); Hana naturalized in Victoria in 1944. Children: Sophie Spitalnic Lipp (1926–2023; son Dr. Jeffrey Lipp 1951–1997), Maurice (Morry) Spitalnic (1928–2017), and Solomon (Sol) Spitalnic (1932–2016)." }
       ],
       euroFamilies: [
         { name: "Bessarabian River Towns", places: "Ataki & Soroca, Moldova", detail: "Origin of the Spitalnic spelling variant along the Romanian/Moldovan border." }
@@ -357,9 +357,9 @@ window.STUDY_DATA = {
       region: "U.S. Branch"
     },
     {
-      name: "Morris (b. ~1853) › Jacob (b. ~1873) & Annie Spitalnick (b. ~1875)",
+      name: "Morris (b. ~1853) › Jacob (c.1872–1919) & Annie Spitalnick (b. ~1875)",
       places: "St George in the East / Stepney, London, England",
-      detail: "Largest historical British Spitalnick clan (29 Mary Ann St & 17 Philip St, Cable St). Children: Israel/Ernest (b. ~1896, m. Annie Resnick), Mark/Max (b. 1899, m. Blumah Gersch), Sarah (b. ~1904, m. Isaac Pins/Pearce), Solomon (b. 1905, m. Leah Leibovitch), Simon (b. ~1908, m. Annie Schroot), Milly (b. 1911), and Judah (b. ~1914, m. Ray Clements). Exact Russian town unindexed in 1911–1921 UK censuses.",
+      detail: "Largest historical British Spitalnick clan (29 Mary Ann St & 17 Philip St, Cable St). Children: Israel/Ernest (c.1896–1947, m. Annie Resnick; daughter Mildred Shindler 1922–2015), Mark/Max (1899–1960, m. Blumah Gersch), Sarah (b. ~1904, m. Isaac Pins/Pearce), Solomon (1905, m. Leah Leibovitch), Simon Spital (1908–1981, legally shortened surname to Spital), Milly (1911), and Judah/John Spital (1914–1985, m. Ray Clements). Exact Russian town unindexed in 1911–1921 UK censuses.",
       townName: "Russia (town TBD)",
       region: "UK Branch"
     },

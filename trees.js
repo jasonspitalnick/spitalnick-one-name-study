@@ -20,7 +20,8 @@ window.TOWN_TREES = {
       { id: 'pinye', x: 1054, y: 158, w: 142, h: 54, title: 'Pinye & Ginda', sub: '1904–1989 · Moscow', tone: 'teal', status: 'stayed', note: 'Pinye (Pinchus) Ilyevich Spitalnick married Ginda Sadovsky, survived WWII, and lived in Malakhovka outside Moscow.' },
       { id: 'abram', x: 58, y: 274, w: 96, h: 52, title: 'Abram', sub: 'b. 1907 · USSR', tone: 'teal', status: 'stayed', note: 'Abram Samuilovich Shpitalnik (b. ~1907, Petrikov), Soviet WWII colonel; later descendants emigrated to the United States.' },
       { id: 'liev', x: 158, y: 274, w: 86, h: 52, title: 'Liev', sub: 'b. 1908 · USSR', tone: 'teal', status: 'stayed', note: 'Lev (Liev) Samuilovich Shpitalnik (b. 1908, Petrikov), brother of Abram, Evsey, and Sonia.' },
-      { id: 'evsey_sh', x: 256, y: 274, w: 94, h: 52, title: 'Evsey', sub: 'd. 1998 · Haifa', tone: 'teal', status: 'emigrated', note: 'Evsey (Yevsey) Samuilovich Shpitalnik, son of Shmuel and Chaya; emigrated to Israel and died Nov. 15, 1998 in Haifa (Sde Yehoshua Cemetery).' },
+      { id: 'evsey_sh', x: 256, y: 274, w: 94, h: 52, title: 'Evsey & Bunya', sub: 'd. 1998 · Haifa', tone: 'teal', status: 'emigrated', note: 'Evsey (Yevsey) Samuilovich Shpitalnik, son of Shmuel and Chaya, and wife Bunya; immigrated to Israel in 1993 and died Nov. 15, 1998 in Haifa (Sde Yehoshua Cemetery).' },
+      { id: 'yefim_sh', x: 256, y: 374, w: 120, h: 52, title: 'Yefim Shpitalnik', sub: '1946–2015 · Israel', tone: 'teal', status: 'emigrated', note: 'Yefim Shpitalnik (Aug. 31, 1946, Uzbekistan – Jan. 7, 2015, Tel Regev/Haifa), son of Evsey and Bunya; immigrated to Israel in 1993.' },
       { id: 'sonia', x: 344, y: 274, w: 66, h: 52, title: 'Sonia', sub: 'USSR', tone: 'teal', status: 'stayed', note: 'Sonia Shpitalnik, sister of Abram, Liev, and Evsey.' },
       { id: 'golde', x: 448, y: 274, w: 114, h: 52, title: 'Golde Goodman', sub: 'b. ~1910 · NY', tone: 'teal', status: 'emigrated', note: 'Golde Goodman (age 10 on the Sept. 18, 1920 S.S. New Rochelle manifest with mother Baila and Uncle Usher). Family records also name daughter Bertha Goodman.' },
       { id: 'irving', x: 612, y: 274, w: 118, h: 52, title: 'Irving Spitalnick', sub: '1931–2019 · NY', tone: 'teal', status: 'emigrated', note: 'Irving Spitalnick (1931–2019), son of Oscar (Usher) Spitalnick and Eva Forman.' },
@@ -72,6 +73,7 @@ window.TOWN_TREES = {
       ['baila','golde'],
       ['oscar','irving'],['oscar','ruth'],['oscar','florence'],
       ['abram','p_liv_abr1'],['p_liv_abr1','p_liv_abr2'],
+      ['evsey_sh','yefim_sh'],
       ['irving','p_liv_irv1'],['p_liv_irv1','p_liv_irv2'],
       ['ruth','p_liv_ruth'],['florence','p_liv_flor'],
       ['pinye','p_liv_pin1'],['p_liv_pin1','p_liv_pin2'],
@@ -270,15 +272,17 @@ window.TOWN_TREES = {
 
       // Branch 3 (Rose): Alick & Hana Spitalnic (Soroca -> Melbourne, Australia)
       { id: 'b_alk', x: 1240, y: 42, w: 260, h: 56, title: 'Alick (d. 1941) & Hana Spitalnic', sub: 'Soroca › Melbourne 1938 (Remo)', tone: 'rose', status: 'emigrated', note: 'Emigrated from Soroca, Bessarabia to Melbourne in 1938 (with Beila Spitalnik, ~1864–1940); Hana naturalized in Victoria in 1944.' },
-      { id: 'b_sop', x: 1075, y: 158, w: 126, h: 54, title: 'Sophie Lipp', sub: 'm. 1945 Melbourne', tone: 'rose', status: 'emigrated', note: 'Married Leonardus Lipp at Temple Beth Israel, Melbourne in Dec. 1945.' },
-      { id: 'b_mor', x: 1235, y: 158, w: 148, h: 54, title: 'Maurice ("Morry")', sub: 'm. 1951 Carlton, VIC', tone: 'rose', status: 'emigrated', note: 'Married Simone Rochman in Carlton, Melbourne in May 1951.' },
-      { id: 'b_sol', x: 1405, y: 158, w: 142, h: 54, title: 'Solomon ("Sol")', sub: 'm. 1956 Melbourne', tone: 'rose', status: 'emigrated', note: 'Married Ellen Beer at Melbourne Synagogue in May 1956; President of North Eastern Jewish Cricket Club.' },
+      { id: 'b_sop', x: 1075, y: 158, w: 126, h: 54, title: 'Sophie Lipp', sub: '1926–2023 · Melb.', tone: 'rose', status: 'emigrated', note: 'Sophie Spitalnic Lipp (Aug. 20, 1926 – Nov. 22, 2023); married Leonardus Lipp at Temple Beth Israel, Melbourne in Dec. 1945.' },
+      { id: 'b_jef', x: 1075, y: 274, w: 124, h: 52, title: 'Dr. Jeffrey Lipp', sub: '1951–1997 · Melb.', tone: 'rose', status: 'emigrated', note: 'Dr. Jeffrey Lipp (Nov. 6, 1951 – Aug. 9, 1997, Melbourne), son of Sophie Spitalnic & Leon Lipp.' },
+      { id: 'b_mor', x: 1235, y: 158, w: 148, h: 54, title: 'Maurice ("Morry")', sub: '1928–2017 · Melb.', tone: 'rose', status: 'emigrated', note: 'Maurice "Morry" Spitalnic (Aug. 16, 1928, Soroca – Apr. 8, 2017, Melbourne); married Simone Rochman in 1951.' },
+      { id: 'b_sol', x: 1405, y: 158, w: 142, h: 54, title: 'Solomon ("Sol")', sub: '1932–2016 · Melb.', tone: 'rose', status: 'emigrated', note: 'Solomon "Sol" Spitalnic (Jan. 13, 1932 – July 19, 2016, Melbourne); married Ellen Beer in 1956.' },
       { id: 'b_liv_aus', x: 1320, y: 274, w: 126, h: 34, title: 'Living | Australia', sub: '', tone: 'rose', status: 'living', note: 'Anonymized living descendants in Australia from the Soroca Spitalnic branch. Names and personal details are withheld for privacy.' }
     ],
     edges: [
       ['b_har','b_sam'],['b_sam','b_lou'],['b_lou','b_liv_usa'],
       ['b_isa','b_mil'],['b_isa','b_ros'],['b_isa','b_sar'],
       ['b_alk','b_sop'],['b_alk','b_mor'],['b_alk','b_sol'],
+      ['b_sop','b_jef'],
       ['b_mor','b_liv_aus'],['b_sol','b_liv_aus']
     ]
   }
