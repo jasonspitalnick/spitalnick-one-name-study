@@ -125,9 +125,9 @@ window.TOWN_TREES = {
   minsk: {
     label: "Minsk & Davydovka",
     subtitle: "Belarus · Hornell/Rochester NY, Scranton PA & London branches",
-    width: 1560,
-    dividers: [520, 1020],
-    defaultNote: "<strong>Minsk &amp; Davydovka, Belarus:</strong> Three emigrant branches trace to Minsk — Hornell/Rochester NY (Spitulnik), Scranton PA (Spitalnick), and St Marylebone, London. The Hornell and Scranton branches later united in marriage.",
+    width: 1760,
+    dividers: [520, 1220],
+    defaultNote: "<strong>Minsk &amp; Davydovka, Belarus:</strong> Three emigrant branches trace to Minsk — Hornell/Rochester NY (Spitulnik), Scranton PA (Spitalnick / Spencer), and St Marylebone, London. The Hornell and Scranton branches later united in marriage.",
     nodes: [
       // Branch 1 (Teal): Frank & Rose Cominsky Spitulnik (Hornell / Rochester, NY)
       { id: 'm_frk', x: 260, y: 42, w: 260, h: 56, title: 'Frank & Rose Cominsky Spitulnik', sub: '1886–1956 · Hornell / Rochester, NY', tone: 'teal', status: 'emigrated', note: 'Emigrated from Minsk, Belarus and settled in Hornell and Rochester in western New York.' },
@@ -138,23 +138,28 @@ window.TOWN_TREES = {
       { id: 'm_sus', x: 306, y: 274, w: 116, h: 52, title: 'Susan Platt', sub: 'd. 2020 · NY', tone: 'teal', status: 'emigrated', note: 'Susan Spitulnik Platt (d. 2020), daughter of Sol J. & Florence Legumsky Spitulnik.' },
 
       // Branch 2 (Indigo): Joseph R. & Sara Chertok (Scranton / LA / Miami)
-      { id: 'm_jos', x: 770, y: 42, w: 270, h: 56, title: 'Joseph R. & Sara Chertok', sub: '1886–1972 · Scranton › LA / Miami', tone: 'indigo', status: 'emigrated', note: 'Joseph R. Spitalnick (Getzel Spetalnek) arrived 1907 from Davydovka / Minsk on the S.S. Friesland.' },
-      { id: 'm_lio', x: 610, y: 158, w: 100, h: 54, title: 'Lionel L.', sub: 'Scranton / CA', tone: 'indigo', status: 'emigrated', note: 'Lionel L. Spitalnick, son of Joseph R. & Sara Chertok.' },
-      { id: 'm_abr', x: 716, y: 158, w: 94, h: 54, title: 'Abraham', sub: 'Scranton / PA', tone: 'indigo', status: 'emigrated', note: 'Abraham Spitalnick, son of Joseph R. & Sara Chertok.' },
-      { id: 'm_dav', x: 816, y: 158, w: 88, h: 54, title: 'David', sub: 'Scranton / PA', tone: 'indigo', status: 'emigrated', note: 'David Spitalnick, son of Joseph R. & Sara Chertok.' },
-      { id: 'm_dor', x: 930, y: 158, w: 122, h: 54, title: 'Dorothy Spitulnik', sub: 'm. Ben (Hornell)', tone: 'indigo', status: 'emigrated', note: 'Dorothy ("Little Dorothy") Spitalnick of Scranton married Ben Spitulnik of Hornell, NY.' },
+      { id: 'm_jos', x: 870, y: 42, w: 270, h: 56, title: 'Joseph R. & Sara Chertok', sub: '1886–1972 · Scranton › LA / Miami', tone: 'indigo', status: 'emigrated', note: 'Joseph R. Spitalnick (Getzel Spetalnek) arrived 1907 from Davydovka / Minsk on the S.S. Friesland. Two sons (Morry and Lionel) changed their surname to Spencer.' },
+      { id: 'm_mry', x: 595, y: 158, w: 114, h: 54, title: 'Morry Spencer', sub: '1910–1992 · CA', tone: 'indigo', status: 'emigrated', note: 'Morry (Morris) Spitalnick → Spencer (1910–1992, Orange County, CA; m. Sara Rosenblum).' },
+      { id: 'm_mil', x: 708, y: 158, w: 98, h: 54, title: 'Mildred Allen', sub: '1912–1989 · PA', tone: 'indigo', status: 'emigrated', note: 'Mildred Spitalnick Rosenberg Allen (1912–1989, Scranton, PA).' },
+      { id: 'm_ade', x: 816, y: 158, w: 102, h: 54, title: 'Adele Book', sub: 'm. George Book', tone: 'indigo', status: 'emigrated', note: 'Adele Spitalnick married George Book (later Baldinger); mother of Samuel H. Book (1940–2016).' },
+      { id: 'm_lio', x: 932, y: 158, w: 116, h: 54, title: 'Lionel Spencer', sub: '1923–2020 · FL', tone: 'indigo', status: 'emigrated', note: 'Lionel L. Spitalnick → Lionel P. Spencer (1923–2020, Delray Beach, FL).' },
+      { id: 'm_dav', x: 1044, y: 158, w: 96, h: 54, title: 'David', sub: '1926–2016 · FL', tone: 'indigo', status: 'emigrated', note: 'David Spitalnick (1926–2016, Scranton → Davie, FL).' },
+      { id: 'm_dor', x: 1152, y: 158, w: 108, h: 54, title: 'Dorothy Spitulnik', sub: 'm. Ben (Hornell)', tone: 'indigo', status: 'emigrated', note: 'Dorothy ("Little Dorothy") Spitalnick of Scranton married Ben Spitulnik of Hornell, NY.' },
+      { id: 'm_sbk', x: 816, y: 274, w: 116, h: 52, title: 'Samuel H. Book', sub: '1940–2016 · MD', tone: 'indigo', status: 'emigrated', note: 'Samuel H. Book (1940–2016, Cabin John, MD), son of Adele Spitalnick & George Book.' },
+      { id: 'm_don', x: 944, y: 274, w: 122, h: 52, title: 'Donald Spencer', sub: '~1955–2022 · FL', tone: 'indigo', status: 'emigrated', note: 'Donald "Don" Spencer (~1955–2022, St. Augustine, FL; m. Vickie Riccardo), son of Lionel P. Spencer.' },
 
       // Branch 3 (Amber): Aaron Harris & Sarah (St Marylebone, London)
-      { id: 'm_lon', x: 1290, y: 42, w: 250, h: 56, title: 'Aaron Harris & Sarah', sub: 'b. ~1881 · St Marylebone, London', tone: 'amber', status: 'emigrated', note: '1911 and 1921 England censuses (22 Foley St., St Marylebone) record eldest son Morris as born in Minsk, Belarus.' },
-      { id: 'm_mor', x: 1110, y: 158, w: 122, h: 54, title: 'Morris & Betsy', sub: 'b. 1900 Minsk · UK', tone: 'amber', status: 'emigrated', note: 'Morris Spitalnick (b. Aug. 28, 1900, Minsk; m. Betsy Steinberg, Stepney 1927).' },
-      { id: 'm_sam', x: 1236, y: 158, w: 108, h: 54, title: 'Samuel', sub: 'b. 1906 · London', tone: 'amber', status: 'emigrated', note: 'Samuel (Sam) Spitalnick (b. July 22, 1906, London).' },
-      { id: 'm_sop', x: 1352, y: 158, w: 106, h: 54, title: 'Sophia', sub: 'b. 1911 · London', tone: 'amber', status: 'emigrated', note: 'Sophia (Sophie) Spitalnick (b. July 19, 1911, London).' },
-      { id: 'm_ann', x: 1462, y: 158, w: 96, h: 54, title: 'Annie', sub: 'b. ~1916 · UK', tone: 'amber', status: 'emigrated', note: 'Annie Spitalnick (b. ~1916, London).' }
+      { id: 'm_lon', x: 1490, y: 42, w: 250, h: 56, title: 'Aaron Harris & Sarah', sub: 'b. ~1881 · St Marylebone, London', tone: 'amber', status: 'emigrated', note: '1911 and 1921 England censuses (22 Foley St., St Marylebone) record eldest son Morris as born in Minsk, Belarus.' },
+      { id: 'm_mor', x: 1310, y: 158, w: 122, h: 54, title: 'Morris & Betsy', sub: 'b. 1900 Minsk · UK', tone: 'amber', status: 'emigrated', note: 'Morris Spitalnick (b. Aug. 28, 1900, Minsk; m. Betsy Steinberg, Stepney 1927).' },
+      { id: 'm_sam', x: 1436, y: 158, w: 108, h: 54, title: 'Samuel', sub: 'b. 1906 · London', tone: 'amber', status: 'emigrated', note: 'Samuel (Sam) Spitalnick (b. July 22, 1906, London).' },
+      { id: 'm_sop', x: 1552, y: 158, w: 106, h: 54, title: 'Sophia', sub: 'b. 1911 · London', tone: 'amber', status: 'emigrated', note: 'Sophia (Sophie) Spitalnick (b. July 19, 1911, London).' },
+      { id: 'm_ann', x: 1662, y: 158, w: 96, h: 54, title: 'Annie', sub: 'b. ~1916 · UK', tone: 'amber', status: 'emigrated', note: 'Annie Spitalnick (b. ~1916, London).' }
     ],
     edges: [
       ['m_frk','m_har'],['m_frk','m_sol'],['m_frk','m_ben'],
       ['m_sol','m_jer'],['m_sol','m_sus'],
-      ['m_jos','m_lio'],['m_jos','m_abr'],['m_jos','m_dav'],['m_jos','m_dor'],
+      ['m_jos','m_mry'],['m_jos','m_mil'],['m_jos','m_ade'],['m_jos','m_lio'],['m_jos','m_dav'],['m_jos','m_dor'],
+      ['m_ade','m_sbk'],['m_lio','m_don'],
       ['m_lon','m_mor'],['m_lon','m_sam'],['m_lon','m_sop'],['m_lon','m_ann']
     ]
   },
@@ -167,18 +172,18 @@ window.TOWN_TREES = {
     defaultNote: "<strong>Kovno (Kaunas), Lithuania:</strong> Major Lithuanian Jewish hub that sent two documented branches to New York in the early 1900s.",
     nodes: [
       { id: 'k_jos', x: 310, y: 42, w: 250, h: 56, title: 'Joseph & Rose Katz Spitalnick', sub: '1877–1962 · Bronx & Manhattan', tone: 'indigo', status: 'emigrated', note: 'Joseph Spitalnick (b. March 15, 1877, Kovno) arrived Sept. 1904 on the S.S. New York; married Rose Katz.' },
-      { id: 'k_alx', x: 85, y: 158, w: 106, h: 54, title: 'Alexander', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Alexander Spitalnick, son of Joseph & Rose Katz.' },
-      { id: 'k_isi', x: 198, y: 158, w: 96, h: 54, title: 'Isidor', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Isidor Spitalnick, son of Joseph & Rose Katz.' },
-      { id: 'k_har', x: 304, y: 158, w: 94, h: 54, title: 'Harry', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Harry Spitalnick, son of Joseph & Rose Katz.' },
-      { id: 'k_jac', x: 410, y: 158, w: 94, h: 54, title: 'Jack', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Jack (Jacob) Spitalnik, son of Joseph & Rose Katz.' },
-      { id: 'k_fra', x: 522, y: 158, w: 108, h: 54, title: 'Frances & Barbara', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Daughters in Joseph & Rose Katz Spitalnick\'s New York household.' },
+      { id: 'k_har', x: 88, y: 158, w: 112, h: 54, title: 'Harry', sub: '1909–1993 · NY', tone: 'indigo', status: 'emigrated', note: 'Harry Spitalnik (1909–1993, Bronx/Yonkers, NY), son of Joseph & Rose Katz.' },
+      { id: 'k_lou', x: 206, y: 158, w: 112, h: 54, title: 'Louis', sub: '1912–1991 · NY', tone: 'indigo', status: 'emigrated', note: 'Louis Spitalnik (1912–1991, Bronx, NY), son of Joseph & Rose Katz.' },
+      { id: 'k_isi', x: 326, y: 158, w: 116, h: 54, title: 'Irving (Isidore)', sub: '1915–2006 · FL', tone: 'indigo', status: 'emigrated', note: 'Isidore / Irving Spitalnik (1915–2006, Manhattan → Coral Springs, FL), son of Joseph & Rose Katz.' },
+      { id: 'k_jac', x: 440, y: 158, w: 96, h: 54, title: 'Jack', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Jack (Jacob) Spitalnik, son of Joseph & Rose Katz.' },
+      { id: 'k_fra', x: 546, y: 158, w: 104, h: 54, title: 'Frances Cohen', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Frances Spitalnik Cohen, daughter of Joseph & Rose Katz.' },
 
       { id: 'k_she', x: 850, y: 42, w: 260, h: 56, title: 'Shepsen & Hanna Cohen', sub: 'Kovno, Lithuania', tone: 'teal', status: 'stayed', note: 'Parents of Harry Spitalneck in Kovno, Lithuania.' },
       { id: 'k_hsp', x: 850, y: 158, w: 245, h: 54, title: 'Harry & Dora Crystal Spitalneck', sub: 'b. 1892 · Brooklyn & Bronx', tone: 'teal', status: 'emigrated', note: 'Harry Spitalneck (b. 1892, Kovno) & Dora Crystal.' },
-      { id: 'k_mor', x: 850, y: 274, w: 255, h: 52, title: 'Morris Samuel & Ruth Strumwasser', sub: '1918–2011 · New York', tone: 'teal', status: 'emigrated', note: 'Morris Samuel Spitalnick (1918–2011) married Ruth Strumwasser in NYC in 1946.' }
+      { id: 'k_mor', x: 850, y: 274, w: 255, h: 52, title: 'Morris Samuel & Ruth Strumwasser', sub: '1917–2011 · New York', tone: 'teal', status: 'emigrated', note: 'Morris Samuel Spitalnick (Nov. 14, 1917 – Oct. 8, 2011) married Ruth Strumwasser in NYC in 1946.' }
     ],
     edges: [
-      ['k_jos','k_alx'],['k_jos','k_isi'],['k_jos','k_har'],['k_jos','k_jac'],['k_jos','k_fra'],
+      ['k_jos','k_har'],['k_jos','k_lou'],['k_jos','k_isi'],['k_jos','k_jac'],['k_jos','k_fra'],
       ['k_she','k_hsp'],['k_hsp','k_mor']
     ]
   },
