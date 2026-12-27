@@ -16,7 +16,8 @@ window.STUDY_DATA = {
       usStory: "A Pripyat River town in southern Belarus. Two branches emigrated to New York and Detroit in the early 1900s while siblings and cousins remained in Belarus and Russia.",
       euroStory: "Imperial tax censuses record four separate Spitalnick households in Petrikov going back to 1774. In the twentieth century, part of the family remained in Petrikov through the Holocaust and the Soviet era.",
       usFamilies: [
-        { name: "Oscar (Usher) Spitalnick (1897–1990) & Eva Forman (1902–1991)", places: "Brooklyn, Bronx & Great Neck", detail: "Son of Elya Reuven (1864–1941). Sailed from Danzig on the S.S. New Rochelle, arriving in New York on Sept. 18, 1920. Children: Irving, Ruth Spitalnick Cherry, and Florence Spitalnick Silfen." },
+        { name: "Oscar (Usher) Spitalnick (1897–1990) & Eva Forman (1902–1991)", places: "Brooklyn, Bronx & Great Neck", detail: "Son of Elya Reuven (1864–1941). Sailed from Danzig on the S.S. New Rochelle with sister Baila, arriving in New York on Sept. 18, 1920. Children: Irving, Ruth Spitalnick Cherry, and Florence Spitalnick Silfen." },
+        { name: "Baila (Tante Beila) Spitalnick Goodman (~1890–1982) & Gedale Goodman (d. 1973)", places: "Petrikov › Bronx, NY", detail: "Daughter of Elya Reuven and older sister of Oscar. Arrived Sept. 18, 1920 on the S.S. New Rochelle with daughter Golde and brother Usher; buried in the Petrikower YMBA plot at United Hebrew Cemetery, Staten Island." },
         { name: "Aaron Spitalnik (1870–1948) & Anna Lieberman", places: "Detroit & Bronx", detail: "Born and married in Petrikov; arrived Dec. 1911 on the S.S. Kursk. Children include Helen Chalup (1908–2006) and Mamie Zaretsky." }
       ],
       euroFamilies: [
