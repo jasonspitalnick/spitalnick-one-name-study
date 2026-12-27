@@ -541,9 +541,11 @@
         <div class="tree-legend">
           <span><strong style="display:inline-block;width:14px;height:10px;background:#ccfbf1;border:1.5px solid #0d9488;border-radius:3px;vertical-align:middle;margin-right:4px;"></strong> Shaded solid box = Emigrated</span>
           <span><strong style="display:inline-block;width:14px;height:10px;background:repeating-linear-gradient(-45deg,#fff,#fff 2px,#e2e8f0 2px,#e2e8f0 4px);border:1.5px dashed #64748b;border-radius:3px;vertical-align:middle;margin-right:4px;"></strong> Light hatched box = Stayed in Europe / USSR</span>
-          <span>Each color represents a separate Petrikov family branch · Confirmed deceased only</span>
+          <span>Each color is a separate Petrikov branch · Scroll left/right to view all four families</span>
         </div>
-        <svg id="petrikov-svg" viewBox="0 0 1160 545" style="width:100%;min-width:860px;height:auto;display:block;"></svg>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;">
+          <svg id="petrikov-svg" viewBox="0 0 2260 335" style="width:2260px;height:335px;display:block;"></svg>
+        </div>
         <div id="tree-note" class="tree-note">
           <strong>Elya Reuven (1864–1941) &amp; Sara Esther (1870–1941):</strong> Tailor in Petrikov, listed as member #105 of the Petrikov Great Synagogue in 1924. Both were murdered during the 1941 German occupation.
         </div>
@@ -927,25 +929,25 @@
         { id: 'ruth', x: 734, y: 274, w: 108, h: 52, title: 'Ruth Cherry', sub: 'New York', tone: 'teal', status: 'emigrated', note: 'Ruth Spitalnick Cherry, daughter of Oscar (Usher) Spitalnick and Eva Forman.' },
         { id: 'florence', x: 856, y: 274, w: 118, h: 52, title: 'Florence Silfen', sub: 'New York', tone: 'teal', status: 'emigrated', note: 'Florence Spitalnick Silfen, daughter of Oscar (Usher) Spitalnick and Eva Forman.' },
 
-        // ==================== BAND 2: THREE OTHER INDEPENDENT PETRIKOV BRANCHES ====================
+        // ==================== FOUR INDEPENDENT PETRIKOV BRANCHES SIDE BY SIDE ====================
         // Branch 2 (Indigo): Aaron & Anna Spitalnik
-        { id: 'aaron', x: 185, y: 388, w: 224, h: 54, title: 'Aaron & Anna Spitalnik', sub: '1870–1948 · Detroit / NY', tone: 'indigo', status: 'emigrated', note: 'Born May 1870 and married Anna Lieberman in May 1889 in Petrikov; arrived Dec. 1911 on the S.S. Kursk; buried in the Petrikower YMBA plot at United Hebrew Cemetery, Staten Island.' },
-        { id: 'helen', x: 116, y: 498, w: 122, h: 50, title: 'Helen Chalup', sub: '1908–2006 · NY', tone: 'indigo', status: 'emigrated', note: 'Daughter of Aaron Spitalnik and Anna Lieberman of Petrikov.' },
-        { id: 'mamie', x: 254, y: 498, w: 128, h: 50, title: 'Mamie Zaretsky', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Daughter of Aaron Spitalnik and Anna Lieberman of Petrikov.' },
+        { id: 'aaron', x: 1305, y: 42, w: 224, h: 56, title: 'Aaron & Anna Spitalnik', sub: '1870–1948 · Detroit / NY', tone: 'indigo', status: 'emigrated', note: 'Born May 1870 and married Anna Lieberman in May 1889 in Petrikov; arrived Dec. 1911 on the S.S. Kursk; buried in the Petrikower YMBA plot at United Hebrew Cemetery, Staten Island.' },
+        { id: 'helen', x: 1236, y: 158, w: 122, h: 54, title: 'Helen Chalup', sub: '1908–2006 · NY', tone: 'indigo', status: 'emigrated', note: 'Daughter of Aaron Spitalnik and Anna Lieberman of Petrikov.' },
+        { id: 'mamie', x: 1374, y: 158, w: 128, h: 54, title: 'Mamie Zaretsky', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Daughter of Aaron Spitalnik and Anna Lieberman of Petrikov.' },
 
         // Branch 3 (Amber): Abe & Beila Shpitalnick
-        { id: 'abe', x: 574, y: 388, w: 230, h: 54, title: 'Abe & Beila Shpitalnick', sub: '1872–1949 · Philadelphia', tone: 'amber', status: 'emigrated', note: 'Abe Shpitalnick (b. 1872, nearby Narovlya; arr. 1908 on S.S. Estonia) and wife Beila (b. ~1875 in Petrikov; arr. 1923 on S.S. Zeeland, leaving son Boris in Narovlya). Settled in Philadelphia.' },
-        { id: 'sol', x: 422, y: 498, w: 94, h: 50, title: 'Sol Spitalny', sub: 'd. 1956 · PA', tone: 'amber', status: 'emigrated', note: 'Son of Abe and Beila Shpitalnick (1906–1956); buried Montefiore Cemetery, Abington, PA.' },
-        { id: 'meyer', x: 522, y: 498, w: 94, h: 50, title: 'Meyer', sub: 'd. 1962 · PA', tone: 'amber', status: 'emigrated', note: 'Meyer Spitalnick (1910–1962), son of Abe and Beila Shpitalnick; settled in Philadelphia.' },
-        { id: 'mary', x: 626, y: 498, w: 102, h: 50, title: 'Mary Kernitsky', sub: 'd. 1961 · PA', tone: 'amber', status: 'emigrated', note: 'Mary Spitalnick Kernitsky (d. 1961), daughter of Abe and Beila Shpitalnick; buried Montefiore Cemetery, PA.' },
-        { id: 'boris_abe', x: 722, y: 498, w: 78, h: 50, title: 'Boris', sub: 'Narovlya', tone: 'amber', status: 'stayed', note: 'Son Boris Shpitalnik remained in Narovlya, Belarus when mother Beila emigrated to Philadelphia in 1923.' },
+        { id: 'abe', x: 1668, y: 42, w: 230, h: 56, title: 'Abe & Beila Shpitalnick', sub: '1872–1949 · Philadelphia', tone: 'amber', status: 'emigrated', note: 'Abe Shpitalnick (b. 1872, nearby Narovlya; arr. 1908 on S.S. Estonia) and wife Beila (b. ~1875 in Petrikov; arr. 1923 on S.S. Zeeland, leaving son Boris in Narovlya). Settled in Philadelphia.' },
+        { id: 'sol', x: 1516, y: 158, w: 94, h: 54, title: 'Sol Spitalny', sub: 'd. 1956 · PA', tone: 'amber', status: 'emigrated', note: 'Son of Abe and Beila Shpitalnick (1906–1956); buried Montefiore Cemetery, Abington, PA.' },
+        { id: 'meyer', x: 1616, y: 158, w: 94, h: 54, title: 'Meyer', sub: 'd. 1962 · PA', tone: 'amber', status: 'emigrated', note: 'Meyer Spitalnick (1910–1962), son of Abe and Beila Shpitalnick; settled in Philadelphia.' },
+        { id: 'mary', x: 1720, y: 158, w: 102, h: 54, title: 'Mary Kernitsky', sub: 'd. 1961 · PA', tone: 'amber', status: 'emigrated', note: 'Mary Spitalnick Kernitsky (d. 1961), daughter of Abe and Beila Shpitalnick; buried Montefiore Cemetery, PA.' },
+        { id: 'boris_abe', x: 1816, y: 158, w: 78, h: 54, title: 'Boris', sub: 'Narovlya', tone: 'amber', status: 'stayed', note: 'Son Boris Shpitalnik remained in Narovlya, Belarus when mother Beila emigrated to Philadelphia in 1923.' },
 
         // Branch 4 (Rose): Shmuel & Chasya Shpitalnik (Belka)
-        { id: 'belka', x: 970, y: 388, w: 248, h: 54, title: 'Shmuel & Chasya Shpitalnik', sub: 'Belka · Perished 1941', tone: 'rose', status: 'stayed', note: 'Shmuel (b. 1896) and Chasya (b. 1900) Shpitalnik of Belka, a village immediately outside Petrikov. Murdered in 1941–1942 (Belarus Book of Memory).' },
-        { id: 'volf', x: 830, y: 498, w: 74, h: 50, title: 'Volf', sub: '1941', tone: 'rose', status: 'stayed', note: 'Volf Shpitalnik (b. 1920s), murdered in Belka in 1941–1942.' },
-        { id: 'evsey_b', x: 912, y: 498, w: 76, h: 50, title: 'Evsey', sub: '1941', tone: 'rose', status: 'stayed', note: 'Evsey Shpitalnik (b. 1920s), murdered in Belka in 1941–1942.' },
-        { id: 'golda_b', x: 996, y: 498, w: 76, h: 50, title: 'Golda', sub: '1941', tone: 'rose', status: 'stayed', note: 'Golda Shpitalnik (b. 1920s), murdered in Belka in 1941–1942.' },
-        { id: 'vladimir_b', x: 1086, y: 498, w: 88, h: 50, title: 'Vladimir', sub: '1941', tone: 'rose', status: 'stayed', note: 'Vladimir Shpitalnik (b. 1920s), murdered in Belka in 1941–1942.' }
+        { id: 'belka', x: 2075, y: 42, w: 248, h: 56, title: 'Shmuel & Chasya Shpitalnik', sub: 'Belka · Perished 1941', tone: 'rose', status: 'stayed', note: 'Shmuel (b. 1896) and Chasya (b. 1900) Shpitalnik of Belka, a village immediately outside Petrikov. Murdered in 1941–1942 (Belarus Book of Memory).' },
+        { id: 'volf', x: 1936, y: 158, w: 74, h: 54, title: 'Volf', sub: '1941', tone: 'rose', status: 'stayed', note: 'Volf Shpitalnik (b. 1920s), murdered in Belka in 1941–1942.' },
+        { id: 'evsey_b', x: 2018, y: 158, w: 76, h: 54, title: 'Evsey', sub: '1941', tone: 'rose', status: 'stayed', note: 'Evsey Shpitalnik (b. 1920s), murdered in Belka in 1941–1942.' },
+        { id: 'golda_b', x: 2102, y: 158, w: 76, h: 54, title: 'Golda', sub: '1941', tone: 'rose', status: 'stayed', note: 'Golda Shpitalnik (b. 1920s), murdered in Belka in 1941–1942.' },
+        { id: 'vladimir_b', x: 2192, y: 158, w: 88, h: 54, title: 'Vladimir', sub: '1941', tone: 'rose', status: 'stayed', note: 'Vladimir Shpitalnik (b. 1920s), murdered in Belka in 1941–1942.' }
       ];
 
       const TONES = {
@@ -965,8 +967,10 @@
       });
       svg.appendChild(defs);
 
-      // Subtle divider separating Band 1 (Elya Reuven branch) from Band 2 (other Petrikov branches)
-      svg.appendChild(el('line', { x1: 20, y1: 332, x2: 1140, y2: 332, stroke: '#e2e8f0', 'stroke-width': '1' }));
+      // Subtle vertical dividers separating the four independent Petrikov branches
+      [1152, 1456, 1878].forEach(xPos => {
+        svg.appendChild(el('line', { x1: xPos, y1: 16, x2: xPos, y2: 315, stroke: '#e2e8f0', 'stroke-width': '1' }));
+      });
 
       const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
 
