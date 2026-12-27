@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>In Memoriam — The Spitalnick One-Name Study</title>
+  <meta name="description" content="Memorializing Spitalnick, Shpitalnik, Szpitalnik, and Spitalnik relatives murdered in the Holocaust and honoring those lost under Nazi and Soviet persecution." />
+  <link rel="canonical" href="https://jasonspitalnick.github.io/spitalnick-one-name-study/memorial.html" />
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --subtle: #f5f1e8;
+      --ink: #18181b;
+      --muted: #52525b;
+      --faint: #71717a;
+      --border: #e5dfd3;
+      --accent: #0f766e;
+      --mem-bg: #1c1917;
+      --mem-ink: #fafaf9;
+      --mem-muted: #d6d3d1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(253,251,247,0.92);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 40;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      min-height: 56px; padding: 8px 0; gap: 8px 16px;
+    }
+    .logo { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; font-size: 0.85rem; }
+    .nav-right a { color: var(--muted); font-weight: 500; }
+    .nav-right a:hover, .nav-right a.active { color: var(--ink); font-weight: 600; text-decoration: none; }
+
+    .mem-hero {
+      background: var(--mem-bg);
+      color: var(--mem-ink);
+      padding: 56px 0 44px;
+      border-bottom: 1px solid #292524;
+    }
+    .mem-kicker {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em;
+      color: #a8a29e; margin-bottom: 10px;
+    }
+    .mem-hero h1 {
+      margin: 0 0 14px; font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15;
+    }
+    .mem-hero p {
+      max-width: 740px; color: var(--mem-muted); font-size: 1rem; margin: 0 0 18px;
+    }
+    .mem-stats {
+      display: flex; flex-wrap: wrap; gap: 20px 32px; margin-top: 24px;
+      padding-top: 20px; border-top: 1px solid #292524; font-size: 0.86rem; color: #d6d3d1;
+    }
+    .mem-stats strong { display: block; font-size: 1.35rem; font-family: Georgia, serif; color: #ffffff; font-weight: 400; }
+
+    .section { padding: 40px 0; }
+    .tribute-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px; margin-top: 18px;
+    }
+    .tribute-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .tribute-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .tribute-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    .soviet-box {
+      background: var(--subtle); border: 1px solid var(--border); border-left: 3px solid #44403c;
+      border-radius: 10px; padding: 20px 22px; margin-top: 28px;
+    }
+    .soviet-box h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .soviet-box p { margin: 0 0 10px; font-size: 0.92rem; color: var(--muted); }
+
+    .roll-controls { margin: 20px 0 12px; display: flex; flex-direction: column; gap: 10px; }
+    .roll-search {
+      width: 100%; max-width: 500px; padding: 10px 14px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 0.92rem; background: #ffffff;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer;
+    }
+    .pill.active { background: #1c1917; border-color: #1c1917; color: #ffffff; }
+    .count-bar { font-size: 0.84rem; color: var(--faint); margin: 6px 0 14px; }
+
+    .roll-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .roll-table th, .roll-table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .roll-table th { background: var(--subtle); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); }
+    .reg-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--subtle); color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
+      font-size: 0.84rem; color: var(--faint);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="logo" href="https://jasonspitalnick.github.io/spitalnick-one-name-study/"><span class="logo-dot"></span>Home</a>
+      <div class="nav-right">
+        <a href="index.html#atlas">Map</a>
+        <a href="index.html#petrikov-tree">Visual Trees</a>
+        <a href="documents.html">Primary Sources</a>
+        <a href="memorial.html" class="active">In Memoriam</a>
+        <a href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Memorial%20Submission">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="mem-hero">
+    <div class="wrap">
+      <div class="mem-kicker">In Memoriam · זכרונם לברכה</div>
+      <h1>Remembering Those Lost to Nazi and Soviet Persecution</h1>
+      <p>
+        Emigration to America, Britain, Israel, Australia, and Argentina carried many branches of the Spitalnick name into the twenty-first century. Hundreds of relatives who remained in Eastern Europe and France were not as fortunate. This page preserves the names of those documented in Yad Vashem, local memorial books, and wartime archives so they are never reduced to a footnote.
+      </p>
+      <div class="mem-stats">
+        <div><strong>404</strong>Documented memorial entries</div>
+        <div><strong>165</strong>Poland (Łódź, Odrzywół, Warsaw &amp; beyond)</div>
+        <div><strong>125</strong>Ukraine &amp; Belarus</div>
+        <div><strong>12</strong>France (deported from Paris &amp; beyond)</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <h2>Remembered Households</h2>
+      <div class="tribute-grid">
+        <div class="tribute-card">
+          <h3>Petrikov &amp; Belka, Belarus (1941–1942)</h3>
+          <p>
+            <strong>Elya Reuven Shpitalnik</strong> (1864–1941) and <strong>Sara Esther Shpitalnik</strong> (1870–1941) — parents of Oscar, Baila, Shmuylo, Chinya, Chariva, and Pinye — remained in Petrikov and were murdered during the 1941 German occupation. Immediately outside town in Belka, <strong>Shmuel</strong> (b. 1896), <strong>Chasya</strong> (b. 1900), and their four children — <strong>Volf, Evsey, Golda, and Vladimir</strong> — were murdered in 1941–1942.
+          </p>
+        </div>
+        <div class="tribute-card">
+          <h3>Odrzywół, Łódź &amp; Warsaw, Poland</h3>
+          <p>
+            Central Poland held some of the largest <em>Szpitalnik</em> communities in Europe, tracing back to 1810 in Odrzywół and Przysucha. Because few Polish branches emigrated before World War II, more than 160 Polish Szpitalnik relatives perished in the Łódź and Warsaw ghettos and extermination camps.
+          </p>
+        </div>
+        <div class="tribute-card">
+          <h3>Kovno &amp; Vilna, Lithuania</h3>
+          <p>
+            Interwar Lithuanian archives record dozens of <em>Shpitalnik</em> and <em>Spitalnikas</em> households in Kaunas and Vilnius — communities that had lived in Lithuania since at least 1748 before their near-total destruction in 1941–1944.
+          </p>
+        </div>
+        <div class="tribute-card">
+          <h3>Paris, France (1942)</h3>
+          <p>
+            Several Polish <em>Szpitalnik</em> families who moved west to France between the wars were caught in the Nazi occupation, including four-year-old <strong>Jeanine Madeleine Szpitalnik</strong> (1938–1942, born in Paris to Pinchas Szpitalnik and Zlata Wajsberg).
+          </p>
+        </div>
+      </div>
+
+      <div class="soviet-box">
+        <h2>Soviet Persecution &amp; Wartime Losses</h2>
+        <p>
+          Alongside the Holocaust, Eastern European Jewish families endured decades of Soviet repression — forced collectivization, NKVD arrests during the Great Terror of 1937–1938, deportations, and heavy losses fighting Nazi Germany in the Red Army. Initial searches of Soviet political-repression databases (including OpenList for <em>Шпитальник</em>) have not yet surfaced a confirmed Great Terror conviction under the surname, though many records remain unindexed or were filed under alternate spellings.
+        </p>
+        <p style="margin-bottom:0;">
+          If your family knows of a Spitalnick, Shpitalnik, Szpitalnik, or Spitalnik relative who perished at the hands of the Nazis or the Soviet regime, please <a href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Memorial%20Name">email Jason Spitalnick</a> so their name and story can be added here.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <h2>Memorial Roll</h2>
+      <p style="color:var(--muted);margin-top:0;font-size:0.92rem;">
+        Every name below is drawn from the Yad Vashem Central Database of Shoah Victims' Names, the Belarus Book of Memory, or documented Holocaust records. Note that Yad Vashem's public index includes both Pages of Testimony and persecution/evacuation lists; click any record ID to view the official Yad Vashem entry.
+      </p>
+
+      <div class="roll-controls">
+        <input id="mem-search" class="roll-search" type="text" placeholder="Search by name, town, or birth year (e.g., Petrikov, Lodz, Warsaw, Paris, 1938)…" oninput="renderRoll()" />
+        <div class="filter-row" id="mem-filters"></div>
+      </div>
+      <div class="count-bar" id="mem-count"></div>
+      <div style="overflow-x:auto;">
+        <table class="roll-table">
+          <thead>
+            <tr><th>Name</th><th>Born</th><th>Town / Place</th><th>Region</th><th>Archival Source</th></tr>
+          </thead>
+          <tbody id="mem-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      The Spitalnick One-Name Study · <a href="index.html">Back to Home</a> · <a href="documents.html">Primary Source Archive</a>
+    </div>
+  </footer>
+
+  <script src="memorial-data.js?v=1"></script>
+  <script>
+    const ROLL = window.MEMORIAL_ROLL || [];
+    let activeRegion = "All";
+    const regions = ["All", "Poland", "Ukraine", "Belarus", "Former USSR", "France", "Lithuania", "Moldova / Bessarabia", "Other / Unlisted"];
+
+    function setRegion(r) { activeRegion = r; renderFilters(); renderRoll(); }
+
+    function renderFilters() {
+      document.getElementById('mem-filters').innerHTML = regions.map(r => {
+        const cnt = r === "All" ? ROLL.length : ROLL.filter(x => x.region === r).length;
+        return `<button class="pill ${r === activeRegion ? 'active' : ''}" onclick="setRegion('${r}')">${r} (${cnt})</button>`;
+      }).join('');
+    }
+
+    function renderRoll() {
+      const q = (document.getElementById('mem-search').value || '').trim().toLowerCase();
+      const toks = q ? q.split(/\s+/).filter(Boolean) : [];
+      const list = ROLL.filter(r => {
+        if (activeRegion !== "All" && r.region !== activeRegion) return false;
+        if (!toks.length) return true;
+        const hay = [r.name, r.birth, r.place, r.region, r.source].join(' ').toLowerCase();
+        return toks.every(tok => hay.includes(tok));
+      });
+      document.getElementById('mem-count').textContent = `Showing ${list.length} of ${ROLL.length} memorial entries`;
+      document.getElementById('mem-tbody').innerHTML = list.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.birth || '—'}</td>
+          <td>${r.place || '—'}</td>
+          <td><span class="reg-badge">${r.region}</span></td>
+          <td>${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.source || 'Yad Vashem Record'} ↗</a>` : (r.source || '—')}</td>
+        </tr>
+      `).join('');
+    }
+
+    renderFilters();
+    renderRoll();
+  </script>
+</body>
+</html>
