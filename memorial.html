@@ -93,9 +93,14 @@
     .soviet-box p { margin: 0 0 10px; font-size: 0.92rem; color: var(--muted); }
 
     .roll-controls { margin: 20px 0 12px; display: flex; flex-direction: column; gap: 10px; }
+    .roll-top-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .roll-search {
-      width: 100%; max-width: 500px; padding: 10px 14px; border: 1px solid #cbd5e1;
+      flex: 1 1 280px; max-width: 480px; padding: 10px 14px; border: 1px solid #cbd5e1;
       border-radius: 10px; font-size: 0.92rem; background: #ffffff;
+    }
+    .roll-sort {
+      padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 0.88rem; background: #ffffff; color: var(--ink); cursor: pointer;
     }
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .pill {
@@ -195,7 +200,18 @@
       </p>
 
       <div class="roll-controls">
-        <input id="mem-search" class="roll-search" type="text" placeholder="Search by name, town, or birth year (e.g., Petrikov, Lodz, Warsaw, Paris, 1938)…" oninput="renderRoll()" />
+        <div class="roll-top-row">
+          <input id="mem-search" class="roll-search" type="text" placeholder="Search by name, town, or birth year (e.g., Petrikov, Lodz, Warsaw, Paris, 1938)…" oninput="renderRoll()" />
+          <label style="font-size:0.84rem;color:var(--muted);display:flex;align-items:center;gap:6px;">
+            Sort:
+            <select id="mem-sort" class="roll-sort" onchange="renderRoll()">
+              <option value="town" selected>By Town (families together, unlisted last)</option>
+              <option value="name">By First Name (A–Z)</option>
+              <option value="youngest">By Birth Year (youngest first)</option>
+              <option value="oldest">By Birth Year (oldest first)</option>
+            </select>
+          </label>
+        </div>
         <div class="filter-row" id="mem-filters"></div>
       </div>
       <div class="count-bar" id="mem-count"></div>
@@ -222,6 +238,17 @@
     let activeRegion = "All";
     const regions = ["All", "Poland", "Ukraine", "Belarus", "Former USSR", "France", "Lithuania", "Moldova / Bessarabia", "Other / Unlisted"];
 
+    const townFreq = {};
+    ROLL.forEach(r => {
+      const k = (r.place || '').trim().toLowerCase();
+      if (k) townFreq[k] = (townFreq[k] || 0) + 1;
+    });
+
+    function parseYear(b) {
+      const m = String(b || '').match(/\d{4}/);
+      return m ? parseInt(m[0], 10) : null;
+    }
+
     function setRegion(r) { activeRegion = r; renderFilters(); renderRoll(); }
 
     function renderFilters() {
@@ -233,13 +260,38 @@
 
     function renderRoll() {
       const q = (document.getElementById('mem-search').value || '').trim().toLowerCase();
+      const sortMode = (document.getElementById('mem-sort') || {}).value || 'town';
       const toks = q ? q.split(/\s+/).filter(Boolean) : [];
       const list = ROLL.filter(r => {
         if (activeRegion !== "All" && r.region !== activeRegion) return false;
         if (!toks.length) return true;
         const hay = [r.name, r.birth, r.place, r.region, r.source].join(' ').toLowerCase();
         return toks.every(tok => hay.includes(tok));
+      }).slice();
+
+      list.sort((a, b) => {
+        if (sortMode === 'name') {
+          return a.name.localeCompare(b.name);
+        }
+        if (sortMode === 'youngest' || sortMode === 'oldest') {
+          const ya = parseYear(a.birth), yb = parseYear(b.birth);
+          if (ya === null && yb === null) return a.name.localeCompare(b.name);
+          if (ya === null) return 1;
+          if (yb === null) return -1;
+          return sortMode === 'youngest' ? (yb - ya || a.name.localeCompare(b.name)) : (ya - yb || a.name.localeCompare(b.name));
+        }
+        // Default: by town (largest communities first, unlisted last, A-Z within each town)
+        const pa = (a.place || '').trim().toLowerCase();
+        const pb = (b.place || '').trim().toLowerCase();
+        if (!pa && !pb) return a.name.localeCompare(b.name);
+        if (!pa) return 1;
+        if (!pb) return -1;
+        const fa = townFreq[pa] || 0, fb = townFreq[pb] || 0;
+        if (fa !== fb) return fb - fa;
+        if (pa !== pb) return pa.localeCompare(pb);
+        return a.name.localeCompare(b.name);
       });
+
       document.getElementById('mem-count').textContent = `Showing ${list.length} of ${ROLL.length} memorial entries`;
       document.getElementById('mem-tbody').innerHTML = list.map(r => `
         <tr>
