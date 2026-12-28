@@ -22,8 +22,8 @@ window.STUDY_DATA = {
       ],
       euroFamilies: [
         { name: "Elya Reuven (1864–1941) & Sara Esther Spitalnick (1870–1941)", places: "Petrikov, Belarus", detail: "Tailor in Petrikov; both murdered during the 1941 German occupation." },
-        { name: "Shmuylo (Samul) Shpitalnik (b. ~1880) & Chaya", places: "Petrikov, Belarus › USSR, Israel & Connecticut", detail: "Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Son Abram Samulovich (b. ~1907) served as a colonel in WWII alongside brothers Liev (b. 1908) and Evsey (m. Bunya; d. Nov. 15, 1998, Haifa; son Yefim 1946–2015, b. Uzbekistan, d. Israel) and sister Sonia; Abram's descendants later emigrated to Connecticut." },
-        { name: "Pinye (Pinchus) Spitalnick (1904–1989) & Ginda Sadovsky", places: "Petrikov › Malakhovka (Moscow)", detail: "Son of Elya Reuven; survived the war and lived outside Moscow." },
+        { name: "Shmuylo (Samul) Shpitalnik (b. ~1880) & Chaya", places: "Petrikov, Belarus › USSR, Israel & USA", detail: "Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Eight children: Abram (b. ~1907, WWII colonel), Leib/Liev (b. 1908), Moishe, Herschel, Evsey (m. Bunya; d. Nov. 15, 1998, Haifa; son Yefim 1946–2015), Tola (killed in WWII), Chinye, and Soshnya/Sonia. Descendants live in the United States and Israel." },
+        { name: "Pinye (Pinchus) Spitalnick (1904–1989) & Ginda Sadovsky", places: "Petrikov › Malakhovka (Moscow)", detail: "Son of Elya Reuven; survived the war and lived outside Moscow. Deceased son Felix (d. ~2016) and descendants in Moscow." },
         { name: "Chinya Spitalnick Falkovich (1896–1986) & Chariva Uretskaya (b. ~1900)", places: "Petrikov › Kursk, Russia", detail: "Daughters of Elya Reuven; Chinya evacuated east in 1942." },
         { name: "Four 1834–1858 Petrikov Census Houses (90 records)", places: "Petrikov, Belarus", detail: "Households of Mordukh ben Meer (b. 1774), Gets ben Dovid (b. 1784), Shloma ben Shmoylo (b. 1794), and Iosel' ben Yuda / Girsh ben Khaim." }
       ]
