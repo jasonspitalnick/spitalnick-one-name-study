@@ -522,6 +522,7 @@
       <div class="nav-right">
         <a href="#atlas">Map</a>
         <a href="#petrikov-tree">Visual Trees</a>
+        <a href="towns.html">Towns</a>
         <a href="documents.html">Primary Sources</a>
         <a href="dna.html">DNA</a>
         <a href="memorial.html">In Memoriam</a>
@@ -1051,7 +1052,10 @@
           ${layer !== 'euro' ? `<div><strong>U.S. / Diaspora destinations:</strong> ${t.destinations}</div>` : ''}
           <div><strong>Spellings:</strong> ${t.spellings}</div>
         </div>
-        ${hasTree ? `<div style="margin:8px 0 4px;"><a href="#tree=${t.id}" onclick="selectTree('${t.id}');document.getElementById('petrikov-tree').scrollIntoView({behavior:'smooth'});return false;" style="font-size:0.85rem;font-weight:600;">View visual family tree →</a></div>` : ''}
+        <div style="margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:6px 14px;">
+          ${hasTree ? `<a href="#tree=${t.id}" onclick="selectTree('${t.id}');document.getElementById('petrikov-tree').scrollIntoView({behavior:'smooth'});return false;" style="font-size:0.85rem;font-weight:600;">View visual family tree →</a>` : ''}
+          <a href="towns.html#${t.id}" style="font-size:0.85rem;font-weight:600;">What life was like here →</a>
+        </div>
         <p class="insp-story">${story}</p>
         ${listsHtml}
       `;
