@@ -65,7 +65,7 @@ window.STUDY_DATA = {
       usStory: "An ancient town along the Pripyat River just 25 miles west of Petrikov. Two distinct families from Turov settled in the Bronx in the early 1900s.",
       euroStory: "Sat just upriver from Petrikov along the Pripyat; its Spitalnick families likely shared earlier roots with neighboring Mozyr-district towns.",
       usFamilies: [
-        { name: "Jacob Spetalnick (c.1877–1940) & Genendel (Gena/Jennie) Friedman", places: "Bronx, Queens & Saskatchewan", detail: "Arrived from Turov in 1922 on the S.S. George Washington (lived at 1245 Ward Ave., Bronx). Confirmed sons: Arthur Spetalnick (1905/07–1987, m. Jean Greenberg 1928; son Ronald & daughter Lenore) and Ralph Spetalnick (1924–c.1974, Bronx → Regina, SK; m. Minnie); also Morris, Max, and Lillian." },
+        { name: "Jacob Spetalnick (c.1877–1940) & Genendel (Gena/Jennie) Friedman", places: "Bronx, Queens & Saskatchewan", detail: "Arrived from Turov in 1922 on the S.S. George Washington (lived at 1245 Ward Ave., Bronx). Confirmed sons: Arthur Spetalnick (1905/07–1987, m. Jean Greenberg 1928; son Ronald d. 2018 & daughter Lenore) and Ralph Spetalnick (1924–c.1971/75, Bronx → Regina, SK; m. Minnie Fruman d. 2007); also Morris, Max, and Lillian." },
         { name: "Isidore Spitalnik (1878–1931) & Ella Ginsberg", places: "Bronx, NY", detail: "Son of Elias; buried in the Turover society plot at Mount Zion Cemetery in Queens. Daughter Fay Spitalnik (c.1904–1959, Bronx)." }
       ],
       euroFamilies: [
@@ -111,7 +111,7 @@ window.STUDY_DATA = {
       usFamilies: [
         { name: "Aaron Harris Spitalnick (b. ~1881) & Sarah (b. 1882)", places: "St Marylebone, London, England", detail: "1911 and 1921 England censuses place eldest son Morris (b. 1900, m. Betsy Steinberg) as born in Minsk, Belarus; London-born children Samuel (1906), Sophia (1911), and Annie (1916)." },
         { name: "Joseph R. Spitalnick (b. 1887) & Sara Chertok", places: "Scranton, Los Angeles & Miami", detail: "Arrived 1907 from Davydovka / Minsk on the S.S. Friesland. Connected to the Hornell branch through Dorothy Spitalnick of Scranton." },
-        { name: "Frank Spitulnik (1886–1956) & Rose Cominsky", places: "Hornell & Rochester, NY", detail: "Settled in western New York; includes Harry H. Spitulnik (1919–1971), Sol J. Spitulnik (father of Jerry E. Spitulnik & Susan Spitulnik Platt, d. 2020), and Ben Spitulnik, who married Dorothy Spitalnick of Scranton, PA." }
+        { name: "Frank Spitulnik (1886–1956) & Rose Cominsky", places: "Hornell & Rochester, NY", detail: "Settled in western New York. Children: Benjamin (m. Dorothy Spitalnick of Scranton, d. 2000; son Jack d. 2017), Harry H. (1919–1971), Sol J. (m. Florence Legumsky, d. 2003; children Jerry E. d. 2016 & Susan Platt d. 2020), Myer (d. 2012, m. Margaret Haggerty d. 1999), Isadore (m. Dorothy; son Elbert Gary Spitulnik / Gary Spencer d. 2023), and Pauline Kaplan." }
       ],
       euroFamilies: [
         { name: "Minsk & Pinsk Archival Families", places: "Minsk & Pinsk, Belarus", detail: "Over 50 historical European records across Minsk and Pinsk who remained in Belarus." }
@@ -316,7 +316,7 @@ window.STUDY_DATA = {
       usStory: "At the southern tip of the corridor along the Dniester River. Romanian spelling habits led two branches to drop the final 'k' to Spitalnic — one settling in New York and another emigrating from Soroca to Melbourne, Australia in 1938; a third traveled via London, Montreal, and Winnipeg to Minneapolis.",
       euroStory: "Ataki and Soroca sat directly across the Dniester River from Podolia in Ukraine.",
       usFamilies: [
-        { name: "Harry Spitalnic (b. 1875) & Riva Fox", places: "Brooklyn, Yonkers & Los Angeles", detail: "Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927, m. Rae Lieberman); great-grandson Barry Allen Spitalnic (d. 2006)." },
+        { name: "Harry Spitalnic (b. 1875) & Riva Fox", places: "Brooklyn, Yonkers & Los Angeles", detail: "Son Sam (1900–1962) arrived 1921 on the S.S. La Savoie and married Freida Kraskow; grandson Louis (b. 1927, m. Rae Lieberman); great-grandson Barry Allen Spitalnic (1951–2006)." },
         { name: "Isaac (Jack) Spitalnick (1882–1968) & Leah", places: "London, Montreal, Winnipeg, Minneapolis & California", detail: "Son of Moshe; lived in London before sailing to Montreal in 1912 on the S.S. Virginian and living in Winnipeg en route to Minneapolis. Daughters: Mildred Spitalnick Kapel (1911–2010, London → Fargo → CA), Rose Spitalnick Stillman (1913–1979, Winnipeg → MN), and Sarah (1915–1915)." },
         { name: "Alick (d. 1941) & Hana Spitalnic", places: "Soroca › Melbourne, Australia", detail: "Hana arrived in Melbourne in Sept. 1938 aboard the Remo with four children from Soroca, Bessarabia to join her husband; naturalized in Victoria in 1944. Children include Sophie Spitalnic Lipp (1926–2023; son Dr. Jeffrey Lipp 1951–1997), Maurice (Morry) Spitalnic (1928–2017), and Solomon (Sol) Spitalnic (1932–2016)." }
       ],
