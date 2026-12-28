@@ -275,36 +275,60 @@ window.TOWN_TREES = {
 
   bessarabia: {
     label: "Ataki & Soroca",
-    subtitle: "Moldova (Bessarabia) · New York, Minneapolis & Melbourne branches",
-    width: 1580,
-    height: 490,
-    dividers: [420, 940],
-    defaultNote: "<strong>Ataki &amp; Soroca, Moldova (Bessarabia):</strong> Three branches from the Dniester River borderland — two adopting the Romanian-influenced Spitalnic spelling (New York and Melbourne, Australia) and one traveling via London and Winnipeg to Minneapolis.",
+    subtitle: "Moldova (Bessarabia) & Mogilev-Podolskiy · New York, Minneapolis & Melbourne branches",
+    width: 2480,
+    height: 620,
+    dividers: [1310, 1850],
+    defaultNote: "<strong>Ataki, Mogilev-Podolskiy &amp; Soroca (Bessarabia / Dniester River):</strong> Three branches from the Dniester borderland — including Louis Spitalnic &amp; Dora Kutzer's large New York family (confirmed via Harry's 1944 Bronx death certificate #7273), the Soroca-to-Melbourne branch, and the London–Winnipeg–Minneapolis line.",
     nodes: [
-      // Branch 1 (Amber): Harry & Riva Fox (Ataki -> NY)
-      { id: 'b_har', x: 210, y: 42, w: 245, h: 56, title: 'Harry (Gersh) & Riva Fox', sub: 'b. ~1875 · Ataki, Bessarabia', tone: 'amber', status: 'stayed', note: 'Harry (Gersh / Tzvi Hersh) Spitalnic (b. ~1875) & Riva Fox (1878–1936) of Ataki, Moldova.' },
-      { id: 'b_sam', x: 210, y: 158, w: 255, h: 54, title: 'Sam & Freida Kraskow Spitalnic', sub: '1900–1962 · S.S. La Savoie 1921', tone: 'amber', status: 'emigrated', note: 'Arrived NY in 1921 on S.S. La Savoie via Bucharest (indexed as Shloma Spotalmia); gravestone reads Shlomo bar Tzvi Hersh.' },
-      { id: 'b_lou', x: 210, y: 274, w: 230, h: 52, title: 'Louis & Rae Lieberman', sub: 'b. 1927 · Bronx & Yonkers', tone: 'amber', status: 'emigrated', note: 'Louis Spitalnic (b. 1927, m. Rae Lieberman), son of Sam & Freida Kraskow Spitalnic.' },
-      { id: 'b_bar', x: 210, y: 374, w: 195, h: 52, title: 'Barry Allen Spitalnic', sub: 'd. 2006 · New York', tone: 'amber', status: 'emigrated', note: 'Barry Allen Spitalnic (d. 2006), son of Louis & Rae Lieberman Spitalnic.' },
-      { id: 'b_liv_usa', x: 210, y: 452, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in the United States from the Ataki Spitalnic branch.' },
+      // Branch 1 (Amber): Louis & Dora Kutzer -> Harry (Gersh) & Riva Fox (Ataki / Mogilev-Podolskiy -> NY)
+      { id: 'b_lou0', x: 640, y: 42, w: 260, h: 56, title: 'Louis Spitalnic & Dora Kutzer', sub: 'b. ~1850 · Bessarabia / Podolia', tone: 'amber', status: 'stayed', note: 'Confirmed parents of Harry Spitalnic on his 1944 Bronx death certificate (#7273, D-B-1944-0007273).' },
+      { id: 'b_har', x: 640, y: 158, w: 270, h: 56, title: 'Harry (Gersh) & Riva Fox', sub: '1876–1944 · Ataki › Bronx (8 children)', tone: 'amber', status: 'emigrated', note: 'Harry Spitalnic (Dec. 10, 1876 – July 18, 1944, barber, 1996 Davidson Ave, Bronx; buried Mt. Hebron) and Riva Fox (1878–1936). Had eight children.' },
+
+      // Harry & Riva's 8 children (Row 3)
+      { id: 'b_sam', x: 310, y: 274, w: 260, h: 54, title: 'Sam & Freida Kraskow Spitalnic', sub: '1900–1962 · S.S. La Savoie 1921', tone: 'amber', status: 'emigrated', note: 'Sam (Shlomo) Spitalnic (1900–1962, arrived 1921 on S.S. La Savoie via Bucharest) and Freida Kraskow (1906–1972, b. Mogilev-Podolskiy). Six children.' },
+      { id: 'b_leb', x: 515, y: 274, w: 96, h: 52, title: 'Labele', sub: '~1896–1917', tone: 'amber', status: 'stayed', note: 'Labele (Leb) Spitalnic (c. 1896–1917), eldest son of Harry & Riva.' },
+      { id: 'b_dor', x: 625, y: 274, w: 104, h: 52, title: 'Dora Brand', sub: '~1901–1965', tone: 'amber', status: 'emigrated', note: 'Dora Spitalnic Brand (c. 1901–1965), daughter of Harry & Riva.' },
+      { id: 'b_zav', x: 740, y: 274, w: 106, h: 52, title: 'Sara Zavlick', sub: '~1907–1969', tone: 'amber', status: 'emigrated', note: 'Sara/Sarah Spitalnic Zavlick (c. 1907–1969), daughter of Harry & Riva.' },
+      { id: 'b_lem', x: 862, y: 274, w: 118, h: 52, title: 'Rose Lemberger', sub: '1908–1991', tone: 'amber', status: 'emigrated', note: 'Rose Spitalnic Lemberger (1908–1991), daughter of Harry & Riva.' },
+      { id: 'b_min', x: 980, y: 274, w: 98, h: 52, title: 'Minnie', sub: '1910–1969 · NY', tone: 'amber', status: 'emigrated', note: 'Minnie Spitalnic (1910–1969, Flushing, Queens, NY), daughter of Harry & Riva.' },
+      { id: 'b_eth', x: 1098, y: 274, w: 118, h: 52, title: 'Ethel Magalnick', sub: '1911–1974 · FL', tone: 'amber', status: 'emigrated', note: 'Ethel Spitalnic Magalnick (1911–1974, Miami-Dade, FL), daughter of Harry & Riva.' },
+      { id: 'b_man', x: 1226, y: 274, w: 118, h: 52, title: 'Manya (Miriam)', sub: '1915–2006 · NY', tone: 'amber', status: 'emigrated', note: 'Miriam "Manya" Spitalnic (Aug. 29, 1915, Mogilev-Podolskiy – Mar. 25, 2006, Flushing, NY); informant on father Harry\'s 1944 death certificate.' },
+
+      // Sam & Freida's 6 children (Row 4)
+      { id: 'b_lou', x: 100, y: 390, w: 162, h: 52, title: 'Louis & Rae', sub: '1927–1988 · NY', tone: 'amber', status: 'emigrated', note: 'Louis (Lou) Spitalnic (1927–1988, Bronx/Yonkers, NY) and Ida Rae Lieberman.' },
+      { id: 'b_fra', x: 266, y: 390, w: 146, h: 52, title: 'Frances Calef', sub: '1928–2019 · NY', tone: 'amber', status: 'emigrated', note: 'Frances "Fran" Spitalnic Calef / Frank (1928–2019, NY; m. Isidore Calef, then Bernard Frank).' },
+      { id: 'b_mar', x: 404, y: 390, w: 108, h: 52, title: 'Martin Julius', sub: '1932–1934', tone: 'amber', status: 'emigrated', note: 'Martin Julius Spitalnic (1932–1934, Bronx/Manhattan, buried Mt. Hebron Cemetery).' },
+      { id: 'b_cha', x: 528, y: 390, w: 118, h: 52, title: 'Charles', sub: '1944–1995 · NY', tone: 'amber', status: 'emigrated', note: 'Charles "Charlie" Spitalnic (1944–1995, m. Lorraine Goldberg).' },
+      { id: 'b_liv_sibs', x: 650, y: 390, w: 104, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living children of Sam & Freida Spitalnic in the United States.' },
+
+      // Row 5 & 6 under Sam & Freida's children
+      { id: 'b_bar', x: 100, y: 492, w: 150, h: 52, title: 'Barry Allen', sub: '1951–2006 · NY', tone: 'amber', status: 'emigrated', note: 'Barry Allen Spitalnic (May 20, 1951 – Jan. 4, 2006, Yonkers, NY), son of Louis & Ida Rae Lieberman.' },
+      { id: 'b_liv_usa', x: 100, y: 572, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in the United States from Barry Allen Spitalnic.' },
+      { id: 'b_liv_fra', x: 266, y: 492, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in the United States from Frances Spitalnic Calef / Frank.' },
+      { id: 'b_liv_cha', x: 528, y: 492, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in the United States from Charles Spitalnic.' },
+      { id: 'b_liv_sibs2', x: 650, y: 492, w: 104, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living grandchildren and descendants in the United States from Sam & Freida Spitalnic.' },
 
       // Branch 2 (Teal): Isaac (Jack) & Leah (Ataki/Soroca -> London -> Winnipeg -> Minneapolis)
-      { id: 'b_isa', x: 680, y: 42, w: 265, h: 56, title: 'Isaac ("Jack") & Leah Spitalnick', sub: '1882–1968 · London › Winnipeg › MN', tone: 'teal', status: 'emigrated', note: 'Son of Moshe; lived in Mile End, London (1911), sailed to Montreal on S.S. Virginian (1912) for Winnipeg, then settled in Minneapolis and California.' },
-      { id: 'b_mil', x: 530, y: 158, w: 140, h: 54, title: 'Mildred Kapel', sub: '1911–2010 · London › CA', tone: 'teal', status: 'emigrated', note: 'Mildred Spitalnick Kapel (1911–2010), born London, lived Fargo/Minneapolis and California.' },
-      { id: 'b_ros', x: 685, y: 158, w: 140, h: 54, title: 'Rose Stillman', sub: '1913–1979 · Winnipeg › MN', tone: 'teal', status: 'emigrated', note: 'Rose Spitalnick Stillman (1913–1979), born Winnipeg, Manitoba; married David Stillman.' },
-      { id: 'b_sar', x: 830, y: 158, w: 118, h: 54, title: 'Sarah', sub: '1915–1915 · MN', tone: 'teal', status: 'emigrated', note: 'Sarah Spitalnick (1915–1915, Minneapolis, MN), infant daughter of Isaac & Leah.' },
+      { id: 'b_isa', x: 1580, y: 42, w: 265, h: 56, title: 'Isaac ("Jack") & Leah Spitalnick', sub: '1882–1968 · London › Winnipeg › MN', tone: 'teal', status: 'emigrated', note: 'Son of Moshe; lived in Mile End, London (1911), sailed to Montreal on S.S. Virginian (1912) for Winnipeg, then settled in Minneapolis and California.' },
+      { id: 'b_mil', x: 1430, y: 158, w: 140, h: 54, title: 'Mildred Kapel', sub: '1911–2010 · London › CA', tone: 'teal', status: 'emigrated', note: 'Mildred Spitalnick Kapel (1911–2010), born London, lived Fargo/Minneapolis and California.' },
+      { id: 'b_ros', x: 1585, y: 158, w: 140, h: 54, title: 'Rose Stillman', sub: '1913–1979 · Winnipeg › MN', tone: 'teal', status: 'emigrated', note: 'Rose Spitalnick Stillman (1913–1979), born Winnipeg, Manitoba; married David Stillman.' },
+      { id: 'b_sar', x: 1730, y: 158, w: 118, h: 54, title: 'Sarah', sub: '1915–1915 · MN', tone: 'teal', status: 'emigrated', note: 'Sarah Spitalnick (1915–1915, Minneapolis, MN), infant daughter of Isaac & Leah.' },
 
       // Branch 3 (Rose): Alick & Hana Spitalnic (Soroca -> Melbourne, Australia)
-      { id: 'b_alk', x: 1260, y: 42, w: 260, h: 56, title: 'Alick (d. 1941) & Hana Spitalnic', sub: 'Soroca › Melbourne 1938 (Remo)', tone: 'rose', status: 'emigrated', note: 'Hana arrived in Melbourne in Sept. 1938 aboard the Remo with four children from Soroca, Bessarabia to join her husband; naturalized in Victoria in 1944.' },
-      { id: 'b_sop', x: 1055, y: 158, w: 136, h: 54, title: 'Sophie Lipp', sub: '1926–2023 · Melb.', tone: 'rose', status: 'emigrated', note: 'Sophie Spitalnic Lipp (Aug. 20, 1926 – Nov. 22, 2023); married Leonardus Lipp at Temple Beth Israel, Melbourne in Dec. 1945.' },
-      { id: 'b_jef', x: 1055, y: 274, w: 132, h: 52, title: 'Dr. Jeffrey Lipp', sub: '1951–1997 · Melb.', tone: 'rose', status: 'emigrated', note: 'Dr. Jeffrey Lipp (Nov. 6, 1951 – Aug. 9, 1997, Melbourne), son of Sophie Spitalnic & Leon Lipp.' },
-      { id: 'b_mor', x: 1255, y: 158, w: 150, h: 54, title: 'Maurice ("Morry")', sub: '1928–2017 · Melb.', tone: 'rose', status: 'emigrated', note: 'Maurice "Morry" Spitalnic (Aug. 16, 1928, Soroca – Apr. 8, 2017, Melbourne); married Simone Rochman in 1951.' },
-      { id: 'b_sol', x: 1445, y: 158, w: 148, h: 54, title: 'Solomon ("Sol")', sub: '1932–2016 · Melb.', tone: 'rose', status: 'emigrated', note: 'Solomon "Sol" Spitalnic (Jan. 13, 1932 – July 19, 2016, Melbourne); married Ellen Beer in 1956.' },
-      { id: 'b_liv_mor', x: 1255, y: 274, w: 128, h: 34, title: 'Living | Australia', sub: '', tone: 'rose', status: 'living', note: 'Anonymized living descendants in Australia from Maurice & Simone Spitalnic.' },
-      { id: 'b_liv_sol', x: 1445, y: 274, w: 128, h: 34, title: 'Living | Australia', sub: '', tone: 'rose', status: 'living', note: 'Anonymized living descendants in Australia from Solomon & Ellen Spitalnic.' }
+      { id: 'b_alk', x: 2160, y: 42, w: 260, h: 56, title: 'Alick (d. 1941) & Hana Spitalnic', sub: 'Soroca › Melbourne 1938 (Remo)', tone: 'rose', status: 'emigrated', note: 'Hana arrived in Melbourne in Sept. 1938 aboard the Remo with four children from Soroca, Bessarabia to join her husband; naturalized in Victoria in 1944.' },
+      { id: 'b_sop', x: 1955, y: 158, w: 136, h: 54, title: 'Sophie Lipp', sub: '1926–2023 · Melb.', tone: 'rose', status: 'emigrated', note: 'Sophie Spitalnic Lipp (Aug. 20, 1926 – Nov. 22, 2023); married Leonardus Lipp at Temple Beth Israel, Melbourne in Dec. 1945.' },
+      { id: 'b_jef', x: 1955, y: 274, w: 132, h: 52, title: 'Dr. Jeffrey Lipp', sub: '1951–1997 · Melb.', tone: 'rose', status: 'emigrated', note: 'Dr. Jeffrey Lipp (Nov. 6, 1951 – Aug. 9, 1997, Melbourne), son of Sophie Spitalnic & Leon Lipp.' },
+      { id: 'b_mor', x: 2155, y: 158, w: 150, h: 54, title: 'Maurice ("Morry")', sub: '1928–2017 · Melb.', tone: 'rose', status: 'emigrated', note: 'Maurice "Morry" Spitalnic (Aug. 16, 1928, Soroca – Apr. 8, 2017, Melbourne); married Simone Rochman in 1951.' },
+      { id: 'b_sol', x: 2345, y: 158, w: 148, h: 54, title: 'Solomon ("Sol")', sub: '1932–2016 · Melb.', tone: 'rose', status: 'emigrated', note: 'Solomon "Sol" Spitalnic (Jan. 13, 1932 – July 19, 2016, Melbourne); married Ellen Beer in 1956.' },
+      { id: 'b_liv_mor', x: 2155, y: 274, w: 128, h: 34, title: 'Living | Australia', sub: '', tone: 'rose', status: 'living', note: 'Anonymized living descendants in Australia from Maurice & Simone Spitalnic.' },
+      { id: 'b_liv_sol', x: 2345, y: 274, w: 128, h: 34, title: 'Living | Australia', sub: '', tone: 'rose', status: 'living', note: 'Anonymized living descendants in Australia from Solomon & Ellen Spitalnic.' }
     ],
     edges: [
-      ['b_har','b_sam'],['b_sam','b_lou'],['b_lou','b_bar'],['b_bar','b_liv_usa'],
+      ['b_lou0','b_har'],
+      ['b_har','b_sam'],['b_har','b_leb'],['b_har','b_dor'],['b_har','b_zav'],['b_har','b_lem'],['b_har','b_min'],['b_har','b_eth'],['b_har','b_man'],
+      ['b_sam','b_lou'],['b_sam','b_fra'],['b_sam','b_mar'],['b_sam','b_cha'],['b_sam','b_liv_sibs'],
+      ['b_lou','b_bar'],['b_bar','b_liv_usa'],['b_fra','b_liv_fra'],['b_cha','b_liv_cha'],['b_liv_sibs','b_liv_sibs2'],
       ['b_isa','b_mil'],['b_isa','b_ros'],['b_isa','b_sar'],
       ['b_alk','b_sop'],['b_alk','b_mor'],['b_alk','b_sol'],
       ['b_sop','b_jef'],['b_mor','b_liv_mor'],['b_sol','b_liv_sol']
