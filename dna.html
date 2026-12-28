@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>DNA &amp; Genetic Genealogy — The Spitalnick One-Name Study</title>
+  <meta name="description" content="How genetic genealogy complements archival research in the Spitalnick one-name study, how Ashkenazi endogamy affects DNA matches, and optional steps if you have already taken a DNA test." />
+  <link rel="canonical" href="https://jasonspitalnick.github.io/spitalnick-one-name-study/dna.html" />
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --subtle: #f5f1e8;
+      --ink: #18181b;
+      --muted: #52525b;
+      --faint: #71717a;
+      --border: #e5dfd3;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-ink: #78350f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .narrow { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      border-bottom: 1px solid #0f3f3c;
+      background: #134e4a;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      min-height: 56px; padding: 8px 0; gap: 8px 16px;
+    }
+    .logo { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; color: #ffffff; display: flex; align-items: center; gap: 8px; }
+    .logo:hover { color: #ccfbf1; text-decoration: none; }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #5eead4; }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; font-size: 0.85rem; }
+    .nav-right a { color: #ccfbf1; font-weight: 500; }
+    .nav-right a:hover, .nav-right a.active { color: #ffffff; font-weight: 600; text-decoration: none; }
+
+    .hero {
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 0 38px;
+    }
+    .kicker {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent); font-weight: 600; margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15;
+    }
+    .hero p {
+      max-width: 720px; color: var(--muted); font-size: 1rem; margin: 0;
+    }
+
+    .section { padding: 38px 0; }
+    .section + .section { border-top: 1px solid var(--border); }
+    .section h2 {
+      margin: 0 0 10px; font-size: 1.45rem; font-weight: 400; letter-spacing: -0.015em;
+    }
+    .section-lead { color: var(--muted); font-size: 0.96rem; margin: 0 0 20px; max-width: 720px; }
+
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px; margin-top: 16px;
+    }
+    .card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 600; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    .two-col {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px; margin-top: 16px;
+    }
+
+    .callout-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid #d97706;
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+    .callout-amber h2 { margin: 0 0 10px; color: var(--amber-ink); font-size: 1.35rem; }
+    .callout-amber p { margin: 0 0 12px; font-size: 0.94rem; color: #451a03; }
+    .callout-amber ul { margin: 8px 0 0; padding-left: 20px; color: #451a03; font-size: 0.92rem; }
+    .callout-amber li { margin-bottom: 8px; }
+    .callout-amber li:last-child { margin-bottom: 0; }
+
+    .step-list { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+    .step {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 22px; display: flex; gap: 16px; align-items: flex-start;
+    }
+    .step-num {
+      flex: 0 0 32px; height: 32px; border-radius: 50%;
+      background: var(--accent-soft); border: 1px solid #99f6e4; color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.88rem; margin-top: 2px;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 600; }
+    .step p { margin: 0 0 8px; font-size: 0.92rem; color: var(--muted); }
+    .step p:last-child { margin-bottom: 0; }
+
+    .platform-table {
+      width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.88rem;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    }
+    .platform-table th, .platform-table td {
+      text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .platform-table th { background: var(--subtle); font-weight: 600; color: var(--ink); }
+    .platform-table tr:last-child td { border-bottom: none; }
+    .badge-yes {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: #ccfbf1; color: #115e59; font-weight: 600; font-size: 0.78rem;
+    }
+    .badge-no {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: #f4f4f5; color: #52525b; font-weight: 600; font-size: 0.78rem;
+    }
+
+    .privacy-box {
+      background: var(--subtle); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 24px; font-size: 0.92rem; color: var(--muted);
+    }
+    .privacy-box h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); }
+    .privacy-box p { margin: 0 0 10px; }
+    .privacy-box p:last-child { margin-bottom: 0; }
+
+    .btn-dark {
+      display: inline-block; background: #134e4a; color: #ffffff; font-weight: 600;
+      padding: 9px 16px; border-radius: 8px; font-size: 0.88rem; margin-top: 6px;
+    }
+    .btn-dark:hover { background: #0f3f3c; color: #ffffff; text-decoration: none; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 40px;
+      font-size: 0.84rem; color: var(--faint); margin-top: 20px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span> Home</a>
+      <div class="nav-right">
+        <a href="index.html#atlas">Map</a>
+        <a href="index.html#petrikov-tree">Visual Trees</a>
+        <a href="documents.html">Primary Sources</a>
+        <a href="dna.html" class="active">DNA</a>
+        <a href="memorial.html">In Memoriam</a>
+        <a href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20DNA%20%26%20Family%20History">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="narrow">
+      <div class="kicker">Genetic Genealogy Guide</div>
+      <h1>Using DNA to Explore Your Spitalnick Roots</h1>
+      <p>
+        Archival records can carry a family remarkably far, but 19th-century wars, border shifts, and lost registers leave real gaps. If you have already taken a DNA test — or are simply curious about how genetic genealogy works — this page outlines what DNA can clarify, what to watch out for with Ashkenazi matches, and easy ways to explore your own branch at your own pace.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="narrow">
+        <h2>Where DNA picks up when paper runs out</h2>
+        <p class="section-lead">
+          Paper genealogy and DNA work best as partners. In a surname study spanning Belarus, Ukraine, Lithuania, Poland, and Bessarabia, DNA can illuminate connections that surviving documents alone cannot prove.
+        </p>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Bridging missing registers</h3>
+            <p>Many 19th-century Pale of Settlement vital books did not survive World War II. Shared DNA segments between living descendants can confirm a family link even when an ancestor's birth or marriage record is lost.</p>
+          </div>
+          <div class="card">
+            <h3>Testing neighboring towns</h3>
+            <p>Spitalnick families appear in clusters along the same river valleys — such as Petrikov and Turov on the Pripyat. DNA helps test whether neighboring towns descend from one common household or took the occupational name independently.</p>
+          </div>
+          <div class="card">
+            <h3>Reconnecting surname changes</h3>
+            <p>Several branches shortened or Americanized the name to <strong>Spencer</strong> or <strong>Spital</strong> in the twentieth century. DNA matches frequently reconnect those cousins with their original Old-World branch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="narrow">
+        <h2>Two kinds of tests, in plain English</h2>
+        <p class="section-lead">
+          Most people who have taken a consumer DNA test have taken an autosomal test, though a second type is especially helpful for surname studies.
+        </p>
+        <div class="two-col">
+          <div class="card">
+            <h3>Autosomal DNA</h3>
+            <p>
+              Offered by AncestryDNA, 23andMe, MyHeritage, and FamilyTreeDNA. It looks at DNA inherited from all of your ancestors — maternal and paternal alike — and is well suited for finding relatives out to roughly fifth or sixth cousins and confirming links between documented branches.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Y-DNA (direct paternal line)</h3>
+            <p>
+              Offered by FamilyTreeDNA for biological males, Y-DNA passes almost unchanged from father to son alongside the surname. Because it is far less muddied by endogamy than autosomal DNA, comparing Y-DNA between two men from different towns is the clearest way to learn whether their Spitalnick lines share a deep common patriarch.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="narrow">
+        <div class="callout-amber">
+          <h2>An important caveat: Ashkenazi endogamy</h2>
+          <p>
+            If you have Ashkenazi Jewish ancestry, your DNA match list can look surprisingly crowded. Because Eastern European Jewish communities married within the same populations for centuries, nearly any two Ashkenazi Jews share small stretches of DNA from many distant ancestors — not necessarily a recent one.
+          </p>
+          <p>
+            As a result, testing companies often overestimate how closely two Ashkenazi matches are related. A match showing 50 or 70 centimorgans (cM) spread across ten tiny segments may actually be a distant background connection rather than a third or fourth cousin. Three habits keep things grounded:
+          </p>
+          <ul>
+            <li><strong>Look at the longest single segment, not just total cM.</strong> One long unbroken segment of 15 to 25+ cM is a much stronger signal of a recent shared ancestor than a higher total made up of many tiny fragments.</li>
+            <li><strong>Check shared matches and triangulation.</strong> Seeing that you and a match both share the exact same chromosome segment with a third documented cousin from the same town helps separate real branch links from background noise.</li>
+            <li><strong>Pair DNA with paper records.</strong> DNA narrows the search and points to a neighborhood; manifests, censuses, gravestones, and family stories confirm the exact relationship.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="narrow">
+        <h2>Already taken a DNA test? Optional ways to explore</h2>
+        <p class="section-lead">
+          There is never any need to buy a new test to participate in this project. If you have already tested somewhere, here are a few low-effort ways you can use your existing results to learn more about your own branch.
+        </p>
+        <div class="step-list">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Search your own match list for variants and towns</h3>
+              <p>
+                Inside whichever service you already use, try searching your matches' trees for spelling variants — <em>Spitalnick, Spitalnik, Shpitalnik, Spetalnick, Spitulnik, Spitalnic, Spencer, Spital</em> — as well as your family's ancestral town or region. Even a match with a small tree can reveal a cousin branch you did not know existed.
+              </p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Compare across platforms without retesting</h3>
+              <p>
+                Because relatives often test with different companies, you can optionally download your raw DNA file from your testing provider and upload it to a platform that accepts third-party transfers. Policies have changed in recent years, so here is where things currently stand:
+              </p>
+              <div style="overflow-x:auto;">
+                <table class="platform-table">
+                  <thead>
+                    <tr>
+                      <th>Platform</th>
+                      <th>Accepts third-party uploads?</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>GEDmatch</strong></td>
+                      <td><span class="badge-yes">Yes (Free basic tier)</span></td>
+                      <td>Independent comparison site that accepts raw DNA files from AncestryDNA, 23andMe, MyHeritage, and FamilyTreeDNA. Useful for one-to-one chromosome checks and triangulation across testing companies.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>FamilyTreeDNA (FTDNA)</strong></td>
+                      <td><span class="badge-yes">Yes (Autosomal transfer)</span></td>
+                      <td>Accepts autosomal transfers from AncestryDNA, 23andMe, and MyHeritage. Basic match viewing is free, with an optional one-time fee to unlock the chromosome browser and advanced tools. Also hosts Y-DNA surname projects.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>AncestryDNA, 23andMe &amp; MyHeritage</strong></td>
+                      <td><span class="badge-no">No</span></td>
+                      <td>These three services do not accept third-party DNA uploads; matching on those sites requires a test taken directly with them. However, if you already tested on any of them, you can export your raw DNA file to upload to GEDmatch or FamilyTreeDNA.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Compare notes if you would like</h3>
+              <p>
+                If you have already tested and are curious whether you match the Petrikov branch or another documented line in this study, feel free to send a note. Sharing which platform you tested on — or a GEDmatch kit number if you use one — is plenty to check whether our branches overlap and see if we can help place your family further back.
+              </p>
+              <a class="btn-dark" href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20DNA%20Comparison">Email Jason Spitalnick</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="narrow">
+        <div class="privacy-box">
+          <h3>A note on privacy</h3>
+          <p>
+            DNA exploration is completely optional. You never need to send raw DNA files, and no DNA kit numbers, test results, or private correspondence are ever published on this website. Everything shared by email stays private unless you explicitly ask to add historical family details.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>The Global Story of the Spitalnick Name · One-Name Study</div>
+      <div><a href="index.html">Home</a> · <a href="documents.html">Primary Sources</a> · <a href="memorial.html">In Memoriam</a> · <a href="mailto:jason.spitalnick@gmail.com">jason.spitalnick@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>
