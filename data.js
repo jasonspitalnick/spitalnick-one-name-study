@@ -191,7 +191,7 @@ window.STUDY_DATA = {
       usStory: "A major center of Lithuanian Jewish life that sent at least two distinct families to New York in the early 1900s.",
       euroStory: "In interwar Lithuania, local clerks added the ending -as (Spitalnikas), which appears across dozens of Lithuanian passport and Holocaust records.",
       usFamilies: [
-        { name: "Joseph Spitalnick (b. 1877) & Rose Katz", places: "Bronx & Manhattan", detail: "Arrived 1904 from Kovno on the S.S. New York." },
+        { name: "Joseph Spitalnick (b. 1877) & Rose Katz", places: "Bronx & Manhattan", detail: "Born March 15, 1877 in Kovno; arrived 1904 on the S.S. New York. Children include Harry (1909–1993; daughters Ann Kaminer and Carol Manzo), Irving/Isidor, Louis, Jack, and Frances Cohen." },
         { name: "Harry Spitalneck (b. 1892) & Dora Crystal", places: "Brooklyn & Bronx", detail: "Son of Shepsen & Hanna Cohen; son Morris Samuel Spitalnick (1917–2011) married Ruth Strumwasser." }
       ],
       euroFamilies: [
@@ -260,6 +260,26 @@ window.STUDY_DATA = {
       ],
       euroFamilies: [
         { name: "Kyiv, Boguslav & Kharkov Soviet-Era Families", places: "Ukraine", detail: "Over 30 European and wartime records of families who remained in Ukraine." }
+      ]
+    },
+    {
+      id: "illintsi",
+      name: "Illintsi",
+      region: "Ukraine",
+      regionKey: "ukraine",
+      lat: 49.10,
+      lon: 29.21,
+      usWeight: 18,
+      euroWeight: 6,
+      spellings: "Spitolnick, Spitalnick",
+      destinations: "Brooklyn & Tampa, FL",
+      usStory: "Home of the Spitolnick spelling branch: Morris (Moiche) Spitalnick emigrated from Illintsi in Kiev Governorate to Brooklyn in the 1920s, married Eva Bloom in 1928, and later settled in Tampa, Florida.",
+      euroStory: "Located in Lipovets district of historic Kiev Governorate (modern Vinnytsia Oblast, Ukraine), immediately north of the Uman–Terlytsia cluster.",
+      usFamilies: [
+        { name: "Morris (Moiche) Spitolnick (1904–1984) & Eva Bloom (1907–1997)", places: "Brooklyn, NY › Tampa, FL", detail: "Born Feb. 15, 1904 in Illintsi, Lipovets district, Kiev Governorate (NY federal naturalization record & SSDI); married Eva Bloom in Manhattan (Jan. 1928); died Nov. 1984 in Hillsborough County, FL. Son Harold Spitolnick (1929–2019, USMC) settled in Tampa." }
+      ],
+      euroFamilies: [
+        { name: "Illintsi (Lipovets District)", places: "Illintsi, Ukraine", detail: "Historic Kiev Governorate shtetl documented via Morris Spitalnick's federal naturalization records." }
       ]
     },
     {
