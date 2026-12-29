@@ -367,6 +367,45 @@ window.TOWN_TREES = {
     ]
   },
 
+  sirvintos: {
+    label: "Širvintos & Bagaslaviškis",
+    subtitle: "Lithuania (1748–Present) · 8 generations branching to New York & Johannesburg",
+    width: 1180,
+    height: 700,
+    dividers: [740],
+    defaultNote: "<strong>Širvintos &amp; Bagaslaviškis, Lithuania:</strong> Our deepest documented European Spitalnick lineage, tracing eight generations from Vulf Shpitalnik (d. 1788) and Movsha (1748–1834) to two brothers who emigrated to New York and Johannesburg, South Africa.",
+    nodes: [
+      // Branch 1 (Teal -> NY / Amber -> South Africa): Vulf d. 1788 lineage
+      { id: 's_vul', x: 370, y: 36, w: 220, h: 52, title: 'Vulf Shpitalnik', sub: 'd. 1788 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Earliest documented patriarch in Bagaslaviškis / Širvintos, Lithuania (d. 1788).' },
+      { id: 's_mov', x: 370, y: 122, w: 240, h: 52, title: 'Movsha & Bella (Bina)', sub: '1748–1834 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Movsha Vulfowicz Shpitalnik (1748–1834) and wife Bella/Bina (b. 1755); documented across 36 Lithuanian archival tax-list records.' },
+      { id: 's_bor', x: 370, y: 208, w: 220, h: 52, title: 'Borukh & Gena', sub: 'b. 1803 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Borukh Vulf Shpitalnik (b. 1803) and wife Gena, Bagaslaviškis.' },
+      { id: 's_shl', x: 370, y: 294, w: 220, h: 52, title: 'Shlioma & Nerka', sub: 'b. 1824 / 1834 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Shlioma Shpitalnik (b. 1824) and wife Nerka (b. 1834), Bagaslaviškis.' },
+      { id: 's_sha', x: 370, y: 380, w: 260, h: 54, title: 'Shapsha & Khana Krum', sub: 'b. 1864 / 1867 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Shapsha (Shabtai) Shpitalnik (b. 1864) and wife Khana Krum (b. 1867, daughter of Iosel Krum & Etel); documented in the 1907 Bagaslaviškis family list (LVIA/498/4/100).' },
+
+      // Split into two continents (Row 6)
+      { id: 's_har', x: 195, y: 472, w: 260, h: 54, title: 'Harry & Dora Crystal', sub: '1892–1967 · New York', tone: 'teal', status: 'emigrated', note: 'Harry (Girsha Zundel) Spitalnick (1892–1967) and Dora Crystal (1897–1978); emigrated from Bagaslaviškis to New York.' },
+      { id: 's_eli', x: 545, y: 472, w: 260, h: 54, title: 'Elias ("Eltzik") & Minnie', sub: 'd. 1982 · Johannesburg, SA', tone: 'amber', status: 'emigrated', note: 'Elias (Eltzik) Spitalnik (d. July 9, 1982, Johannesburg; gravestone reads Eliyah son of Shabtai the Kohen) and Minnie Milstein (m. Aug. 1937; d. Aug. 2, 1997). Strong probable match to Elie, brother of Harry.' },
+
+      // Row 7 & 8
+      { id: 's_mor', x: 195, y: 564, w: 260, h: 54, title: 'Morris S. & Ruth Strumwasser', sub: '1917–2011 · New York', tone: 'teal', status: 'emigrated', note: 'Morris S. Spitalnick (1917–2011) and Ruth Strumwasser (1924–2003), New York.' },
+      { id: 's_liv_ny', x: 195, y: 648, w: 120, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Morris S. & Ruth Spitalnick.' },
+      { id: 's_liv_sa', x: 545, y: 564, w: 160, h: 34, title: 'Living | South Africa', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in South Africa from Elias & Minnie Spitalnik.' },
+
+      // Branch 2 (Indigo): Solomon & Anna Freed (Širvintos -> Brooklyn & Rochester, NY)
+      { id: 's_isr', x: 960, y: 36, w: 210, h: 52, title: 'Israel Spitalnik', sub: '19th c. · Širvintos', tone: 'indigo', status: 'stayed', note: 'Father of Solomon Spitalnik of Širvintos, Lithuania.' },
+      { id: 's_sol', x: 960, y: 122, w: 250, h: 52, title: 'Solomon & Anna Freed', sub: 'b. 1889 · NY 1907', tone: 'indigo', status: 'emigrated', note: 'Solomon Spitalnik (b. 1889, Širvintos) arrived 1907 on the S.S. Cedric; settled in Brooklyn & Rochester, NY.' },
+      { id: 's_pea', x: 960, y: 208, w: 250, h: 52, title: 'Pearl Spitalnik Albert', sub: '1917–1999 · Brooklyn › Pittsford', tone: 'indigo', status: 'emigrated', note: 'Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY), daughter of Solomon & Anna.' },
+      { id: 's_joe', x: 960, y: 294, w: 260, h: 52, title: 'Joellen Albert-Smithe Goldman', sub: 'c.1950–2019 · Penfield, NY', tone: 'indigo', status: 'emigrated', note: 'Joellen Albert-Smithe Goldman (c.1950–2019, Penfield, NY), granddaughter of Solomon & Anna.' },
+      { id: 's_liv_ro', x: 960, y: 380, w: 120, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Solomon & Anna Spitalnik.' }
+    ],
+    edges: [
+      ['s_vul','s_mov'],['s_mov','s_bor'],['s_bor','s_shl'],['s_shl','s_sha'],
+      ['s_sha','s_har'],['s_sha','s_eli'],
+      ['s_har','s_mor'],['s_mor','s_liv_ny'],['s_eli','s_liv_sa'],
+      ['s_isr','s_sol'],['s_sol','s_pea'],['s_pea','s_joe'],['s_joe','s_liv_ro']
+    ]
+  },
+
   london: {
     label: "London (Stepney)",
     subtitle: "United Kingdom · Largest historical British Spitalnick / Spital clan (origin TBD)",
