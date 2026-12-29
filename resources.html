@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Ashkenazi Genealogy Resources — The Spitalnick One-Name Study</title>
+  <meta name="description" content="A comprehensive, curated guide to Ashkenazi Jewish genealogy archives, vital record databases, cemeteries, Holocaust collections, diaspora indexes, DNA tools, and research methodology." />
+  <link rel="canonical" href="https://jasonspitalnick.github.io/spitalnick-one-name-study/resources.html" />
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --subtle: #f5f1e8;
+      --ink: #18181b;
+      --muted: #52525b;
+      --faint: #71717a;
+      --border: #e5dfd3;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --c-core: #0f766e;
+      --c-pale: #0d9488;
+      --c-poland: #4f46e5;
+      --c-romania: #d97706;
+      --c-holocaust: #57534e;
+      --c-cemetery: #047857;
+      --c-diaspora: #2563eb;
+      --c-dna: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      border-bottom: 1px solid #0f3f3c;
+      background: #134e4a;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      min-height: 56px; padding: 8px 0; gap: 8px 16px;
+    }
+    .logo { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; color: #ffffff; display: flex; align-items: center; gap: 8px; }
+    .logo:hover { color: #ccfbf1; text-decoration: none; }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #5eead4; }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; font-size: 0.85rem; }
+    .nav-right a { color: #ccfbf1; font-weight: 500; }
+    .nav-right a:hover, .nav-right a.active { color: #ffffff; font-weight: 600; text-decoration: none; }
+
+    .hero {
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 46px 0 32px;
+    }
+    .kicker {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent); font-weight: 600; margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 400; letter-spacing: -0.02em; line-height: 1.15;
+    }
+    .hero p {
+      max-width: 780px; color: var(--muted); font-size: 0.98rem; margin: 0 0 20px;
+    }
+
+    .controls {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .search-wrap {
+      display: flex; align-items: center; gap: 10px; max-width: 520px;
+    }
+    .search-input {
+      width: 100%; padding: 9px 14px; border-radius: 8px;
+      border: 1px solid #d6cfc2; background: #ffffff; color: var(--ink);
+      font-size: 0.9rem; font-family: inherit;
+    }
+    .search-input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .result-count {
+      font-size: 0.82rem; color: var(--faint); white-space: nowrap;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      border: 1px solid var(--border); background: #ffffff; color: var(--ink);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; font-family: inherit; transition: all 0.12s ease;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: #134e4a; color: #ffffff; border-color: #134e4a; }
+
+    main { padding: 30px 0 64px; }
+
+    .cat-section { margin-bottom: 42px; }
+    .cat-header {
+      padding: 14px 18px; border-radius: 10px; margin-bottom: 16px;
+      background: var(--subtle); border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+    }
+    .cat-core { border-left-color: var(--c-core); background: #f0fdfa; border-color: #ccfbf1; }
+    .cat-pale { border-left-color: var(--c-pale); background: #f0fdfa; border-color: #ccfbf1; }
+    .cat-poland { border-left-color: var(--c-poland); background: #eef2ff; border-color: #e0e7ff; }
+    .cat-romania { border-left-color: var(--c-romania); background: #fffbeb; border-color: #fef3c7; }
+    .cat-holocaust { border-left-color: var(--c-holocaust); background: #f5f5f4; border-color: #e7e5e4; }
+    .cat-cemetery { border-left-color: var(--c-cemetery); background: #ecfdf5; border-color: #d1fae5; }
+    .cat-diaspora { border-left-color: var(--c-diaspora); background: #eff6ff; border-color: #dbeafe; }
+    .cat-dna { border-left-color: var(--c-dna); background: #f5f3ff; border-color: #ede9fe; }
+    .cat-header-top {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .cat-header h2 {
+      margin: 0; font-size: 1.4rem; font-weight: 400; letter-spacing: -0.015em; color: var(--ink);
+    }
+    .cat-count {
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;
+      font-weight: 700; color: var(--muted);
+    }
+    .cat-header p { margin: 4px 0 0; font-size: 0.89rem; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .card:hover {
+      border-color: #c7bfb0;
+      box-shadow: 0 2px 8px rgba(24, 24, 27, 0.04);
+    }
+    .card-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.3;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card h3 a { color: var(--ink); }
+    .card h3 a:hover { color: var(--accent); }
+    .badge {
+      flex-shrink: 0; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .b-free { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .b-login { background: #f0fdfa; color: #115e59; border-color: #99f6e4; }
+    .b-paid { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .b-archive { background: #f4f4f5; color: #3f3f46; border-color: #d4d4d8; }
+    .card p {
+      margin: 0 0 10px; font-size: 0.87rem; color: var(--muted); line-height: 1.55;
+    }
+    .card-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      font-size: 0.76rem; color: var(--faint);
+      border-top: 1px solid #f2ede4; padding-top: 8px; margin-top: auto;
+    }
+    .tag {
+      background: var(--subtle); color: var(--muted);
+      padding: 1px 7px; border-radius: 4px; font-size: 0.73rem;
+    }
+    .card-link {
+      margin-left: auto; font-size: 0.8rem; font-weight: 600; color: var(--accent);
+    }
+
+    .playbook {
+      margin-top: 48px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 28px;
+    }
+    .playbook h2 {
+      margin: 0 0 6px; font-size: 1.5rem; font-weight: 400;
+    }
+    .playbook .lead {
+      margin: 0 0 18px; font-size: 0.92rem; color: var(--muted); max-width: 760px;
+    }
+    .tips-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .tip {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .tip h3 {
+      margin: 0 0 6px; font-size: 0.96rem; font-weight: 600;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #134e4a;
+    }
+    .tip p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+    .empty-state {
+      display: none; text-align: center; padding: 40px 20px;
+      color: var(--muted); background: var(--subtle); border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--subtle);
+      padding: 22px 0; font-size: 0.84rem; color: var(--muted);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .playbook { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo"><span class="logo-dot"></span> Home</a>
+      <div class="nav-right">
+        <a href="index.html#atlas">Map</a>
+        <a href="index.html#petrikov-tree">Visual Trees</a>
+        <a href="towns.html">Towns</a>
+        <a href="documents.html">Primary Sources</a>
+        <a href="dna.html">DNA</a>
+        <a href="memorial.html">In Memoriam</a>
+        <a href="resources.html" class="active">Resources</a>
+        <a href="mailto:jason.spitalnick@gmail.com?subject=Spitalnick%20Genealogy%20Resources">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Research Directory &amp; Methodology</div>
+      <h1>Ashkenazi Genealogy Resources</h1>
+      <p>
+        A field-tested directory of the archives, vital-record portals, cemeteries, Holocaust collections, diaspora indexes, and DNA tools used to build this study. Every link below is organized by region and record type so other researchers can trace Eastern European Jewish families without starting from scratch.
+      </p>
+      <div class="controls">
+        <div class="search-wrap">
+          <input id="searchBox" class="search-input" type="search" placeholder="Filter by archive, country, or record type (e.g., Poland, cemetery, Belarus, DNA)..." aria-label="Filter genealogy resources" />
+          <span id="resultCount" class="result-count">59 resources</span>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter by category">
+          <button class="filter-btn active" data-cat="all">All Categories</button>
+          <button class="filter-btn" data-cat="core">Core Jewish Portals</button>
+          <button class="filter-btn" data-cat="pale">Belarus, Lithuania &amp; Ukraine</button>
+          <button class="filter-btn" data-cat="poland">Poland &amp; Galicia</button>
+          <button class="filter-btn" data-cat="romania">Romania &amp; Central Europe</button>
+          <button class="filter-btn" data-cat="holocaust">Holocaust &amp; Relief</button>
+          <button class="filter-btn" data-cat="cemetery">Cemeteries</button>
+          <button class="filter-btn" data-cat="diaspora">US &amp; Global Diaspora</button>
+          <button class="filter-btn" data-cat="dna">DNA &amp; Communities</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 1. CORE JEWISH PORTALS -->
+    <section class="cat-section" data-cat="core">
+      <div class="cat-header cat-core">
+        <div class="cat-header-top">
+          <h2>Core Jewish &amp; Eastern European Portals</h2>
+          <span class="cat-count">8 Resources</span>
+        </div>
+        <p>The essential starting points for cross-regional surname searches, historical directories, newspapers, and town identification.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.jewishgen.org/" target="_blank" rel="noopener">JewishGen Unified Search</a></h3>
+            <span class="badge b-login">Free (Login)</span>
+          </div>
+          <p>The backbone of Ashkenazi genealogy: millions of indexed vital records, revision lists, burials, Yizkor book necrologies, and emigration lists across Belarus, Ukraine, Lithuania, Poland, Romania, and beyond. Supports Daitch-Mokotoff phonetic matching.</p>
+          <div class="card-meta"><span class="tag">All Regions</span><span class="tag">Soundex</span><a class="card-link" href="https://www.jewishgen.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://genealogyindexer.org/" target="_blank" rel="noopener">GenealogyIndexer.org</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Full-text search across more than 700,000 pages of historical business, trade, address, and telephone directories, Yizkor books, and military lists for Poland, Galicia, Belarus, Ukraine, Lithuania, and Romania.</p>
+          <div class="card-meta"><span class="tag">Directories</span><span class="tag">Yizkor Books</span><a class="card-link" href="https://genealogyindexer.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://zeydele.com/databases/" target="_blank" rel="noopener">Zeydele Meta-Catalog</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Curated directory of nearly 200 Jewish genealogy databases alongside town-by-town inventories of surviving metric books and revision lists across Eastern Europe.</p>
+          <div class="card-meta"><span class="tag">Meta-Index</span><span class="tag">Town Holdings</span><a class="card-link" href="https://zeydele.com/databases/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.avotaynu.com/csi/csi-home.htm" target="_blank" rel="noopener">Avotaynu Consolidated Jewish Surname Index (CJSI)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Simultaneously checks over 40 Jewish genealogical databases and reference books for rare surnames and spelling variants using Daitch-Mokotoff Soundex.</p>
+          <div class="card-meta"><span class="tag">Surname Index</span><span class="tag">Soundex</span><a class="card-link" href="https://www.avotaynu.com/csi/csi-home.htm" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://stevemorse.org/" target="_blank" rel="noopener">Steve Morse One-Step Webpages</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Indispensable search front-ends for Ellis Island manifests, US censuses, NYC vital records, Hebrew calendar conversions, Cyrillic/Yiddish transliteration, and phonetic name searches.</p>
+          <div class="card-meta"><span class="tag">Tools</span><span class="tag">Manifests</span><a class="card-link" href="https://stevemorse.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.nli.org.il/en/discover/newspapers/jpress" target="_blank" rel="noopener">National Library of Israel — Historical Jewish Press (JPress)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Full-text searchable archive of historical Yiddish, Hebrew, Polish, Russian, English, and Judeo-Spanish newspapers — valuable for family notices, obituaries, emigration reports, and missing-relative ads.</p>
+          <div class="card-meta"><span class="tag">Newspapers</span><span class="tag">Yiddish &amp; Hebrew</span><a class="card-link" href="https://www.nli.org.il/en/discover/newspapers/jpress" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.yivo.org/" target="_blank" rel="noopener">YIVO Institute &amp; Landsmanshaftn Archives</a></h3>
+            <span class="badge b-archive">Catalog / Request</span>
+          </div>
+          <p>Holds minute books, membership ledgers, cemetery deeds, and relief files of Eastern European hometown mutual-aid societies (<em>landsmanshaftn</em>) in New York, plus pre-war European communal records.</p>
+          <div class="card-meta"><span class="tag">Landsmanshaftn</span><span class="tag">New York</span><a class="card-link" href="https://www.yivo.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.jewishgen.org/Communities/" target="_blank" rel="noopener">JewishGen Communities &amp; KehilaLinks</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Resolves historical town names across changing Russian, Polish, Austro-Hungarian, and modern borders, provides coordinates and nearby towns, and links to volunteer-built shtetl memorial pages and Yizkor translations.</p>
+          <div class="card-meta"><span class="tag">Gazetteer</span><span class="tag">Town History</span><a class="card-link" href="https://www.jewishgen.org/Communities/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. BELARUS, LITHUANIA & UKRAINE -->
+    <section class="cat-section" data-cat="pale">
+      <div class="cat-header cat-pale">
+        <div class="cat-header-top">
+          <h2>Belarus, Lithuania, Ukraine &amp; Bessarabia</h2>
+          <span class="cat-count">8 Resources</span>
+        </div>
+        <p>Revision lists, metric books, and regional archives across the former Russian Empire Pale of Settlement.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.litvaksig.org/" target="_blank" rel="noopener">LitvakSIG (All Lithuania Database)</a></h3>
+            <span class="badge b-login">Free / Donor</span>
+          </div>
+          <p>The premier resource for Lithuanian Jewish research: 19th-century revision lists, family lists, tax and voter lists, internal passports, and vital records across Vilna, Kovno, and Suwalki gubernias.</p>
+          <div class="card-meta"><span class="tag">Lithuania</span><span class="tag">Revision Lists</span><a class="card-link" href="https://www.litvaksig.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.jewishgen.org/Belarus/" target="_blank" rel="noopener">JewishGen Belarus Research Division</a></h3>
+            <span class="badge b-login">Free (Login)</span>
+          </div>
+          <p>Indexes Minsk, Grodno, Mogilev, and Vitebsk gubernia revision lists (1811–1874), 1912 Duma voter lists, and surviving NHAB Minsk and Grodno vital records.</p>
+          <div class="card-meta"><span class="tag">Belarus</span><span class="tag">NHAB Minsk</span><a class="card-link" href="https://www.jewishgen.org/Belarus/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://jhrgbelarus.org/" target="_blank" rel="noopener">Jewish Heritage Research Group in Belarus (JHRG)</a></h3>
+            <span class="badge b-archive">Archive / Research</span>
+          </div>
+          <p>Belarus-based archival researchers working directly with 19th- and early 20th-century files in Minsk and regional archives, plus local cemetery documentation and town histories.</p>
+          <div class="card-meta"><span class="tag">Belarus</span><span class="tag">Onsite Archives</span><a class="card-link" href="https://jhrgbelarus.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://dapamoznik.blogspot.com/" target="_blank" rel="noopener">Dapamoznik (Gomel, Mozyr &amp; Polesye Archive Blog)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Russian-language transcriptions of rarely indexed Belarusian archival lists — including 1920s synagogue prayer-house rosters, WWI casualty rolls, and regional Jewish cemetery inventories.</p>
+          <div class="card-meta"><span class="tag">Belarus</span><span class="tag">Polesye / Mozyr</span><a class="card-link" href="https://dapamoznik.blogspot.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%84%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%B5_%D0%BC%D1%96%D1%81%D1%82%D0%B5%D1%87%D0%BA%D0%BE" target="_blank" rel="noopener">Alex Krakovsky Ukrainian Jewish Archives Wiki</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>A transformative open-access collection of thousands of digitized Ukrainian state archive Jewish metric books, revision lists, and 1875/1882 censuses (Kyiv, Cherkasy, Podolia, Volhynia, and beyond) hosted on Wikimedia Commons.</p>
+          <div class="card-meta"><span class="tag">Ukraine</span><span class="tag">Original Scans</span><a class="card-link" href="https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%84%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%B5_%D0%BC%D1%96%D1%81%D1%82%D0%B5%D1%87%D0%BA%D0%BE" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.jewishgen.org/Ukraine/" target="_blank" rel="noopener">JewishGen Ukraine Research Division</a></h3>
+            <span class="badge b-login">Free (Login)</span>
+          </div>
+          <p>Town-level finding aids and indexed revision lists and vital records across Kyiv, Podolia, Volhynia, Kherson, Poltava, and Chernigov gubernias — essential companion to the Krakovsky scans.</p>
+          <div class="card-meta"><span class="tag">Ukraine</span><span class="tag">Finding Aids</span><a class="card-link" href="https://www.jewishgen.org/Ukraine/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.jewishgen.org/bessarabia/" target="_blank" rel="noopener">JewishGen Bessarabia Research Division</a></h3>
+            <span class="badge b-login">Free (Login)</span>
+          </div>
+          <p>Vital records, revision lists, cemetery indexes, and town guides for Bessarabia (modern Moldova and southwestern Ukraine — including Chișinău, Soroca, Bălți, Orhei, and Briceni).</p>
+          <div class="card-meta"><span class="tag">Moldova</span><span class="tag">Bessarabia</span><a class="card-link" href="https://www.jewishgen.org/bessarabia/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://obd-memorial.ru/" target="_blank" rel="noopener">OBD Memorial &amp; Pamyat Naroda</a></h3>
+            <span class="badge b-free">Free (Russian)</span>
+          </div>
+          <p>Russian Ministry of Defense WWII databases covering Soviet military casualties, MIA reports, award citations, and service files — crucial for tracing collateral relatives who remained in Belarus, Ukraine, and Russia.</p>
+          <div class="card-meta"><span class="tag">WWII Soviet</span><span class="tag">Military</span><a class="card-link" href="https://obd-memorial.ru/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. POLAND & GALICIA -->
+    <section class="cat-section" data-cat="poland">
+      <div class="cat-header cat-poland">
+        <div class="cat-header-top">
+          <h2>Poland &amp; Galicia</h2>
+          <span class="cat-count">7 Resources</span>
+        </div>
+        <p>Civil-registration vital books (1808–1920s), state archive scans, and survivor/communal collections across Congress Poland and Austrian Galicia.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.jri-poland.org/" target="_blank" rel="noopener">JRI-Poland (Jewish Records Indexing – Poland)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Over 6 million indexed Polish and Galician Jewish birth, marriage, and death entries from Polish State Archives, often linking directly to high-resolution scans on Szukaj w Archiwach or AGAD.</p>
+          <div class="card-meta"><span class="tag">Poland</span><span class="tag">Galicia</span><a class="card-link" href="https://www.jri-poland.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.szukajwarchiwach.gov.pl/" target="_blank" rel="noopener">Szukaj w Archiwach (Polish State Archives)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Official Polish State Archives portal hosting millions of free, high-resolution scans of 19th-century Napoleonic-format Polish and Russian-Cyrillic Jewish vital books, books of residents, and notarial acts.</p>
+          <div class="card-meta"><span class="tag">Original Scans</span><span class="tag">Poland</span><a class="card-link" href="https://www.szukajwarchiwach.gov.pl/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://agadd.home.net.pl/" target="_blank" rel="noopener">AGAD Warsaw (Fond 300 — Eastern Galicia)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Central Archives of Historical Records in Warsaw — direct public image viewer for surviving 19th- and early 20th-century Jewish vital registers from Lwów (Lviv), Tarnopol, Stanisławów, and surrounding Galician districts.</p>
+          <div class="card-meta"><span class="tag">Galicia</span><span class="tag">Original Scans</span><a class="card-link" href="https://agadd.home.net.pl/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://search.geshergalicia.org/" target="_blank" rel="noopener">Gesher Galicia (All Galicia Database)</a></h3>
+            <span class="badge b-free">Free / Member</span>
+          </div>
+          <p>Specialized index of Galician Jewish vital records, Josephine/Franciscan cadastral maps, school lists, voter rolls, and medical/tax records across Western and Eastern Galicia.</p>
+          <div class="card-meta"><span class="tag">Galicia</span><span class="tag">Cadastral Maps</span><a class="card-link" href="https://search.geshergalicia.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://geneteka.genealodzy.pl/" target="_blank" rel="noopener">Geneteka (Polish Genealogical Society)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Volunteer-indexed Polish vital records across all voivodeships; frequently fills gaps in Jewish civil registers not yet indexed elsewhere.</p>
+          <div class="card-meta"><span class="tag">Poland</span><span class="tag">Vital Indexes</span><a class="card-link" href="https://geneteka.genealodzy.pl/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.jhi.pl/en/collections/archives" target="_blank" rel="noopener">Jewish Historical Institute (ŻIH / JHI) &amp; DELET</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Warsaw's premier repository for Polish Jewish survivor registrations (CKŻP, 1945–1951), postwar testimonies, ghetto papers, and interwar communal records.</p>
+          <div class="card-meta"><span class="tag">Poland</span><span class="tag">Survivors</span><a class="card-link" href="https://www.jhi.pl/en/collections/archives" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://lubartworld.cnrs.fr/" target="_blank" rel="noopener">Regional Micro-History Projects (e.g., CNRS Lubartworld)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Academic demographic reconstructions and local Polish school/tax portals (such as Lubartworld and LTG Lubartów) that trace entire interwar shtetl populations by street and household.</p>
+          <div class="card-meta"><span class="tag">Interwar Poland</span><span class="tag">Micro-History</span><a class="card-link" href="https://lubartworld.cnrs.fr/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. ROMANIA & CENTRAL EUROPE -->
+    <section class="cat-section" data-cat="romania">
+      <div class="cat-header cat-romania">
+        <div class="cat-header-top">
+          <h2>Romania &amp; Austro-Hungarian / Central Europe</h2>
+          <span class="cat-count">6 Resources</span>
+        </div>
+        <p>Civil registers, national archives, and victim/communal databases for Romania, Austria, Bohemia/Moravia, and historical Jewish communities.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.jewishgen.org/databases/Romania/" target="_blank" rel="noopener">JewishGen Romania Database</a></h3>
+            <span class="badge b-login">Free (Login)</span>
+          </div>
+          <p>Indexed Romanian Jewish vital records, 19th-century censuses, 1942 Jewish census lists, and emigration files across Moldavia (Iași, Botoșani, Hârlău, Bacău), Wallachia (Bucharest), and Transylvania.</p>
+          <div class="card-meta"><span class="tag">Romania</span><span class="tag">Vital Records</span><a class="card-link" href="https://www.jewishgen.org/databases/Romania/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://descopera.arhivelenationale.ro/" target="_blank" rel="noopener">Romanian National Archives (Descoperă)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Official digital portal of the National Archives of Romania, publishing digitized municipal civil registers (including Bucharest from 1902 onward) and archival finding aids.</p>
+          <div class="card-meta"><span class="tag">Romania</span><span class="tag">Original Scans</span><a class="card-link" href="https://descopera.arhivelenationale.ro/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://genealogica.ro/" target="_blank" rel="noopener">Genealogica.ro</a></h3>
+            <span class="badge b-login">Free (Login)</span>
+          </div>
+          <p>Searchable transcriptions of Romanian civil registers with direct links to register volumes and archival images — useful for Bucharest and regional Moldavian/Wallachian towns.</p>
+          <div class="card-meta"><span class="tag">Romania</span><span class="tag">Transcriptions</span><a class="card-link" href="https://genealogica.ro/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.doew.at/english" target="_blank" rel="noopener">Austria DÖW (Documentation Centre of Austrian Resistance)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Searchable database of Austrian Jewish Holocaust victims (including many Galician-born Jews who migrated to Vienna before 1938), with exact birthplaces, Vienna street addresses, and deportation dates.</p>
+          <div class="card-meta"><span class="tag">Austria</span><span class="tag">Vienna / Galicia</span><a class="card-link" href="https://www.doew.at/english" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.holocaust.cz/en/" target="_blank" rel="noopener">Holocaust.cz (Institut Terezínské iniciativy)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Digitized transport lists, Prague police registration cards, and passport applications for Jews in Bohemia, Moravia, and Theresienstadt.</p>
+          <div class="card-meta"><span class="tag">Czech Lands</span><span class="tag">Original Scans</span><a class="card-link" href="https://www.holocaust.cz/en/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.nli.org.il/en/research-and-teach/cahjp" target="_blank" rel="noopener">Central Archives for the History of the Jewish People (CAHJP)</a></h3>
+            <span class="badge b-archive">Catalog / Request</span>
+          </div>
+          <p>Housed at the National Library of Israel in Jerusalem; holds original European Jewish community records, JCA emigration correspondence, and microfilmed vital books from across Central and Eastern Europe.</p>
+          <div class="card-meta"><span class="tag">Communal Archives</span><span class="tag">Jerusalem</span><a class="card-link" href="https://www.nli.org.il/en/research-and-teach/cahjp" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. HOLOCAUST, RELIEF & TRANSIT -->
+    <section class="cat-section" data-cat="holocaust">
+      <div class="cat-header cat-holocaust">
+        <div class="cat-header-top">
+          <h2>Holocaust, Relief &amp; Transit Archives</h2>
+          <span class="cat-count">6 Resources</span>
+        </div>
+        <p>Essential both for honoring relatives lost in the Shoah and for uncovering exact parents' names, shtetl origins, and surviving branches.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://yvng.yadvashem.org/" target="_blank" rel="noopener">Yad Vashem Central Database of Shoah Victims' Names</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Over 4.9 million victim records, including handwritten Pages of Testimony submitted by surviving relatives — often preserving maiden names, pre-war addresses, and exact family relationships found nowhere else.</p>
+          <div class="card-meta"><span class="tag">Pages of Testimony</span><span class="tag">Global</span><a class="card-link" href="https://yvng.yadvashem.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://collections.arolsen-archives.org/en/search/" target="_blank" rel="noopener">Arolsen Archives (International Tracing Service)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Over 30 million digitized WWII camp, forced-labor, displaced-persons (DP) camp, emigration, and postwar tracing documents across Europe.</p>
+          <div class="card-meta"><span class="tag">DP Camps</span><span class="tag">Original Scans</span><a class="card-link" href="https://collections.arolsen-archives.org/en/search/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.ushmm.org/online/hsv/" target="_blank" rel="noopener">USHMM Holocaust Survivors &amp; Victims Database</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>U.S. Holocaust Memorial Museum index aggregating ghetto lists, Romanian and Polish registrations, Soviet evacuation rosters (Tashkent/Central Asia), and postwar survivor rolls.</p>
+          <div class="card-meta"><span class="tag">Evacuation Lists</span><span class="tag">Survivors</span><a class="card-link" href="https://www.ushmm.org/online/hsv/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://names.archives.jdc.org/" target="_blank" rel="noopener">JDC Archives — Names Database &amp; Collections</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>American Jewish Joint Distribution Committee remittance receipts, relief lists, and emigration files (1914–1950s) that directly link American senders to European relatives by name and address.</p>
+          <div class="card-meta"><span class="tag">Remittances</span><span class="tag">Relief Lists</span><a class="card-link" href="https://names.archives.jdc.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://search.cjh.org/" target="_blank" rel="noopener">HIAS Arrival Cards &amp; Center for Jewish History</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Hebrew Immigrant Aid Society arrival cards, case files, and transit records (New York, Philadelphia, Baltimore, Boston, and overseas offices) linking immigrants to sponsors and kin.</p>
+          <div class="card-meta"><span class="tag">Immigration</span><span class="tag">Sponsors</span><a class="card-link" href="https://search.cjh.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://portal.ehri-project.eu/" target="_blank" rel="noopener">EHRI Portal (European Holocaust Research Infrastructure)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Cross-European archival catalog describing Holocaust-related collections held in hundreds of regional and national archives that are not yet name-indexed online.</p>
+          <div class="card-meta"><span class="tag">Archival Catalog</span><span class="tag">Europe</span><a class="card-link" href="https://portal.ehri-project.eu/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. CEMETERIES & GRAVESTONES -->
+    <section class="cat-section" data-cat="cemetery">
+      <div class="cat-header cat-cemetery">
+        <div class="cat-header-top">
+          <h2>Cemeteries &amp; Gravestones</h2>
+          <span class="cat-count">7 Resources</span>
+        </div>
+        <p>Jewish headstones routinely preserve the deceased's Hebrew given name and father's Hebrew name (<em>ben / bat</em>) — often the single fastest way to break a brick wall.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://gravez.me/en" target="_blank" rel="noopener">Gravez.me</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Direct Israeli Chevra Kadisha burial feeds (Holon, Yarkon, Kiryat Shaul, Haifa, Jerusalem, Ashkelon, and more) plus partnered U.S. Jewish memorial parks — searchable in English and Hebrew, often with father's name and stone photos.</p>
+          <div class="card-meta"><span class="tag">Israel</span><span class="tag">Hebrew Stones</span><a class="card-link" href="https://gravez.me/en" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.jewishgen.org/databases/Cemetery/" target="_blank" rel="noopener">JewishGen JOWBR (Worldwide Burial Registry)</a></h3>
+            <span class="badge b-login">Free (Login)</span>
+          </div>
+          <p>Millions of Jewish burial records worldwide with Hebrew/Yiddish names, father's names, landsmanshaft society names, and headstone photos across North America, Europe, South Africa, and Latin America.</p>
+          <div class="card-meta"><span class="tag">Global</span><span class="tag">Societies</span><a class="card-link" href="https://www.jewishgen.org/databases/Cemetery/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.findagrave.com/" target="_blank" rel="noopener">Find a Grave &amp; BillionGraves</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Volunteer-photographed cemetery memorials with free photo-request queues — essential for obtaining readable Hebrew inscriptions on U.S., Canadian, UK, and Australian gravestones.</p>
+          <div class="card-meta"><span class="tag">Photos</span><span class="tag">Photo Requests</span><a class="card-link" href="https://www.findagrave.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://mitzvatemet.com/en/burials" target="_blank" rel="noopener">Mitzvat Emet</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Growing database of Jewish burials in Belarus, Ukraine, Russia, and Eastern Europe — especially strong for small-town cemeteries not covered by Western platforms.</p>
+          <div class="card-meta"><span class="tag">Belarus / Ukraine</span><span class="tag">Burials</span><a class="card-link" href="https://mitzvatemet.com/en/burials" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.mounthebroncemetery.com/" target="_blank" rel="noopener">New York Jewish Cemetery Portals</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Direct online interment lookups for major NY/NJ Jewish cemeteries — including <a href="https://www.mounthebroncemetery.com/" target="_blank" rel="noopener">Mount Hebron</a>, <a href="https://www.montefiores.com/" target="_blank" rel="noopener">Montefiore</a>, <a href="https://www.mountzioncemetery.com/" target="_blank" rel="noopener">Mount Zion</a>, <a href="https://www.wellwoodcemetery.com/" target="_blank" rel="noopener">Wellwood</a>, and <a href="https://www.unitedhebrewcemetery.com/" target="_blank" rel="noopener">United Hebrew</a> — revealing exact burial society plots.</p>
+          <div class="card-meta"><span class="tag">New York</span><span class="tag">Society Plots</span><a class="card-link" href="https://www.mounthebroncemetery.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://jhbchev.co.za/genealogy/" target="_blank" rel="noopener">Johannesburg Chevra Kadisha</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Free burial index and high-resolution headstone photographs for Westpark, Brixton, and Braamfontein cemeteries — vital for tracing Lithuanian (Litvak) branches that settled in South Africa.</p>
+          <div class="card-meta"><span class="tag">South Africa</span><span class="tag">Litvak Diaspora</span><a class="card-link" href="https://jhbchev.co.za/genealogy/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://cementerios.amia.org.ar/" target="_blank" rel="noopener">AMIA Buenos Aires Jewish Cemeteries</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Searchable burial register for Liniers, La Tablada, Ciudadela, and Berazategui cemeteries in Buenos Aires — essential for tracing Eastern European Jewish families who immigrated to Argentina.</p>
+          <div class="card-meta"><span class="tag">Argentina</span><span class="tag">Buenos Aires</span><a class="card-link" href="https://cementerios.amia.org.ar/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. NORTH AMERICA & GLOBAL DIASPORA -->
+    <section class="cat-section" data-cat="diaspora">
+      <div class="cat-header cat-diaspora">
+        <div class="cat-header-top">
+          <h2>North America &amp; Global Diaspora</h2>
+          <span class="cat-count">11 Resources</span>
+        </div>
+        <p>Vital certificates, ship manifests, naturalization records, passage-order books, and global immigration portals.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://a860-historicalvitalrecords.nyc.gov/" target="_blank" rel="noopener">NYC Historical Vital Records</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Millions of free, downloadable original Manhattan, Brooklyn, Bronx, Queens, and Staten Island birth, marriage, and death certificates — listing parents' full names, mothers' maiden names, witnesses, and informants.</p>
+          <div class="card-meta"><span class="tag">New York City</span><span class="tag">Original Scans</span><a class="card-link" href="https://a860-historicalvitalrecords.nyc.gov/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.germangenealogygroup.com/" target="_blank" rel="noopener">German &amp; Italian Genealogical Group (NYC Indexes)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Despite the name, covers <strong>all</strong> NYC ethnicities: cleaner, human-indexed NYC brides, grooms, births, deaths, and pre-1906 naturalization indexes that frequently catch records missed by commercial OCR.</p>
+          <div class="card-meta"><span class="tag">New York City</span><span class="tag">Pre-1906</span><a class="card-link" href="https://www.germangenealogygroup.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.newyorkdeathindex.com/" target="_blank" rel="noopener">NY State Death Index (1880–2017) — Reclaim The Records</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Free index of New York State deaths <em>outside</em> the five NYC boroughs (Long Island, Westchester, Catskills, Hudson Valley, Upstate) obtained via Freedom of Information litigation.</p>
+          <div class="card-meta"><span class="tag">NY State</span><span class="tag">Deaths</span><a class="card-link" href="https://www.newyorkdeathindex.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://digital.library.temple.edu/" target="_blank" rel="noopener">Temple University — Rosenbaum Bank Passage Order Books</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Prepaid steamship ticket order books (1890–1912) from Philadelphia's Rosenbaum Bank — directly linking American relatives who bought tickets to Eastern European passengers by exact shtetl.</p>
+          <div class="card-meta"><span class="tag">Passage Orders</span><span class="tag">1890–1912</span><a class="card-link" href="https://digital.library.temple.edu/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.statueofliberty.org/discover/passenger-search/" target="_blank" rel="noopener">Statue of Liberty–Ellis Island Foundation</a></h3>
+            <span class="badge b-login">Free (Login)</span>
+          </div>
+          <p>Original New York passenger arrival manifests (1892–1924). Always inspect <strong>both pages</strong> of post-1906 manifests: page 1 names the relative left behind in Europe; page 2 gives exact birthplace and U.S. destination contact.</p>
+          <div class="card-meta"><span class="tag">Manifests</span><span class="tag">Ellis Island</span><a class="card-link" href="https://www.statueofliberty.org/discover/passenger-search/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.ssa.gov/foia/" target="_blank" rel="noopener">Social Security Administration FOIA (SS-5 Applications)</a></h3>
+            <span class="badge b-paid">Paid Request</span>
+          </div>
+          <p>Original Social Security number applications (Form SS-5) for deceased individuals, written in their own hand — recording parents' full names (including mother's maiden name) and exact town of birth.</p>
+          <div class="card-meta"><span class="tag">United States</span><span class="tag">Primary Record</span><a class="card-link" href="https://www.ssa.gov/foia/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://cemla.com/buscador/" target="_blank" rel="noopener">CEMLA (Argentina Passenger Arrivals)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Center for Latin American Migration Studies database of immigrants arriving at the Port of Buenos Aires (1882–1960), with ship name, arrival date, age, and European birthplace.</p>
+          <div class="card-meta"><span class="tag">Argentina</span><span class="tag">Arrivals</span><a class="card-link" href="https://cemla.com/buscador/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://recordsearch.naa.gov.au/" target="_blank" rel="noopener">National Archives of Australia (RecordSearch)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Digitized Australian naturalization files, alien registration cards, and passenger lists — often containing multi-page biographical statements and photographs for pre- and post-WWII Jewish immigrants.</p>
+          <div class="card-meta"><span class="tag">Australia</span><span class="tag">Naturalizations</span><a class="card-link" href="https://recordsearch.naa.gov.au/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.thegazette.co.uk/" target="_blank" rel="noopener">The London Gazette &amp; UK GRO</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Official British notices of naturalization and legal deed-poll surname changes (essential when families shortened surnames in the UK), paired with <a href="https://www.gro.gov.uk/" target="_blank" rel="noopener">UK GRO</a> birth and death indexes.</p>
+          <div class="card-meta"><span class="tag">United Kingdom</span><span class="tag">Name Changes</span><a class="card-link" href="https://www.thegazette.co.uk/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.familysearch.org/" target="_blank" rel="noopener">FamilySearch</a></h3>
+            <span class="badge b-login">Free (Login)</span>
+          </div>
+          <p>Largest free global genealogy platform: US/NY censuses, naturalizations, draft cards, and millions of microfilmed Eastern European records (some films require visiting a local FamilySearch Center).</p>
+          <div class="card-meta"><span class="tag">Global</span><span class="tag">Microfilms</span><a class="card-link" href="https://www.familysearch.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.ancestry.com/" target="_blank" rel="noopener">Ancestry &amp; MyHeritage</a></h3>
+            <span class="badge b-paid">Subscription</span>
+          </div>
+          <p>Major commercial platforms. <a href="https://www.ancestry.com/" target="_blank" rel="noopener">Ancestry</a> excels at US censuses, naturalizations, manifests, and US DNA matches; <a href="https://www.myheritage.com/" target="_blank" rel="noopener">MyHeritage</a> (plus Geni) has the largest concentration of Israeli, European, and South American Jewish family trees.</p>
+          <div class="card-meta"><span class="tag">Commercial</span><span class="tag">Global Trees</span><a class="card-link" href="https://www.ancestry.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. DNA, METHODOLOGY & COMMUNITIES -->
+    <section class="cat-section" data-cat="dna">
+      <div class="cat-header cat-dna">
+        <div class="cat-header-top">
+          <h2>DNA, Methodology &amp; Communities</h2>
+          <span class="cat-count">6 Resources</span>
+        </div>
+        <p>Endogamy-aware genetic genealogy platforms, authoritative blogs, and active Jewish genealogy communities.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.gedmatch.com/" target="_blank" rel="noopener">GEDmatch</a></h3>
+            <span class="badge b-free">Free / Tier 1</span>
+          </div>
+          <p>Cross-platform DNA comparison and chromosome browser — allows testers from AncestryDNA, 23andMe, MyHeritage, and FTDNA to upload kits and triangulate shared segments.</p>
+          <div class="card-meta"><span class="tag">DNA</span><span class="tag">Triangulation</span><a class="card-link" href="https://www.gedmatch.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.familytreedna.com/" target="_blank" rel="noopener">FamilyTreeDNA (FTDNA)</a></h3>
+            <span class="badge b-paid">Paid Test</span>
+          </div>
+          <p>Home of Y-DNA (direct paternal line, including Big Y-700) and mtDNA testing, plus surname and regional Jewish geographic projects that can confirm whether two branches share a single male ancestor.</p>
+          <div class="card-meta"><span class="tag">Y-DNA</span><span class="tag">Surname Projects</span><a class="card-link" href="https://www.familytreedna.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://larasgenealogy.blogspot.com/" target="_blank" rel="noopener">Lara's Jewnealogy (Lara Diamond)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>One of the clearest practical guides to Ashkenazi DNA endogamy (why longest-segment length matters more than total centimorgans) and Eastern European archival research.</p>
+          <div class="card-meta"><span class="tag">Methodology</span><span class="tag">DNA Endogamy</span><a class="card-link" href="https://larasgenealogy.blogspot.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://bloodandfrogs.com/" target="_blank" rel="noopener">B&amp;F: Jewish Genealogy Compendium (Blood &amp; Frogs)</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Philip Trauring's well-organized reference covering Jewish naming customs, country-by-country archive guides, and curated links across Eastern Europe.</p>
+          <div class="card-meta"><span class="tag">Compendium</span><span class="tag">Naming Customs</span><a class="card-link" href="https://bloodandfrogs.com/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.facebook.com/groups/tracingthetribe/" target="_blank" rel="noopener">Tracing the Tribe &amp; JewishGen Discussion Groups</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Large, active communities of Jewish genealogists — invaluable for Hebrew/Yiddish gravestone translations, Russian/Polish paleography help, and regional brick-wall advice (alongside <a href="https://groups.jewishgen.org/" target="_blank" rel="noopener">JewishGen Discussion Groups</a>).</p>
+          <div class="card-meta"><span class="tag">Community</span><span class="tag">Translations</span><a class="card-link" href="https://www.facebook.com/groups/tracingthetribe/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.iajgs.org/" target="_blank" rel="noopener">IAJGS (International Association of Jewish Genealogical Societies)</a></h3>
+            <span class="badge b-free">Directory</span>
+          </div>
+          <p>Umbrella directory of local Jewish Genealogical Societies worldwide (such as JGSNY, JGSCO, and JGSGB), annual international conferences, and the IAJGS International Jewish Cemetery Project.</p>
+          <div class="card-meta"><span class="tag">Societies</span><span class="tag">Conferences</span><a class="card-link" href="https://www.iajgs.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <div id="emptyState" class="empty-state">
+      No resources matched that filter. Try clearing the search box or switching back to <strong>All Categories</strong>.
+    </div>
+
+    <!-- PRACTICAL RESEARCH PLAYBOOK -->
+    <section class="playbook">
+      <h2>Six Rules That Break Ashkenazi Brick Walls</h2>
+      <p class="lead">
+        Lessons learned repeatedly while tracing families across Belarus, Ukraine, Lithuania, Poland, Galicia, and Romania.
+      </p>
+      <div class="tips-grid">
+        <div class="tip">
+          <h3>1. Search Phonetically, Not Literally</h3>
+          <p>Surnames were transliterated across Hebrew, Yiddish, Russian Cyrillic, Polish, German, and English. Always search with Daitch-Mokotoff Soundex and test vowel swaps (e.g., <em>Spitalnick / Shpitalnik / Szpitalnik / Spitulnik</em>).</p>
+        </div>
+        <div class="tip">
+          <h3>2. Follow the Hebrew Name &amp; Patronymic</h3>
+          <p>Civil names shifted freely (<em>Hirsch → Harry</em>, <em>Mordechai → Marcus</em>, <em>Selig → Jacob</em>). Gravestones and marriage certificates preserve the anchor: the Hebrew given name plus the father's Hebrew name (<em>ben / bat</em>).</p>
+        </div>
+        <div class="tip">
+          <h3>3. Research the Whole "FAN Club"</h3>
+          <p>When direct ancestors hit a wall, pull the records of siblings, wedding witnesses, naturalization witnesses, ship-manifest contacts, and fellow members of the same burial society (<em>landsmanshaft</em>). A sibling's death certificate often names the exact parents or shtetl your ancestor omitted.</p>
+        </div>
+        <div class="tip">
+          <h3>4. Expect Shifting Borders &amp; Town Names</h3>
+          <p>One family from the same town might list "Russia" in 1910, "Poland" in 1925, and "Belarus" or "Ukraine" today — and cite either the tiny shtetl or the nearest district capital (<em>uyezd / powiat</em>).</p>
+        </div>
+        <div class="tip">
+          <h3>5. Account for Ashkenazi DNA Endogamy</h3>
+          <p>Because Ashkenazi Jews share many distant ancestors, total shared centimorgans (cM) can look inflated. Prioritize matches with a <strong>long single segment (20+ cM)</strong> and triangulate across multiple relatives before drawing conclusions.</p>
+        </div>
+        <div class="tip">
+          <h3>6. Always Check Multiple Sources</h3>
+          <p>No single platform holds everything. Pair U.S./diaspora vital records (NYC Vital Records, Ancestry, FamilySearch) with Israeli/European trees (MyHeritage, Geni), regional European portals (JRI-Poland, LitvakSIG, Krakovsky), and cemetery feeds (Gravez.me, JOWBR).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>The Global Story of the Spitalnick Name · One-Name Study</div>
+      <div><a href="index.html">Home</a> · <a href="towns.html">Towns</a> · <a href="documents.html">Primary Sources</a> · <a href="dna.html">DNA</a> · <a href="memorial.html">In Memoriam</a> · <a href="resources.html">Resources</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const searchBox = document.getElementById('searchBox');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.cat-section');
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+    let activeCat = 'all';
+
+    function applyFilters() {
+      const q = searchBox.value.trim().toLowerCase();
+      let visibleCards = 0;
+
+      sections.forEach(sec => {
+        const catMatch = activeCat === 'all' || sec.dataset.cat === activeCat;
+        const cards = sec.querySelectorAll('.card');
+        let secVisible = 0;
+
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const show = catMatch && (!q || text.includes(q));
+          card.style.display = show ? '' : 'none';
+          if (show) {
+            secVisible++;
+            visibleCards++;
+          }
+        });
+
+        sec.style.display = secVisible > 0 ? '' : 'none';
+      });
+
+      resultCount.textContent = visibleCards + (visibleCards === 1 ? ' resource' : ' resources');
+      emptyState.style.display = visibleCards === 0 ? 'block' : 'none';
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyFilters();
+      });
+    });
+
+    searchBox.addEventListener('input', applyFilters);
+    applyFilters();
+  </script>
+<script data-goatcounter="https://spitalnick.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
