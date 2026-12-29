@@ -48,8 +48,9 @@
     .logo { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; color: #ffffff; display: flex; align-items: center; gap: 8px; }
     .logo:hover { color: #ccfbf1; text-decoration: none; }
     .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #5eead4; }
-    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; font-size: 0.85rem; }
-    .nav-right a { color: #ccfbf1; font-weight: 500; }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; font-size: 0.85rem; }
+    .nav-right a { color: #ccfbf1; font-weight: 500; display: inline-flex; align-items: center; }
+    .nav-right a:not(:last-child)::after { content: "·"; margin: 0 9px; color: rgba(204, 251, 241, 0.42); font-weight: 400; display: inline-block; text-decoration: none; pointer-events: none; }
     .nav-right a:hover, .nav-right a.active { color: #ffffff; font-weight: 600; text-decoration: none; }
 
     .hero {

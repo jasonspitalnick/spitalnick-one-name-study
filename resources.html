@@ -25,6 +25,7 @@
       --c-cemetery: #047857;
       --c-diaspora: #2563eb;
       --c-dna: #7c3aed;
+      --c-ai: #0284c7;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -53,8 +54,9 @@
     .logo { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; color: #ffffff; display: flex; align-items: center; gap: 8px; }
     .logo:hover { color: #ccfbf1; text-decoration: none; }
     .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #5eead4; }
-    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; font-size: 0.85rem; }
-    .nav-right a { color: #ccfbf1; font-weight: 500; }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; font-size: 0.85rem; }
+    .nav-right a { color: #ccfbf1; font-weight: 500; display: inline-flex; align-items: center; }
+    .nav-right a:not(:last-child)::after { content: "·"; margin: 0 9px; color: rgba(204, 251, 241, 0.42); font-weight: 400; display: inline-block; text-decoration: none; pointer-events: none; }
     .nav-right a:hover, .nav-right a.active { color: #ffffff; font-weight: 600; text-decoration: none; }
 
     .hero {
@@ -114,6 +116,7 @@
     .cat-cemetery { border-left-color: var(--c-cemetery); background: #ecfdf5; border-color: #d1fae5; }
     .cat-diaspora { border-left-color: var(--c-diaspora); background: #eff6ff; border-color: #dbeafe; }
     .cat-dna { border-left-color: var(--c-dna); background: #f5f3ff; border-color: #ede9fe; }
+    .cat-ai { border-left-color: var(--c-ai); background: #f0f9ff; border-color: #e0f2fe; }
     .cat-header-top {
       display: flex; align-items: baseline; justify-content: space-between;
       flex-wrap: wrap; gap: 8px;
@@ -255,7 +258,7 @@
       <div class="controls">
         <div class="search-wrap">
           <input id="searchBox" class="search-input" type="search" placeholder="Filter by archive, country, or record type (e.g., Poland, cemetery, Belarus, DNA)..." aria-label="Filter genealogy resources" />
-          <span id="resultCount" class="result-count">59 resources</span>
+          <span id="resultCount" class="result-count">68 resources</span>
         </div>
         <div class="filter-row" role="group" aria-label="Filter by category">
           <button class="filter-btn active" data-cat="all">All Categories</button>
@@ -267,6 +270,7 @@
           <button class="filter-btn" data-cat="cemetery">Cemeteries</button>
           <button class="filter-btn" data-cat="diaspora">US &amp; Global Diaspora</button>
           <button class="filter-btn" data-cat="dna">DNA &amp; Communities</button>
+          <button class="filter-btn" data-cat="ai">AI, Git Repos &amp; Modern Tools</button>
         </div>
       </div>
     </div>
@@ -897,6 +901,99 @@
           </div>
           <p>Umbrella directory of local Jewish Genealogical Societies worldwide (such as JGSNY, JGSCO, and JGSGB), annual international conferences, and the IAJGS International Jewish Cemetery Project.</p>
           <div class="card-meta"><span class="tag">Societies</span><span class="tag">Conferences</span><a class="card-link" href="https://www.iajgs.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9. AI, GIT REPOS & MODERN TOOLS -->
+    <section class="cat-section" data-cat="ai">
+      <div class="cat-header cat-ai">
+        <div class="cat-header-top">
+          <h2>AI, Open-Source Git Repos &amp; Modern Tools</h2>
+          <span class="cat-count">9 Resources</span>
+        </div>
+        <p>Next-generation AI-indexed archives, open-source agent skills, handwritten-text-recognition (HTR) models, GEDCOM standards, and one-name study infrastructure.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://archival.name/" target="_blank" rel="noopener">archival.name</a></h3>
+            <span class="badge b-login">Free Account</span>
+          </div>
+          <p>Modern AI-assisted archival transcription and indexing portal covering 8 Eastern European countries (1789–1940s) — including Lwów/Galicia, Ukraine, Belarus, Poland, and Moldova vital books, censuses, and newspapers checked against samples. Always verify hits against original scans.</p>
+          <div class="card-meta"><span class="tag">AI-Indexed</span><span class="tag">8 Countries</span><a class="card-link" href="https://archival.name/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://github.com/ItIsCuthNotCup/genealogy-agent-skills" target="_blank" rel="noopener">genealogy-agent-skills (GitHub)</a></h3>
+            <span class="badge b-free">Open Source</span>
+          </div>
+          <p>Curated AI agent skills and zero-dependency Python CLIs for Ashkenazi, Pale of Settlement, Galician, Litvak, Holocaust, and UK genealogy — with live query tools for Austria DÖW, Holocaust.cz, Internet Archive Yizkor books, Wikidata 12-language shtetl exonyms, and Daitch-Mokotoff Soundex.</p>
+          <div class="card-meta"><span class="tag">Agent Skills</span><span class="tag">Python CLIs</span><a class="card-link" href="https://github.com/ItIsCuthNotCup/genealogy-agent-skills" target="_blank" rel="noopener">GitHub →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://github.com/mattprusak/autoresearch-genealogy" target="_blank" rel="noopener">autoresearch-genealogy (GitHub)</a></h3>
+            <span class="badge b-free">Open Source</span>
+          </div>
+          <p>Structured prompts, Obsidian vault templates, confidence-tier evidence standards, OCR/transcription pipelines, DNA endogamy guardrails, and regional Jewish archive playbooks for AI-assisted genealogical workflows.</p>
+          <div class="card-meta"><span class="tag">AI Workflows</span><span class="tag">Templates</span><a class="card-link" href="https://github.com/mattprusak/autoresearch-genealogy" target="_blank" rel="noopener">GitHub →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://readcoop.eu/transkribus/" target="_blank" rel="noopener">Transkribus (Handwritten Text Recognition)</a></h3>
+            <span class="badge b-login">Free / Credits</span>
+          </div>
+          <p>AI-powered Handwritten Text Recognition (HTR) platform with specialized community-trained models for 19th-century Russian Cyrillic, Polish, German Kurrent, Hebrew, and Yiddish archival registers.</p>
+          <div class="card-meta"><span class="tag">AI HTR</span><span class="tag">Paleography</span><a class="card-link" href="https://readcoop.eu/transkribus/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://gramps-project.org/" target="_blank" rel="noopener">Gramps (Open-Source Genealogy Software)</a></h3>
+            <span class="badge b-free">Open Source</span>
+          </div>
+          <p>Mature, free, open-source desktop and web genealogy system (<a href="https://github.com/gramps-project/gramps" target="_blank" rel="noopener">GitHub</a>) with rigorous source/citation modeling, place hierarchies for shifting Eastern European borders, and a rich Python plugin ecosystem.</p>
+          <div class="card-meta"><span class="tag">Software</span><span class="tag">GitHub</span><a class="card-link" href="https://gramps-project.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://gedcom.io/" target="_blank" rel="noopener">FamilySearch GEDCOM 7 Specification</a></h3>
+            <span class="badge b-free">Open Standard</span>
+          </div>
+          <p>The modern open data specification and GitHub tooling (<a href="https://github.com/FamilySearch/GEDCOM" target="_blank" rel="noopener">FamilySearch/GEDCOM</a>) for exchanging family trees, primary-source citations, and media packages cleanly across platforms.</p>
+          <div class="card-meta"><span class="tag">Data Standard</span><span class="tag">GitHub</span><a class="card-link" href="https://gedcom.io/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://www.webtrees.net/" target="_blank" rel="noopener">webtrees (Self-Hosted Family Tree)</a></h3>
+            <span class="badge b-free">Open Source</span>
+          </div>
+          <p>Open-source collaborative web application (<a href="https://github.com/fisharebest/webtrees" target="_blank" rel="noopener">fisharebest/webtrees</a>) for publishing interactive, privacy-controlled family trees and source repositories on your own domain.</p>
+          <div class="card-meta"><span class="tag">Self-Hosted</span><span class="tag">GitHub</span><a class="card-link" href="https://www.webtrees.net/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://one-name.org/" target="_blank" rel="noopener">Guild of One-Name Studies</a></h3>
+            <span class="badge b-free">Free / Member</span>
+          </div>
+          <p>International registry and methodology hub for one-name studies — offering standards for variant-spelling grouping, global surname mapping, and DNA-assisted cluster reconstruction.</p>
+          <div class="card-meta"><span class="tag">One-Name Study</span><span class="tag">Standards</span><a class="card-link" href="https://one-name.org/" target="_blank" rel="noopener">Visit →</a></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3><a href="https://forebears.io/" target="_blank" rel="noopener">Forebears.io</a></h3>
+            <span class="badge b-free">Free</span>
+          </div>
+          <p>Global surname incidence, modern country-by-country distribution maps, and phonetic variant explorer — useful for spotting diaspora pockets (e.g., Argentina, Israel, South Africa, Lithuania) to investigate.</p>
+          <div class="card-meta"><span class="tag">Surname Maps</span><span class="tag">Variants</span><a class="card-link" href="https://forebears.io/" target="_blank" rel="noopener">Visit →</a></div>
         </article>
       </div>
     </section>
