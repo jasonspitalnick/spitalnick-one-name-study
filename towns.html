@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <title>Ancestral Towns (c. 1880–1939) — The Spitalnick One-Name Study</title>
-  <meta name="description" content="Historical profiles of all 17 Eastern European towns of origin in the Spitalnick one-name study — population censuses, Jewish communal institutions, economic life, and verified pre-war photographs across Belarus, Ukraine, Lithuania, Moldova, and Poland." />
+  <meta name="description" content="Historical profiles of all 17 Eastern European towns of origin in the Spitalnick one-name study — grouped by country with census snapshots, Jewish communal life, notable figures, and verified pre-war photographs." />
   <link rel="canonical" href="https://jasonspitalnick.github.io/spitalnick-one-name-study/towns.html" />
   <style>
     :root {
@@ -17,6 +17,11 @@
       --border: #e5dfd3;
       --accent: #0f766e;
       --accent-soft: #f0fdfa;
+      --c-belarus: #0d9488;
+      --c-ukraine: #ea580c;
+      --c-lithuania: #4f46e5;
+      --c-moldova: #d97706;
+      --c-poland: #475569;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -28,7 +33,7 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; }
+    h1, h2, h3, h4 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; }
     a { color: var(--accent); text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
@@ -76,22 +81,59 @@
     .filter-btn.active { background: #134e4a; color: #ffffff; border-color: #134e4a; }
     .jump-bar { display: flex; flex-wrap: wrap; gap: 6px; }
     .jump-chip {
-      font-size: 0.79rem; padding: 3px 10px; border-radius: 6px;
+      font-size: 0.78rem; padding: 3px 10px; border-radius: 6px;
       background: #ffffff; border: 1px solid var(--border); color: var(--muted);
+      border-left-width: 3px;
     }
+    .chip-belarus { border-left-color: var(--c-belarus); }
+    .chip-ukraine { border-left-color: var(--c-ukraine); }
+    .chip-lithuania { border-left-color: var(--c-lithuania); }
+    .chip-moldova { border-left-color: var(--c-moldova); }
+    .chip-poland { border-left-color: var(--c-poland); }
     .jump-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
-    main { padding: 32px 0 52px; }
-    .town-card {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 26px 28px; margin-bottom: 26px; scroll-margin-top: 76px;
+    main { padding: 28px 0 56px; }
+
+    .country-group { margin-bottom: 44px; }
+    .country-banner {
+      padding: 16px 20px; border-radius: 12px; margin-bottom: 20px;
+      background: var(--subtle); border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
     }
+    .banner-belarus { border-left-color: var(--c-belarus); background: #f0fdfa; border-color: #ccfbf1; }
+    .banner-ukraine { border-left-color: var(--c-ukraine); background: #fff7ed; border-color: #ffedd5; }
+    .banner-lithuania { border-left-color: var(--c-lithuania); background: #eef2ff; border-color: #e0e7ff; }
+    .banner-moldova { border-left-color: var(--c-moldova); background: #fffbeb; border-color: #fef3c7; }
+    .banner-poland { border-left-color: var(--c-poland); background: #f8fafc; border-color: #e2e8f0; }
+    .country-banner-top {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .country-banner h2 {
+      margin: 0; font-size: 1.55rem; font-weight: 400; letter-spacing: -0.015em; color: var(--ink);
+    }
+    .country-count {
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em;
+      font-weight: 700; color: var(--muted);
+    }
+    .country-banner p { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+    .town-card {
+      background: #ffffff; border: 1px solid var(--border); border-left: 4px solid var(--border);
+      border-radius: 14px; padding: 24px 26px; margin-bottom: 22px; scroll-margin-top: 76px;
+    }
+    .card-belarus { border-left-color: var(--c-belarus); }
+    .card-ukraine { border-left-color: var(--c-ukraine); }
+    .card-lithuania { border-left-color: var(--c-lithuania); }
+    .card-moldova { border-left-color: var(--c-moldova); }
+    .card-poland { border-left-color: var(--c-poland); }
+
     .town-head {
       display: flex; justify-content: space-between; align-items: flex-start;
       flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
       padding-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    .town-head h2 { margin: 6px 0 4px; font-size: 1.55rem; font-weight: 400; letter-spacing: -0.015em; }
+    .town-head h3 { margin: 0 0 4px; font-size: 1.42rem; font-weight: 400; letter-spacing: -0.015em; }
     .alt-names { font-size: 0.84rem; color: var(--faint); margin-bottom: 4px; }
     .jurisdiction { font-size: 0.85rem; color: var(--muted); }
     .map-back-btn {
@@ -99,16 +141,6 @@
       background: var(--accent-soft); border: 1px solid #99f6e4; color: #0f766e; white-space: nowrap;
     }
     .map-back-btn:hover { background: #ccfbf1; text-decoration: none; }
-
-    .region-badge {
-      display: inline-block; font-size: 0.72rem; text-transform: uppercase;
-      letter-spacing: 0.08em; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-    }
-    .badge-belarus { background: #ccfbf1; color: #115e59; }
-    .badge-ukraine { background: #ffedd5; color: #9a3412; }
-    .badge-lithuania { background: #e0e7ff; color: #3730a3; }
-    .badge-moldova { background: #fef3c7; color: #92400e; }
-    .badge-poland { background: #f1f5f9; color: #334155; }
 
     .town-photo {
       margin: 0 0 20px; background: var(--subtle); border: 1px solid var(--border);
@@ -124,7 +156,7 @@
     .photo-meta { display: block; margin-top: 3px; font-size: 0.76rem; color: var(--faint); }
 
     .sub-label {
-      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.09em;
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.09em;
       font-weight: 700; color: var(--faint); margin-bottom: 8px;
     }
     .pop-wrap { margin-bottom: 20px; }
@@ -139,12 +171,23 @@
     .pop-table tr:last-child td { border-bottom: none; }
 
     .narrative-grid {
-      display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 18px;
     }
-    .narr-block h3 {
-      margin: 0 0 6px; font-size: 1.05rem; font-weight: 600; color: var(--ink);
+    .narr-block h4 {
+      margin: 0 0 5px; font-size: 1.02rem; font-weight: 600; color: var(--ink);
     }
     .narr-block p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+
+    .notable-box {
+      background: var(--subtle); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px; margin-bottom: 18px;
+    }
+    .notable-list {
+      margin: 0; padding-left: 18px; font-size: 0.88rem; color: var(--muted);
+    }
+    .notable-list li { margin-bottom: 5px; }
+    .notable-list li:last-child { margin-bottom: 0; }
+    .notable-list strong { color: var(--ink); }
 
     .reading-wrap {
       padding-top: 14px; border-top: 1px solid var(--border);
@@ -186,7 +229,7 @@
       <div class="kicker">Historical Context · c. 1880–1939</div>
       <h1>Life in the 17 Ancestral Towns</h1>
       <p>
-        Census snapshots, Jewish communal life, economic trades, neighbor and government relations, and 9 verified pre-war public-domain photographs from the Eastern European towns where the Spitalnick name took shape.
+        Grouped by modern country — census snapshots, Jewish communal life, economic trades, neighbor and government relations, notable Jewish figures, and 9 verified pre-war photographs from the Eastern European towns where the Spitalnick name took shape.
       </p>
       <div class="filter-row" id="region-filters">
         <button class="filter-btn active" data-filter="all">All 17 Towns</button>
@@ -197,7 +240,7 @@
         <button class="filter-btn" data-filter="poland">Poland (1)</button>
       </div>
       <div class="jump-bar" id="jump-bar">
-        <a class="jump-chip" data-region="belarus" href="#petrikov">Petrikov</a><a class="jump-chip" data-region="ukraine" href="#terlytsia">Terlytsia</a><a class="jump-chip" data-region="belarus" href="#turov">Turov</a><a class="jump-chip" data-region="belarus" href="#narovlya">Narovlya</a><a class="jump-chip" data-region="belarus" href="#minsk">Minsk</a><a class="jump-chip" data-region="belarus" href="#lyakhavichy">Lyakhavichy</a><a class="jump-chip" data-region="belarus" href="#grodno">Grodno</a><a class="jump-chip" data-region="belarus" href="#polotsk">Polotsk</a><a class="jump-chip" data-region="lithuania" href="#vilna">Vilna</a><a class="jump-chip" data-region="lithuania" href="#kovno">Kovno</a><a class="jump-chip" data-region="lithuania" href="#sirvintos">Širvintos</a><a class="jump-chip" data-region="ukraine" href="#chepovichi">Chepovichi</a><a class="jump-chip" data-region="ukraine" href="#illintsi">Illintsi</a><a class="jump-chip" data-region="ukraine" href="#kobelyaki">Kobelyaki</a><a class="jump-chip" data-region="ukraine" href="#sharovka">Sharovka</a><a class="jump-chip" data-region="moldova" href="#bessarabia">Ataki</a><a class="jump-chip" data-region="poland" href="#odrzywol">Odrzywół</a>
+        <a class="jump-chip chip-belarus" data-region="belarus" href="#petrikov">Petrikov</a><a class="jump-chip chip-belarus" data-region="belarus" href="#turov">Turov</a><a class="jump-chip chip-belarus" data-region="belarus" href="#narovlya">Narovlya</a><a class="jump-chip chip-belarus" data-region="belarus" href="#minsk">Minsk</a><a class="jump-chip chip-belarus" data-region="belarus" href="#lyakhavichy">Lyakhavichy</a><a class="jump-chip chip-belarus" data-region="belarus" href="#grodno">Grodno</a><a class="jump-chip chip-belarus" data-region="belarus" href="#polotsk">Polotsk</a><a class="jump-chip chip-ukraine" data-region="ukraine" href="#terlytsia">Terlytsia</a><a class="jump-chip chip-ukraine" data-region="ukraine" href="#chepovichi">Chepovichi</a><a class="jump-chip chip-ukraine" data-region="ukraine" href="#illintsi">Illintsi</a><a class="jump-chip chip-ukraine" data-region="ukraine" href="#kobelyaki">Kobelyaki</a><a class="jump-chip chip-ukraine" data-region="ukraine" href="#sharovka">Sharovka</a><a class="jump-chip chip-lithuania" data-region="lithuania" href="#vilna">Vilna</a><a class="jump-chip chip-lithuania" data-region="lithuania" href="#kovno">Kovno</a><a class="jump-chip chip-lithuania" data-region="lithuania" href="#sirvintos">Širvintos</a><a class="jump-chip chip-moldova" data-region="moldova" href="#bessarabia">Ataki</a><a class="jump-chip chip-poland" data-region="poland" href="#odrzywol">Odrzywół</a>
       </div>
     </div>
   </header>
@@ -205,764 +248,884 @@
   <main>
     <div class="narrow">
       
-    <article id="petrikov" class="town-card" data-region="belarus">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-belarus">Belarus</span>
-          <h2>Petrikov (Petrykaw)</h2>
-          <div class="alt-names">Belarusian: Петрыкаў (Petrykaŭ) · Russian: Петриков (Petrikov) · Polish: Petryków · Yiddish: Petrikov</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Mozyr uyezd; interwar Soviet Belarus (BSSR), Mozyr okrug / later Polesia region</div>
+    <section class="country-group" data-region="belarus">
+      <div class="country-banner banner-belarus">
+        <div class="country-banner-top">
+          <h2>Belarus</h2>
+          <span class="country-count">7 towns</span>
         </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+        <p>Pripyat river towns, Minsk, Grodno, and the northern Dvina corridor</p>
       </div>
-
       
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Petrikov</td><td>1897</td><td>5,538</td><td>2,515</td><td>45.4%</td><td><a href="https://ru.wikisource.org/wiki/%D0%95%D0%AD%D0%91%D0%95/%D0%9F%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%BE%D0%B2" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
+        <article id="petrikov" class="town-card card-belarus" data-region="belarus">
+          <div class="town-head">
+            <div>
+              <h3>Petrikov (Petrykaw)</h3>
+              <div class="alt-names">Belarusian: Петрыкаў (Petrykaŭ) · Russian: Петриков (Petrikov) · Polish: Petryków · Yiddish: Petrikov</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Mozyr uyezd; interwar Soviet Belarus (BSSR), Mozyr okrug / later Polesia region</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
           </div>
-        </div>
-        
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>A Jewish presence is attested from the 18th century. An 1853 government inventory names Petrikov among Mozyr uyezd settlements with unregistered synagogue buildings. Regional Belarus archival lists from 1924 preserve the membership rolls of Petrikov&#x27;s prayer houses — including the Great Synagogue (Bolshaya Shkola), where Elya Abramov Shpitalnik appears as member #105 — confirming an active communal life into the early Soviet period.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Petrikov stood on the Pripyat (Prypyat) with an inland port and a nearby connection to the Brest–Gomel rail line, supporting river transport and local market exchange. Jewish livelihoods likely included trade and crafts. Emigration pressures included pogroms and discriminatory Pale-era restrictions, then wartime disruption and post-revolutionary upheaval.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>The town lay inside the Pale of Settlement. The 1882 May Laws constrained Jewish residence and commerce across the Pale. Soviet upheaval and the 1920s–30s reshaped public and religious life. German forces occupied Petrikov in 1941; the community was destroyed through shootings and other murders in 1941–42, including a mass killing near the Pripyat and later executions. The cited Holocaust account records a brief Soviet recapture in August 1941.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://ru.wikisource.org/wiki/%D0%95%D0%AD%D0%91%D0%95/%D0%9F%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%BE%D0%B2" target="_blank" rel="noopener">Brockhaus &amp; Efron Jewish Encyclopedia (Wikisource) ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/belarus/pyetrykaw-former-vilna-now-minsk" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://polejeanmoulin.com/resources/USHMM_Vol-2_PartB2.pdf#page=184" target="_blank" rel="noopener">polejeanmoulin.com ↗</a></li></ul></div>
-    </article>
-    
-    <article id="terlytsia" class="town-card" data-region="ukraine">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-ukraine">Ukraine</span>
-          <h2>Terlytsia &amp; Stepan</h2>
-          <div class="alt-names">Ukrainian: Терлиця (Terlytsia) · Russian: Терлица (Terlitsa) · Yiddish: Terlits (transliteration; no independently verified historic Yiddish spelling located) · Polish-era: Terlica (variant spelling) · Nearby/associated place: Stepan (Stepanovka); not counted as Terlytsia in census figures</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Kyiv Governorate, Lipovets uyezd. Interwar: Ukrainian SSR (Soviet Union), within the Monastyryshche area; since 1991, Ukraine. The brief&#x27;s Stepan/Stepanovka association is geographic and should not be folded into Terlytsia&#x27;s population totals.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Terlytsia</td><td>1897</td><td>2,304</td><td>1,191</td><td>51.7%</td><td><a href="https://myshtetl.org/vostok/terlitsa.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Terlytsia</td><td>Pre-WWII</td><td>—</td><td>400</td><td>—</td><td><a href="https://myshtetl.org/vostok/terlitsa.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
-          </div>
-        </div>
-        
-
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>A Jewish community is documented by the 1847 revision list (145 people); three synagogues were operating in 1913.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>A 1913 regional directory records that Jews owned all 11 shops (one pharmacy-goods shop, six grocery shops, four textile shops) and both timber yards. This points to retail and forest-product commerce rather than an exclusively artisan economy.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Terlytsia lay inside the Pale of Settlement. In July 1941, 119 Jewish refugees from Vinnytsia, Haisyn, and Mohyliv-Podilskyi were shot near the village; eight local Jews were also killed, and the remaining local Jews were deported to Monastyryshche in May 1942 and murdered there.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://myshtetl.org/vostok/terlitsa.html" target="_blank" rel="noopener">MyShtetl — Jewish Communities of Ukraine ↗</a></li><li><a href="https://www.yahadmap.org/en/terlytsia-terlitsa-terlica-terlitza-cherkasy-ukraine/village-1811?media=11853" target="_blank" rel="noopener">Yahad-In Unum Holocaust Map ↗</a></li></ul></div>
-    </article>
-    
-    <article id="turov" class="town-card" data-region="belarus">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-belarus">Belarus</span>
-          <h2>Turov (Turaw)</h2>
-          <div class="alt-names">Belarusian: Тураў (Turaŭ) · Russian: Туров (Turov) · Polish: Turów · Yiddish: Turev</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Mozyr uyezd; interwar Soviet Belarus (BSSR), Mozyr okrug</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Turov</td><td>1897</td><td>—</td><td>2,252</td><td>52.3%</td><td><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Turov</td><td>1923</td><td>6,217</td><td>2,207</td><td>35.5%</td><td><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Turov</td><td>1939</td><td>—</td><td>1,528</td><td>18.0%</td><td><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
-          </div>
-        </div>
-        
-
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>A substantial, religiously active community had three synagogues in the early Soviet period: one Mitnagdic and two Hasidic (Stolin and Koidanov). The community maintained synagogues, cemetery, mikvaot, ritual slaughter, rabbi and shokhtim, and a burial society; women organized charitable collections for poor residents. Soviet records describe melamdim and hadarim alongside later Yiddish schools, which were closed in 1938 during school reorganization.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Twice-yearly fairs and a steam mill served a market hinterland; crafts and processing included wool, leather, grain, wax and cheese, alongside sawmill, brickworks and flour milling. Jewish migration intensified in the interwar period: Jewish residents were disproportionately represented among those leaving in 1928–31, often for larger Soviet cities. Earlier emigration also reflected Pale restrictions, economic vulnerability, and the violence and instability surrounding 1905, WWI and revolution.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Within the Pale, Jews faced residence and occupational restrictions, including the 1882 May Laws. The 1905 pogrom/self-defense crisis and WWI, revolution and Civil War brought further insecurity. Under Soviet rule, an ethnic Jewish town soviet and Yiddish education briefly operated, then were curtailed as policy changed in the 1930s. The local Jewish population fell sharply by 1939; the German occupation brought the Holocaust destruction of the remaining community.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">JewishGen ↗</a></li><li><a href="https://www.jewishgen.org/belarus/newsletters/links/turovnameslink/turovnames.pdf" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
-    </article>
-    
-    <article id="narovlya" class="town-card" data-region="belarus">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-belarus">Belarus</span>
-          <h2>Narovlya &amp; Mozyr (Mazyr)</h2>
-          <div class="alt-names">Belarusian: Нароўля (Naroŭlia); Мазыр (Mazyr) · Russian: Наровля (Narovlya); Мозырь (Mozyr) · Polish: Narowla; Mozyrz · Yiddish: Narovla; Mozir</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Mozyr uyezd; interwar Soviet Belarus (BSSR), Mozyr okrug</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-            <figure class="town-photo">
-              <img src="docs/towns/narovlya.jpg" alt="Bridge across the Pripyat at Mozyr (Mazyr)." loading="lazy" />
-              <figcaption>Bridge across the Pripyat at Mozyr (Mazyr).<span class="photo-meta">1918 · Public domain (Wikimedia Commons item metadata) · <a href="https://commons.wikimedia.org/wiki/File:Mazyr,_Prypiacki_most._%D0%9C%D0%B0%D0%B7%D1%8B%D1%80,_%D0%9F%D1%80%D1%8B%D0%BF%D1%8F%D1%86%D0%BA%D1%96_%D0%BC%D0%BE%D1%81%D1%82_(1918).jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-            </figure>
+          
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Petrikov</td><td>1897</td><td>5,538</td><td>2,515</td><td>45.4%</td><td><a href="https://ru.wikisource.org/wiki/%D0%95%D0%AD%D0%91%D0%95/%D0%9F%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%BE%D0%B2" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
             
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Narovlya</td><td>1900</td><td>—</td><td>1,060</td><td>—</td><td><a href="https://cdp.jewishgen.org/eastern-europe/belarus/narovlya" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mozyr</td><td>1897</td><td>8,076</td><td>6,631</td><td>82.1%</td><td><a href="https://jewishgen.org/yizkor/belarus/bel197.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mozyr</td><td>1897</td><td>8,076</td><td>5,631</td><td>69.7%</td><td><a href="https://jewishbelarus.mlyyn.com/reading/babruysk-commerce-and-zionism/" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mozyr</td><td>1939</td><td>17,477</td><td>6,307</td><td>36.1%</td><td><a href="https://jewishgen.org/yizkor/belarus/bel197.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>A Jewish presence is attested from the 18th century. An 1853 government inventory names Petrikov among Mozyr uyezd settlements with unregistered synagogue buildings. Regional Belarus archival lists from 1924 preserve the membership rolls of Petrikov&#x27;s prayer houses — including the Great Synagogue (Bolshaya Shkola), where Elya Abramov Shpitalnik appears as member #105 — confirming an active communal life into the early Soviet period.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Petrikov stood on the Pripyat (Prypyat) with an inland port and a nearby connection to the Brest–Gomel rail line, supporting river transport and local market exchange. Jewish livelihoods likely included trade and crafts. Emigration pressures included pogroms and discriminatory Pale-era restrictions, then wartime disruption and post-revolutionary upheaval.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>The town lay inside the Pale of Settlement. The 1882 May Laws constrained Jewish residence and commerce across the Pale. Soviet upheaval and the 1920s–30s reshaped public and religious life. German forces occupied Petrikov in 1941; the community was destroyed through shootings and other murders in 1941–42, including a mass killing near the Pripyat and later executions. The cited Holocaust account records a brief Soviet recapture in August 1941.</p>
+            </div>
           </div>
-        </div>
+
+          
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://ru.wikisource.org/wiki/%D0%95%D0%AD%D0%91%D0%95/%D0%9F%D0%B5%D1%82%D1%80%D0%B8%D0%BA%D0%BE%D0%B2" target="_blank" rel="noopener">Brockhaus &amp; Efron Jewish Encyclopedia (Wikisource) ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/belarus/pyetrykaw-former-vilna-now-minsk" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://polejeanmoulin.com/resources/USHMM_Vol-2_PartB2.pdf#page=184" target="_blank" rel="noopener">polejeanmoulin.com ↗</a></li></ul></div>
+        </article>
         
+        <article id="turov" class="town-card card-belarus" data-region="belarus">
+          <div class="town-head">
+            <div>
+              <h3>Turov (Turaw)</h3>
+              <div class="alt-names">Belarusian: Тураў (Turaŭ) · Russian: Туров (Turov) · Polish: Turów · Yiddish: Turev</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Mozyr uyezd; interwar Soviet Belarus (BSSR), Mozyr okrug</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Narovlya is documented as a Jewish settlement in Mozyr uyezd; the community numbered 1,060 Jews in 1900. Nearby Mozyr was a larger communal center: a Yizkor account remembers four synagogues (closed in 1934), Jewish Sabbath observance and Jewish craftsmen, including a carpenter in the witness&#x27;s family.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>The Pripyat basin and proximity to Mozyr linked local trade to riverine and regional markets. Mozyr&#x27;s records mention Jewish merchants and artisans; its location made it an administrative and market hub. Emigration between 1890 and 1924 was driven by Pale restrictions, economic hardship, pogrom-era fear and WWI/revolution disruption.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Narovlya and Mozyr lay in the Pale of Settlement and Mozyr uyezd. The May Laws and wider imperial restrictions affected Jewish settlement and livelihoods. The interwar area became Soviet; Interwar records show that 82.5% of Narovlya&#x27;s recorded leavers in 1928–31 were Jewish, indicating disproportionate Jewish migration. For Mozyr, the Yizkor account records German occupation from August 1941 to January 1944, a ghetto and the murder of 4,700 Jews.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://cdp.jewishgen.org/eastern-europe/belarus/narovlya" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://jewishgen.org/yizkor/belarus/bel197.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
-    </article>
-    
-    <article id="minsk" class="town-card" data-region="belarus">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-belarus">Belarus</span>
-          <h2>Minsk &amp; Davydovka</h2>
-          <div class="alt-names">Belarusian: Мінск (Minsk); Давыдаўка (Davydauka) · Russian: Минск (Minsk); Давыдовка (Davydovka) · Polish: Mińsk; Dawidówka · Yiddish: Minsk; Davydovke (provisional)</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Minsk uyezd; interwar Soviet Belarus (BSSR), capital. Davydovka is not uniquely resolved from the name alone.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-            <figure class="town-photo">
-              <img src="docs/towns/minsk.jpg" alt="The Great Choral Synagogue of Minsk in the early twentieth century (later converted into a theater in the Soviet era)." loading="lazy" />
-              <figcaption>The Great Choral Synagogue of Minsk in the early twentieth century (later converted into a theater in the Soviet era).<span class="photo-meta">Early 20th century · Public domain · <a href="https://commons.wikimedia.org/wiki/File:ChoralSynagogueMinsk.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-            </figure>
+          
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Turov</td><td>1897</td><td>—</td><td>2,252</td><td>52.3%</td><td><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Turov</td><td>1923</td><td>6,217</td><td>2,207</td><td>35.5%</td><td><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Turov</td><td>1939</td><td>—</td><td>1,528</td><td>18.0%</td><td><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
             
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Minsk</td><td>1897</td><td>90,912</td><td>47,561</td><td>52.3%</td><td><a href="https://jewishbelarus.mlyyn.com/reading/babruysk-commerce-banking-and-zionism/" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Minsk</td><td>1926</td><td>123,613</td><td>53,300</td><td>43.1%</td><td><a href="https://www.jewishgen.org/belarus/lists/Economic/MINSKSUM1.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Minsk</td><td>1939</td><td>238,948</td><td>70,000</td><td>29.3%</td><td><a href="https://www.jewishgen.org/Yizkor/Minsk/min2_023.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>A substantial, religiously active community had three synagogues in the early Soviet period: one Mitnagdic and two Hasidic (Stolin and Koidanov). The community maintained synagogues, cemetery, mikvaot, ritual slaughter, rabbi and shokhtim, and a burial society; women organized charitable collections for poor residents. Soviet records describe melamdim and hadarim alongside later Yiddish schools, which were closed in 1938 during school reorganization.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Twice-yearly fairs and a steam mill served a market hinterland; crafts and processing included wool, leather, grain, wax and cheese, alongside sawmill, brickworks and flour milling. Jewish migration intensified in the interwar period: Jewish residents were disproportionately represented among those leaving in 1928–31, often for larger Soviet cities. Earlier emigration also reflected Pale restrictions, economic vulnerability, and the violence and instability surrounding 1905, WWI and revolution.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Within the Pale, Jews faced residence and occupational restrictions, including the 1882 May Laws. The 1905 pogrom/self-defense crisis and WWI, revolution and Civil War brought further insecurity. Under Soviet rule, an ethnic Jewish town soviet and Yiddish education briefly operated, then were curtailed as policy changed in the 1930s. The local Jewish population fell sharply by 1939; the German occupation brought the Holocaust destruction of the remaining community.</p>
+            </div>
           </div>
-        </div>
-        
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Minsk was a major Jewish religious, educational and political center, with a dense network of synagogues, prayer houses, schools, charities and burial institutions. The city hosted the Bund&#x27;s founding congress in 1897 and became a center of Jewish labor and political organizing.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Minsk&#x27;s position on the Moscow–Warsaw railway (opened through the city in 1871) and later rail links made it a regional commercial and industrial hub. Jews were prominent in trade, crafts, retail and manufacturing; late-19th-century economic expansion also supported wage labor and political organization. Emigration reflected discrimination and pogroms as well as economic pressures and the search for security and opportunity in North America and elsewhere.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Minsk lay inside the Pale of Settlement. Imperial restrictions and the May Laws coexisted with a large, visible Jewish population; pogroms occurred in 1897 and 1905. WWI and revolution disrupted the city, which became the Soviet Belarusian capital. German occupation in June 1941 led to a ghetto holding tens of thousands of Jews and mass murder through 1943, including deportees from German-occupied Europe.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Minsk" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://jewishgen.org/yizkor/minsk/min1_074.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://jewishgen.org/Yizkor/Minsk/min2_023.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://jewishbelarus.mlyyn.com/reading/babruysk-commerce-banking-and-zionism/" target="_blank" rel="noopener">jewishbelarus.mlyyn.com ↗</a></li></ul></div>
-    </article>
-    
-    <article id="lyakhavichy" class="town-card" data-region="belarus">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-belarus">Belarus</span>
-          <h2>Lyakhavichy (Lachowicze)</h2>
-          <div class="alt-names">Belarusian: Ляхавічы (Liachavičy) · Russian: Ляховичи (Lyakhovichi) · Polish: Lachowicze · Yiddish: Lakhovits / Lekhavitsh</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Novogrudok uyezd; interwar Second Polish Republic, Nowogródek Voivodeship, Baranowicze county</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Lachowicze</td><td>1897</td><td>5,016</td><td>3,846</td><td>76.7%</td><td><a href="https://sztetl.org.pl/en/towns/l/1491-lyakhavichy/99-history/137566-history-of-community" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Lachowicze</td><td>1921</td><td>—</td><td>1,656</td><td>58.0%</td><td><a href="https://sztetl.org.pl/en/towns/l/1491-lyakhavichy/99-history/137566-history-of-community" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
-          </div>
-        </div>
-        
-
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>The community was strongly Hasidic: Stolin influence was followed by growing Karlin influence, while Zionist activity expanded from the 1890s. A local yeshiva reportedly had about 50 students, and an interwar Tarbut Hebrew school operated.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Lachowicze&#x27;s importance grew with the Polesie railway line between Baranowicze and Luninets, completed in the mid-1880s, and it functioned as a market town. Jewish commerce and crafts served local agricultural trade. WWI devastation, postwar hardship, antisemitic restrictions and emigration contributed to the community&#x27;s decline, leading to substantial population loss by 1921.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Under the Russian Empire the town was within the Pale, subject to the May Laws and other restrictions. The WWI front and postwar crisis damaged the community. Under Polish rule it became part of Nowogródek Voivodeship; following Soviet occupation in 1939, refugees arrived and many were deported east. German occupation began in June 1941; a pogrom and ghetto followed, with mass shootings in 1941 and liquidation killings in 1942.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.jewishgen.org/yizkor/lyakhovichi/Lyakhovichi.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/belarus/lyakhovichi" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://kehilalinks.jewishgen.org/lyakhovichi/" target="_blank" rel="noopener">JewishGen — KehilaLinks ↗</a></li></ul></div>
-    </article>
-    
-    <article id="grodno" class="town-card" data-region="belarus">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-belarus">Belarus &amp; Poland</span>
-          <h2>Grodno (Hrodna) &amp; Janów (Janów Sokólski)</h2>
-          <div class="alt-names">Grodno (Russian, Polish) · Hrodna (Belarusian) · Horodno / Grodne (Yiddish) · Grodna (Russian historical spelling) · Janów Sokólski (Polish); Janov (Yiddish variants)</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Grodno was in Grodno Governorate, Grodno uyezd, Russian Empire before 1917. It was part of the Second Polish Republic from 1921 to 1939 and is now Hrodna, Belarus. Janów Sokólski was in Sokółka uyezd, Grodno Governorate; after 1918 it became part of Poland (Białystok voivodeship). This profile treats Janów as a distinct associated ancestral locality; city-level population figures below are for Grodno only.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-            <figure class="town-photo">
-              <img src="docs/towns/grodno.jpg" alt="Pre-WWI panoramic view of Grodno (Hrodna), published in Vilna (Edition D. Visun, c. 1913)." loading="lazy" />
-              <figcaption>Pre-WWI panoramic view of Grodno (Hrodna), published in Vilna (Edition D. Visun, c. 1913).<span class="photo-meta">c. 1913 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Horadnia,_Haradni%C4%8Danka-Vialikaja_Trajeckaja._%D0%93%D0%BE%D1%80%D0%B0%D0%B4%D0%BD%D1%8F,_%D0%93%D0%B0%D1%80%D0%B0%D0%B4%D0%BD%D1%96%D1%87%D0%B0%D0%BD%D0%BA%D0%B0-%D0%92%D1%8F%D0%BB%D1%96%D0%BA%D0%B0%D1%8F_%D0%A2%D1%80%D0%B0%D0%B5%D1%86%D0%BA%D0%B0%D1%8F_(1913)_(2).jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-            </figure>
+          
+            <div class="notable-box notable-belarus">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Jennie (Zelda) Gold</strong> — Immigrant from Turov and mother of Joe Gold, founder of Gold&#x27;s Gym and World Gym.</li></ul>
+            </div>
             
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Grodno</td><td>1897</td><td>—</td><td>22,684</td><td>48.3%</td><td><a href="https://collections.yadvashem.org/en/untold-stories/community/14622337" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Grodno</td><td>1931</td><td>—</td><td>21,159</td><td>42.6%</td><td><a href="https://collections.yadvashem.org/en/untold-stories/community/14622337" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Janów Sokólski</td><td>1921</td><td>—</td><td>1,027</td><td>—</td><td><a href="https://cdp.jewishgen.org/eastern-europe/poland/janow-sokolski" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
-          </div>
-        </div>
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">JewishGen ↗</a></li><li><a href="https://www.jewishgen.org/belarus/newsletters/links/turovnameslink/turovnames.pdf" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
+        </article>
         
+        <article id="narovlya" class="town-card card-belarus" data-region="belarus">
+          <div class="town-head">
+            <div>
+              <h3>Narovlya &amp; Mozyr (Mazyr)</h3>
+              <div class="alt-names">Belarusian: Нароўля (Naroŭlia); Мазыр (Mazyr) · Russian: Наровля (Narovlya); Мозырь (Mozyr) · Polish: Narowla; Mozyrz · Yiddish: Narovla; Mozir</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Mozyr uyezd; interwar Soviet Belarus (BSSR), Mozyr okrug</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Grodno was a major Litvak center with a long-established kahal and a dense network of synagogues, prayer houses, batei midrash, and yeshivot. Its religious culture was strongly Mitnagdic, shaped by the nearby Volozhin tradition, alongside Hasidic congregations and a growing range of modern, Zionist, socialist, and Hebrew/Yiddish educational organizations. Communal aid and burial institutions served a large population; the city’s Jewish quarter was repeatedly damaged by fires, notably the 1899 conflagration. Janów Sokólski had a smaller local community.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Jewish residents worked in trade, small industry, workshops, crafts, and transport-linked commerce. A 1921 survey cited by JewishGen records 1,273 Jewish-owned industrial enterprises and workshops employing 3,719 people, including 2,341 wage earners. The Russian Pale, economic pressure, fire losses, and the upheavals of the First World War and 1915 expulsions accelerated emigration. Under Polish rule, economic exclusion and boycotts intensified in the 1930s.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Grodno’s Jews lived under the Russian Pale of Settlement and its discriminatory restrictions, including the May Laws. Russian troops staged a pogrom in 1915; in July 1920 Polish troops carried out another. The city passed from Russian to German occupation in 1915, then to Polish rule after the war, and to Soviet control in 1939. German forces occupied it in June 1941, established two ghettos, and deported most Jews to Treblinka and Auschwitz in 1942–1943; the community was destroyed in the Holocaust. Janów Sokólski was in German-occupied Poland during the Holocaust; avoid assuming the Grodno city narrative applies to its distinct local fate.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Grodno" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://encyclopedia.yivo.org/article.aspx/Hrodna" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://collections.yadvashem.org/en/untold-stories/community/14622337" target="_blank" rel="noopener">Yad Vashem — Untold Stories ↗</a></li><li><a href="https://jewishgen.org/yizkor/grodno/gro273.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/poland/janow-sokolski" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li></ul></div>
-    </article>
-    
-    <article id="polotsk" class="town-card" data-region="belarus">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-belarus">Belarus</span>
-          <h2>Polotsk (Polatsk)</h2>
-          <div class="alt-names">Belarusian: Полацк (Polack) · Russian: Полоцк (Polotsk) · Polish: Połock · Yiddish: Polotsk</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Vitebsk Governorate, Polotsk uyezd; interwar Soviet Belarus (BSSR), then Vitebsk region</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-            <figure class="town-photo">
-              <img src="docs/towns/polotsk.jpg" alt="View of Polotsk from across the river." loading="lazy" />
-              <figcaption>View of Polotsk from across the river.<span class="photo-meta">1912 · Public domain (Wikimedia Commons item metadata) · <a href="https://commons.wikimedia.org/wiki/File:Po%C5%82acak,_D%C5%BAvina._%D0%9F%D0%BE%D0%BB%D0%B0%D1%86%D0%B0%D0%BA,_%D0%94%D0%B7%D1%8C%D0%B2%D1%96%D0%BD%D0%B0_(S._Prokudin-Gorsky,_1912).jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-            </figure>
+          
+                <figure class="town-photo">
+                  <img src="docs/towns/narovlya.jpg" alt="Bridge across the Pripyat at Mozyr (Mazyr)." loading="lazy" />
+                  <figcaption>Bridge across the Pripyat at Mozyr (Mazyr).<span class="photo-meta">1918 · Public domain (Wikimedia Commons item metadata) · <a href="https://commons.wikimedia.org/wiki/File:Mazyr,_Prypiacki_most._%D0%9C%D0%B0%D0%B7%D1%8B%D1%80,_%D0%9F%D1%80%D1%8B%D0%BF%D1%8F%D1%86%D0%BA%D1%96_%D0%BC%D0%BE%D1%81%D1%82_(1918).jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+                </figure>
+                
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Narovlya</td><td>1900</td><td>—</td><td>1,060</td><td>—</td><td><a href="https://cdp.jewishgen.org/eastern-europe/belarus/narovlya" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mozyr</td><td>1897</td><td>8,076</td><td>6,631</td><td>82.1%</td><td><a href="https://jewishgen.org/yizkor/belarus/bel197.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mozyr</td><td>1897</td><td>8,076</td><td>5,631</td><td>69.7%</td><td><a href="https://jewishbelarus.mlyyn.com/reading/babruysk-commerce-and-zionism/" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mozyr</td><td>1939</td><td>17,477</td><td>6,307</td><td>36.1%</td><td><a href="https://jewishgen.org/yizkor/belarus/bel197.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
             
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Polotsk</td><td>1897</td><td>20,294</td><td>12,481</td><td>61.5%</td><td><a href="https://jewishbelarus.mlyyn.com/reading/babruysk-commerce-banking-and-zionism/" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Polotsk</td><td>1926</td><td>—</td><td>8,186</td><td>32.0%</td><td><a href="https://mannheim.judaicalink.org/rujen/a/polotsk/" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Polotsk</td><td>1939</td><td>—</td><td>6,464</td><td>—</td><td><a href="https://mannheim.judaicalink.org/rujen/a/polotsk/" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Narovlya is documented as a Jewish settlement in Mozyr uyezd; the community numbered 1,060 Jews in 1900. Nearby Mozyr was a larger communal center: a Yizkor account remembers four synagogues (closed in 1934), Jewish Sabbath observance and Jewish craftsmen, including a carpenter in the witness&#x27;s family.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>The Pripyat basin and proximity to Mozyr linked local trade to riverine and regional markets. Mozyr&#x27;s records mention Jewish merchants and artisans; its location made it an administrative and market hub. Emigration between 1890 and 1924 was driven by Pale restrictions, economic hardship, pogrom-era fear and WWI/revolution disruption.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Narovlya and Mozyr lay in the Pale of Settlement and Mozyr uyezd. The May Laws and wider imperial restrictions affected Jewish settlement and livelihoods. The interwar area became Soviet; Interwar records show that 82.5% of Narovlya&#x27;s recorded leavers in 1928–31 were Jewish, indicating disproportionate Jewish migration. For Mozyr, the Yizkor account records German occupation from August 1941 to January 1944, a ghetto and the murder of 4,700 Jews.</p>
+            </div>
           </div>
-        </div>
-        
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Polotsk had a long-established and institutionally rich community. Sources document a Jewish hospital and almshouse from the 1830s; 21 synagogues in 1874; and, in the early 20th century, 24 synagogues, heders, a talmud torah, mikvah, almshouse, poor-relief and women&#x27;s charity societies, burial society and two cemeteries. The city had both Hasidic currents and major rabbinic figures. This is a directly documented communal hospital.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Trade and crafts predominated. By 1913 Jewish residents owned or operated a broad range of shops and services, including pharmacies, bakeries, hotels, bathhouses, textile and clothing stores, printing houses, a steam mill and tobacco factory; Jewish timber and grain merchants were prominent. The Dvina river and regional transport supported commerce. Emigration pressures included imperial restrictions, economic volatility, pogrom violence and WWI displacement.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Polotsk was within the Pale after Russian annexation in 1772 and was subject to imperial restrictions, including the May Laws. A pogrom occurred in October 1905 and authorities dispersed Jewish self-defense. WWI brought Jewish refugees into the city. Soviet rule reorganized communal and religious life.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Polotsk" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://www.jewishencyclopedia.com/articles/12257-polotsk" target="_blank" rel="noopener">Encyclopaedia Judaica (Encyclopedia.com) ↗</a></li><li><a href="https://www.jewishvirtuallibrary.org/polotsk" target="_blank" rel="noopener">jewishvirtuallibrary.org ↗</a></li><li><a href="https://mannheim.judaicalink.org/rujen/a/polotsk/" target="_blank" rel="noopener">Encyclopedia of Russian Jewry (JudaicaLink) ↗</a></li></ul></div>
-    </article>
-    
-    <article id="vilna" class="town-card" data-region="lithuania">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-lithuania">Lithuania</span>
-          <h2>Vilna (Vilnius)</h2>
-          <div class="alt-names">Vilna (Yiddish, Russian) · Vilnius (Lithuanian) · Wilno (Polish) · Vilne (Yiddish transliteration) · Вильна (Russian)</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Vilna was in Vilna Governorate, Vilna uyezd, Russian Empire before 1917. From 1922 until September 1939 it was part of Poland as Wilno, in Wilno voivodeship; it was transferred to Lithuania in October 1939. It is now Vilnius, Lithuania.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-            <figure class="town-photo">
-              <img src="docs/towns/vilna.jpg" alt="The Great Synagogue of Vilna and surrounding street life in the Jewish quarter (1934, before its destruction in World War II)." loading="lazy" />
-              <figcaption>The Great Synagogue of Vilna and surrounding street life in the Jewish quarter (1934, before its destruction in World War II).<span class="photo-meta">1934 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Grande_syna_Vilna.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-            </figure>
+          
+            <div class="notable-box notable-belarus">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Israel Rouchomovsky (1860–1934)</strong> — Mozyr-born master goldsmith whose crafted gold tiara became famous after being purchased by the Louvre as an ancient Greek artifact.</li></ul>
+            </div>
             
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Vilna</td><td>1897</td><td>154,532</td><td>63,841</td><td>41.3%</td><td><a href="https://www.jewishgen.org/yizkor/Pinkas_poland/pol8_00030.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Wilno</td><td>1931</td><td>195,071</td><td>55,006</td><td>28.2%</td><td><a href="https://www.jewishgen.org/yizkor/Pinkas_poland/pol8_00030.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
-          </div>
-        </div>
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://cdp.jewishgen.org/eastern-europe/belarus/narovlya" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://jewishgen.org/yizkor/belarus/bel197.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://www.jewishgen.org/Belarus/newsletters/misc/TurovShtetl/index.html" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
+        </article>
         
+        <article id="minsk" class="town-card card-belarus" data-region="belarus">
+          <div class="town-head">
+            <div>
+              <h3>Minsk &amp; Davydovka</h3>
+              <div class="alt-names">Belarusian: Мінск (Minsk); Давыдаўка (Davydauka) · Russian: Минск (Minsk); Давыдовка (Davydovka) · Polish: Mińsk; Dawidówka · Yiddish: Minsk; Davydovke (provisional)</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Minsk uyezd; interwar Soviet Belarus (BSSR), capital. Davydovka is not uniquely resolved from the name alone.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Vilna was a major center of Jewish learning, communal life, and culture, often called the Jerusalem of Lithuania. Its Great Synagogue and surrounding synagogue courtyard (shulhoyf) formed a complex with multiple prayer rooms, communal facilities, and later a major library. Mitnagdic learning associated with the Vilna Gaon coexisted with Hasidic congregations, traditional schools, charitable and burial societies, and, in the modern era, Hebrew and Yiddish schools, cultural associations, and political movements. The city had a broad network of communal welfare and medical institutions.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Jewish residents worked across trade, finance, crafts, printing, publishing, and professional services. Vilna’s railway connections and status as a regional administrative and cultural hub supported commerce and a large labor market. Emigration rose amid Russian-era restrictions and antisemitism, economic competition, and the war and occupation disruptions of 1915–1920; the city’s political status and market connections changed again under interwar Polish rule.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Vilna’s Jews lived under the Russian Pale of Settlement and restrictive laws, including the May Laws. The First World War brought occupation, flight, and economic disruption. After competing administrations in 1918–1920, the city came under Polish rule, then Soviet control in September 1939, and Lithuanian administration in October. German occupation began in June 1941; the two ghettos were liquidated in 1943, while mass shootings at Ponary and later murders killed most of Vilna’s Jews by 1944.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Vilna" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://www.jewishgen.org/yizkor/Pinkas_poland/pol8_00030.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://www.jewishgen.org/databases/lithuania/lithcensus1897.htm" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
-    </article>
-    
-    <article id="kovno" class="town-card" data-region="lithuania">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-lithuania">Lithuania</span>
-          <h2>Kovno (Kaunas)</h2>
-          <div class="alt-names">Kovno / Kovna (Russian, Yiddish) · Kaunas (Lithuanian) · Kowno (Polish) · Ковно (Russian) · קאָוונע (Yiddish)</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Kovno was in Kovno Governorate, Kovno uyezd, Russian Empire before 1917. It was the provisional capital and then capital of independent Lithuania during the interwar period (1919–1940).</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-            <figure class="town-photo">
-              <img src="docs/towns/kovno.jpg" alt="The Makabi Kaunas football team." loading="lazy" />
-              <figcaption>The Makabi Kaunas football team.<span class="photo-meta">c. 1925 · Public domain (Wikimedia Commons item metadata) · <a href="https://commons.wikimedia.org/wiki/File:Makabi_Kaunas_1925.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-            </figure>
+          
+                <figure class="town-photo">
+                  <img src="docs/towns/minsk.jpg" alt="The Great Choral Synagogue of Minsk in the early twentieth century (later converted into a theater in the Soviet era)." loading="lazy" />
+                  <figcaption>The Great Choral Synagogue of Minsk in the early twentieth century (later converted into a theater in the Soviet era).<span class="photo-meta">Early 20th century · Public domain · <a href="https://commons.wikimedia.org/wiki/File:ChoralSynagogueMinsk.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+                </figure>
+                
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Minsk</td><td>1897</td><td>90,912</td><td>47,561</td><td>52.3%</td><td><a href="https://jewishbelarus.mlyyn.com/reading/babruysk-commerce-banking-and-zionism/" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Minsk</td><td>1926</td><td>123,613</td><td>53,300</td><td>43.1%</td><td><a href="https://www.jewishgen.org/belarus/lists/Economic/MINSKSUM1.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Minsk</td><td>1939</td><td>238,948</td><td>70,000</td><td>29.3%</td><td><a href="https://www.jewishgen.org/Yizkor/Minsk/min2_023.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
             
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Kovno</td><td>1897</td><td>70,920</td><td>25,448</td><td>35.9%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_lita/lit_00512.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Kaunas</td><td>1923</td><td>92,446</td><td>25,044</td><td>27.1%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_lita/lit_00512.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Minsk was a major Jewish religious, educational and political center, with a dense network of synagogues, prayer houses, schools, charities and burial institutions. The city hosted the Bund&#x27;s founding congress in 1897 and became a center of Jewish labor and political organizing.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Minsk&#x27;s position on the Moscow–Warsaw railway (opened through the city in 1871) and later rail links made it a regional commercial and industrial hub. Jews were prominent in trade, crafts, retail and manufacturing; late-19th-century economic expansion also supported wage labor and political organization. Emigration reflected discrimination and pogroms as well as economic pressures and the search for security and opportunity in North America and elsewhere.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Minsk lay inside the Pale of Settlement. Imperial restrictions and the May Laws coexisted with a large, visible Jewish population; pogroms occurred in 1897 and 1905. WWI and revolution disrupted the city, which became the Soviet Belarusian capital. German occupation in June 1941 led to a ghetto holding tens of thousands of Jews and mass murder through 1943, including deportees from German-occupied Europe.</p>
+            </div>
           </div>
-        </div>
-        
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Kovno’s Jewish community expanded into a major center of Lithuanian Jewish religious and civic life. The Kovno and Slobodka communities supported synagogues and batei midrash, traditional schools and yeshivot, charitable institutions, and a Jewish hospital; Rabbi Yitsḥak Elḥanan Spektor was a leading communal authority. Slobodka became internationally known for its Musar yeshiva. Alongside traditional learning, Kovno developed Jewish schools, newspapers, cultural bodies, and political organizations. The hospital and communal relief institutions are especially relevant context for a surname such as Shpitalnik, but do not by themselves establish a specific family connection.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Kovno Jews were prominent in commerce, crafts, manufacturing, and professional work. The city’s position on the Niemen and its road and rail links supported regional trade; Jewish merchants and artisans served both the city and surrounding towns. Emigration and relocation reflected Russian restrictions, population growth, economic competition, and the dislocation of the First World War; in 1915 Russian military authorities expelled almost all Jews from the city on accusations of disloyalty.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Under the Russian Empire, Kovno’s Jews were subject to Pale restrictions and the May Laws. In 1915 Russian authorities forcibly expelled almost the entire Jewish population eastward. Independent Lithuania brought a different legal and political setting, though Jewish autonomy and institutions faced changing state policies. German forces occupied Kaunas in June 1941; the ghetto was established in Slobodka, and the community was largely murdered in mass executions and deportations, with the ghetto liquidated in 1944.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Kovno" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://www.jewishgen.org/Yizkor/Pinkas_lita/lit_00512.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://www.jewishgen.org/databases/lithuania/lithcensus1897.htm" target="_blank" rel="noopener">JewishGen ↗</a></li><li><a href="https://kehilalinks.jewishgen.org/kovno/kovno.html/kovno/kovno.html" target="_blank" rel="noopener">JewishGen — KehilaLinks ↗</a></li><li><a href="https://jewishgen.org/yizkor/Pinkas_Lita/lit_00019.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li></ul></div>
-    </article>
-    
-    <article id="sirvintos" class="town-card" data-region="lithuania">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-lithuania">Lithuania</span>
-          <h2>Širvintos &amp; Bagaslaviškis (Shirvint)</h2>
-          <div class="alt-names">Širvintos (Lithuanian) · Shirvinty (Russian) · Szyrwinty (Polish) · Shirvint (Yiddish) · Bagaslaviškis / Bogusławiszki (Lithuanian / Polish)</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Širvintos was in Vilna Governorate, Vilkomir (Ukmergė) uyezd, Russian Empire before 1917. In the interwar period it was within the Republic of Lithuania, in Ukmergė apskritis. Bagaslaviškis was a nearby locality in the same broader district. The profile does not combine the two localities’ populations.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Širvintos</td><td>1900</td><td>—</td><td>1,413</td><td>—</td><td><a href="https://cdp.jewishgen.org/eastern-europe/lithuania/sirvintos" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Širvintos</td><td>1939</td><td>—</td><td>700</td><td>—</td><td><a href="https://www.vilna.co.il/wp-content/uploads/2020/08/%D7%92%D7%99%D7%98%D7%90%D7%95%D7%AA-%D7%91%D7%9C%D7%99%D7%98%D7%90.pdf" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
-          </div>
-        </div>
-        
-
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Širvintos (Shirvint) had a substantial Jewish community with its own religious and communal life; accessible local accounts document a ḥevrah Leḥem la-Aniyim (Bread for the Poor) and a kosher-meal society serving Jewish soldiers, founded in 1881. Jewish vital records survive in the Lithuanian State Historical Archives and are indexed by JewishGen.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>The town’s Jews participated in local trade, crafts, and services within a largely rural market hinterland. The local economy was vulnerable to the limited scale of the town and changing transport and political networks. The 1915 Russian military exile, postwar border separation from Vilna, competition from Lithuanian merchants, and reduced access to traditional markets contributed to business decline and emigration to South Africa, the United States, and Palestine.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Before 1917, Jews lived under the Russian Pale and associated restrictions. In summer 1915, Russian authorities ordered Shirvint’s Jews into exile far inside Russia. Interwar Lithuania brought a new national administration; local Jewish economic and cultural life persisted amid language and market shifts. In 1941, the Jewish community was confined and murdered by German occupiers and local collaborators; the source consulted places the mass killing in August–September 1941. No separate Holocaust account for Bagaslaviškis is asserted here.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.jewishgen.org/Yizkor/lithuania5/Lit5_166.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/lithuania/sirvintos" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://www.jewishgen.org/databases/lithuania/lithcensus1897.htm" target="_blank" rel="noopener">JewishGen ↗</a></li><li><a href="https://www.jewishgen.org/databases/FHLC/VilnaMicrofilmsIndex.htm" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
-    </article>
-    
-    <article id="chepovichi" class="town-card" data-region="ukraine">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-ukraine">Ukraine</span>
-          <h2>Chepovichi (Chopovychi) &amp; Kyiv</h2>
-          <div class="alt-names">Ukrainian: Чоповичі (Chopovychi) · Russian: Чоповичи (Chopovichi) · Yiddish: Chopovitch · Polish: Czopowicze · Also indexed as Chepovichi, Chapovichi, Copovici, Copovyci</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Kyiv Governorate, Radomysl uyezd. Interwar: Ukrainian SSR (Soviet Union); 1939 Soviet census data are reported for the locality. Today: Zhytomyr Oblast, Ukraine.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-            <figure class="town-photo">
-              <img src="docs/towns/chepovichi.jpg" alt="View of Podil, Kyiv (photochrom print)." loading="lazy" />
-              <figcaption>View of Podil, Kyiv (photochrom print).<span class="photo-meta">1890–1900 · Public domain (Wikimedia Commons item metadata) · <a href="https://commons.wikimedia.org/wiki/File:View_of_Podol_I,_Kiev,_Russia,_(i.e.,_Ukraine)-LCCN2001697438.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-            </figure>
+          
+            <div class="notable-box notable-belarus">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Louis B. Mayer (1884–1957)</strong> — Co-founder of Metro-Goldwyn-Mayer (MGM) studios, born in Minsk.</li><li><strong>Rokhel Brokhes (1880–1945)</strong> — Pioneering woman writer in modern Yiddish literature.</li><li><strong>Al Hoffman (1902–1960)</strong> — Songwriters Hall of Fame composer born in Minsk.</li></ul>
+            </div>
             
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Chepovichi</td><td>1897</td><td>6,654</td><td>919</td><td>13.8%</td><td><a href="https://myshtetl.org/zhitomirskaja/chopovichi.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Chepovichi</td><td>1939</td><td>1,506</td><td>673</td><td>44.7%</td><td><a href="https://myshtetl.org/zhitomirskaja/chopovichi.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Kyiv</td><td>1939</td><td>846,724</td><td>224,236</td><td>26.5%</td><td><a href="https://krytyka.com/uploads/files/opinions-basic_historical_narrative_of_the_babi_yar_holocaust_memorial_center.pdf#page=54" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
-          </div>
-        </div>
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Minsk" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://jewishgen.org/yizkor/minsk/min1_074.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://jewishgen.org/Yizkor/Minsk/min2_023.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://jewishbelarus.mlyyn.com/reading/babruysk-commerce-banking-and-zionism/" target="_blank" rel="noopener">jewishbelarus.mlyyn.com ↗</a></li></ul></div>
+        </article>
         
-
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Chepovichi was classed as a village rather than a shtetl, and Jewish births, marriages, and deaths were registered through Malin about 25 km away; the source reports no local state-appointed rabbi. By 1885 two licensed melamdim taught Torah, Talmud, and elementary Jewish instruction, each with about ten pupils in 1891. A recorded old prayer school had 76 male congregants. A synagogue building later became the village church after German occupation, according to a memoir cited by the local history.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>An 1880 county inspection lists Jewish grocery keepers, a shoemaker, flour dealer, leather-goods shop, hardware shop, dairy seller, blacksmith, and tailor. This was a village retail-and-craft economy, with residents using Malin for formal religious registration. The village&#x27;s modest local market base and later Soviet restructuring plausibly contributed to migration, but no Chepovichi-specific migration series was found.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Chepovichi was within the Pale. A 1906 church-digging allegation against local Jews was investigated, and the cited newspaper account says nothing was found. Under Soviet rule the village had a Jewish rural council and Yiddish-language cultural programming and school.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://myshtetl.org/zhitomirskaja/chopovichi.html" target="_blank" rel="noopener">MyShtetl — Jewish Communities of Ukraine ↗</a></li><li><a href="https://easteurotopo.org/gazetteer-pale/?id=578" target="_blank" rel="noopener">easteurotopo.org ↗</a></li><li><a href="https://krytyka.com/uploads/files/opinions-basic_historical_narrative_of_the_babi_yar_holocaust_memorial_center.pdf#page=54" target="_blank" rel="noopener">krytyka.com ↗</a></li></ul></div>
-    </article>
-    
-    <article id="illintsi" class="town-card" data-region="ukraine">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-ukraine">Ukraine</span>
-          <h2>Illintsi (Ilintsy / Linitz)</h2>
-          <div class="alt-names">Ukrainian: Іллінці (Illintsi) · Russian: Ильинцы (Il&#x27;intsy) · Yiddish: Linitz / Linets · Polish: Ilińce / Ilince</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Kyiv Governorate, Lipovets uyezd. Interwar: Ukrainian SSR (Soviet Union); today: Vinnytsia Oblast, Ukraine.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Illintsi / Ilintsy</td><td>1897</td><td>10,039</td><td>4,993</td><td>49.7%</td><td><a href="https://ru.wikisource.org/wiki/%D0%95%D0%AD%D0%91%D0%95/%D0%9B%D0%B8%D0%BF%D0%BE%D0%B2%D0%B5%D1%86" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Illintsi / Ilintsy</td><td>1926</td><td>—</td><td>5,407</td><td>46.8%</td><td><a href="https://ketab3.wordpress.com/wp-content/uploads/2014/11/encyclopaedia-judaica-v-09-her-int.pdf#page=724" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Illintsi / Ilintsy</td><td>1939</td><td>3,484</td><td>2,217</td><td>63.6%</td><td><a href="https://collections.yadvashem.org/en/untold-stories/community/14621934" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
+        <article id="lyakhavichy" class="town-card card-belarus" data-region="belarus">
+          <div class="town-head">
+            <div>
+              <h3>Lyakhavichy (Lachowicze)</h3>
+              <div class="alt-names">Belarusian: Ляхавічы (Liachavičy) · Russian: Ляховичи (Lyakhovichi) · Polish: Lachowicze · Yiddish: Lakhovits / Lekhavitsh</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Minsk Governorate, Novogrudok uyezd; interwar Second Polish Republic, Nowogródek Voivodeship, Baranowicze county</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
           </div>
-        </div>
-        
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Before World War I, six synagogues and a private boys&#x27; school were documented. In the 1920s–30s, a Yiddish school operated first in a former synagogue, and Illintsi had a Jewish rural council. JewishGen&#x27;s KehilaLinks history notes traditional cheders alongside the six synagogues. The checked sources do not identify a local Jewish hospital or named burial-aid society.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Jewish merchants owned nearly all shops before World War I; the local history lists 36 textile shops, 19 groceries, and 11 leather-goods shops. Artisans were prominent. Under Soviet policy, commerce workers were pushed toward other occupations; some found work at the sugar factory or in the Produkt Arbet Jewish collective farm.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>The town lay in the Pale. Two pogroms by Denikin&#x27;s forces were recorded in 1919; in October 1920 Budyonnyi&#x27;s Red Cavalry looted 40 Jewish homes. Sovietization then brought a Yiddish school and Jewish rural council but also pressure away from private commerce. German forces occupied Illintsi on 23 July 1941. Holocaust records document a ghetto, shootings beginning in 1941, and mass murder through 1942–43; Soviet forces liberated the town on 8 January 1944.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://collections.yadvashem.org/en/untold-stories/community/14621934" target="_blank" rel="noopener">Yad Vashem — Untold Stories ↗</a></li><li><a href="https://kehilalinks.jewishgen.org/Illintsi/index.html" target="_blank" rel="noopener">JewishGen — KehilaLinks ↗</a></li><li><a href="https://ru.wikisource.org/wiki/%D0%95%D0%AD%D0%91%D0%95/%D0%9B%D0%B8%D0%BF%D0%BE%D0%B2%D0%B5%D1%86" target="_blank" rel="noopener">Brockhaus &amp; Efron Jewish Encyclopedia (Wikisource) ↗</a></li><li><a href="https://ketab3.wordpress.com/wp-content/uploads/2014/11/encyclopaedia-judaica-v-09-her-int.pdf#page=724" target="_blank" rel="noopener">ketab3.wordpress.com ↗</a></li></ul></div>
-    </article>
-    
-    <article id="kobelyaki" class="town-card" data-region="ukraine">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-ukraine">Ukraine</span>
-          <h2>Kobelyaki (Kobeliaky)</h2>
-          <div class="alt-names">Ukrainian: Кобеляки (Kobeliaky) · Russian: Кобеляки (Kobelyaki) · Yiddish: Kobiliak / Kobeiaki · Polish: Kobielaki · Other variants: Kobeliaki, Kobeljaky</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Poltava Governorate, Kobelyaki uyezd (the town was the uyezd seat). Interwar: Ukrainian SSR (Soviet Union); today: Poltava Oblast, Ukraine.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Kobelyaki</td><td>1897</td><td>10,487</td><td>2,115</td><td>20.2%</td><td><a href="https://uacademic.info/download/file/0407U005031/diss.doc#page=170" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Kobelyaki</td><td>1926</td><td>—</td><td>1,400</td><td>—</td><td><a href="https://cdp.jewishgen.org/eastern-europe/ukraine/kobelyaki" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Kobelyaki</td><td>Eve of WWII</td><td>—</td><td>360</td><td>4.0%</td><td><a href="https://www.yahadmap.org/en/kobeliaky-kobeliaki-kobelyaki-kobielaki-poltava-ukraine/village-1191" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
-          </div>
-        </div>
-        
-
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>The Jewish community dates to the early 19th century. A synagogue and two Jewish schools are documented. The Jewish cemetery was established in the 19th century, and a Hasidic burial is recorded as late as 1959.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Commerce and craft work were central: Jewish residents maintained many of the town&#x27;s shops, and shoemaking is specifically described as widespread. The Vorskla River and regional market connections supported trade. In 1930, 35 Jewish families entered the Khleb i Trud (&#x27;Bread and Labor&#x27;) collective farm, reflecting Soviet-era displacement from commerce into agricultural collectivization.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Inside the Pale, Kobelyaki experienced pogroms in 1905 and in 1918–22; Regional records document Denikin, Petliura, and Makhnovist violence. Soviet rule brought collectivization and a sharply smaller Jewish share by the eve of war. German forces occupied the town on 15 September 1941. An open ghetto was established; more than 100 Jews were shot in late January 1942, and about 25 Jewish children and elderly residents were killed by lethal injection in March 1942,.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.yahadmap.org/en/kobeliaky-kobeliaki-kobelyaki-kobielaki-poltava-ukraine/village-1191" target="_blank" rel="noopener">Yahad-In Unum Holocaust Map ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/ukraine/kobelyaki" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://jewishgen.org/Communities/jgcd.php?dist1900=Kobelyaki&amp;get=y&amp;prov1900=Poltava" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
-    </article>
-    
-    <article id="sharovka" class="town-card" data-region="ukraine">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-ukraine">Ukraine</span>
-          <h2>Sharovka (Sharivka)</h2>
-          <div class="alt-names">Ukrainian: Шарівка (Sharivka) · Russian: Шаровка (Sharovka) · Historic Polish/Podolian form: Szarówka (variant) · Yiddish: no independently verified historic spelling located; the Russian form Sharovka is used in the cited historic captions</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Podolia Governorate, Proskurov uyezd. Interwar: Ukrainian SSR (Soviet Union); today: Khmelnytskyi Oblast, Ukraine.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-            <figure class="town-photo">
-              <img src="docs/towns/sharovka.jpg" alt="Wooden synagogue in Sharovka/Sharivka, Podolia Governorate; photograph from Solomon Yudovin&#x27;s An-sky expedition." loading="lazy" />
-              <figcaption>Wooden synagogue in Sharovka/Sharivka, Podolia Governorate; photograph from Solomon Yudovin&#x27;s An-sky expedition.<span class="photo-meta">1912–1914 · Public domain; Wikimedia Commons marks it public domain in its country of origin and countries using life-plus-70-or-shorter terms. · <a href="https://commons.wikimedia.org/wiki/File:Sharivka,_Synagogue_(01).jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-            </figure>
+          
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Lachowicze</td><td>1897</td><td>5,016</td><td>3,846</td><td>76.7%</td><td><a href="https://sztetl.org.pl/en/towns/l/1491-lyakhavichy/99-history/137566-history-of-community" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Lachowicze</td><td>1921</td><td>—</td><td>1,656</td><td>58.0%</td><td><a href="https://sztetl.org.pl/en/towns/l/1491-lyakhavichy/99-history/137566-history-of-community" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
             
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Sharovka / Sharivka</td><td>1897</td><td>—</td><td>753</td><td>36.0%</td><td><a href="https://thesynagogueproject.com/synagogues/sharivka-synagogue-ukraine" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Sharovka / Sharivka</td><td>1926</td><td>—</td><td>647</td><td>26.0%</td><td><a href="https://thesynagogueproject.com/synagogues/sharivka-synagogue-ukraine" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>The community was strongly Hasidic: Stolin influence was followed by growing Karlin influence, while Zionist activity expanded from the 1890s. A local yeshiva reportedly had about 50 students, and an interwar Tarbut Hebrew school operated.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Lachowicze&#x27;s importance grew with the Polesie railway line between Baranowicze and Luninets, completed in the mid-1880s, and it functioned as a market town. Jewish commerce and crafts served local agricultural trade. WWI devastation, postwar hardship, antisemitic restrictions and emigration contributed to the community&#x27;s decline, leading to substantial population loss by 1921.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Under the Russian Empire the town was within the Pale, subject to the May Laws and other restrictions. The WWI front and postwar crisis damaged the community. Under Polish rule it became part of Nowogródek Voivodeship; following Soviet occupation in 1939, refugees arrived and many were deported east. German occupation began in June 1941; a pogrom and ghetto followed, with mass shootings in 1941 and liquidation killings in 1942.</p>
+            </div>
           </div>
-        </div>
+
+          
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.jewishgen.org/yizkor/lyakhovichi/Lyakhovichi.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/belarus/lyakhovichi" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://kehilalinks.jewishgen.org/lyakhovichi/" target="_blank" rel="noopener">JewishGen — KehilaLinks ↗</a></li></ul></div>
+        </article>
         
-
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>The record is unusually visual: Solomon Yudovin photographed a wooden synagogue during the 1912–14 An-sky expedition. A Jewish school, cemetery, and Jewish kolkhoz are documented for the prewar/interwar community. The surviving sources do not supply names of rabbis, burial-aid leadership, or a hospital, and do not establish the community&#x27;s precise religious alignment.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Sharovka was a small Podolian market settlement with a weekly market and periodic fairs, where Jewish livelihoods centered on local commerce, trade, and crafts. A Jewish collective farm (kolkhoz) operated in the interwar period.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Sharovka lay within the Pale. A synagogue, school, and cemetery persisted into the interwar era, and the 1926 census recorded 647 Jews. German occupation began 8 July 1941; Witness accounts place the killing of about 300 Jews on 4 November 1942.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://thesynagogueproject.com/synagogues/sharivka-synagogue-ukraine" target="_blank" rel="noopener">The Synagogue Project ↗</a></li><li><a href="https://catalog.ethnomuseum.ru/entity/OBJECT/289350" target="_blank" rel="noopener">catalog.ethnomuseum.ru ↗</a></li><li><a href="https://www.jewishgen.org/ukraine/GEO_town.asp?id=290" target="_blank" rel="noopener">JewishGen ↗</a></li><li><a href="https://jewua.org/shtetls-of-podolskaya-gubernia/" target="_blank" rel="noopener">jewua.org ↗</a></li></ul></div>
-    </article>
-    
-    <article id="bessarabia" class="town-card" data-region="moldova">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-moldova">Moldova (Bessarabia) &amp; Ukraine</span>
-          <h2>Ataki (Otaci), Mohyliv-Podilskyi (Mogilev-Podolsky), and Soroca (Soroki)</h2>
-          <div class="alt-names">Ataki/Otaci: Russian Атаки (Ataki); Romanian Atachi-Târg; Yiddish Otik · Mohyliv-Podilskyi: Ukrainian Могилів-Подільський; Russian Могилёв-Подольский; Polish Mohylów Podolski; Romanian Moghilău/Movilău; Yiddish Mohilev · Soroca: Romanian Soroca; Russian Soroki; Hebrew-source forms Soroka, Sraka, Soroke</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Ataki and Soroca: Russian Empire, Bessarabia Governorate, Soroca uyezd through 1917; Romanian Bessarabia/Soroca județ from 1918 to 1940, then Soviet rule. Mohyliv-Podilskyi: Russian Empire, Podolia Governorate, Mohyliv uyezd; Ukrainian SSR in the interwar period. In 1941–44 Mohyliv-Podilskyi became part of Romanian-occupied Transnistria.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Ataki / Otaci</td><td>1897</td><td>6,976</td><td>4,690</td><td>67.2%</td><td><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ataki" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Ataki / Otaci</td><td>1930</td><td>3,503</td><td>2,781</td><td>79.4%</td><td><a href="https://cdp.jewishgen.org/eastern-europe/moldova-inc-transnistria-region/otaci" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mohyliv-Podilskyi</td><td>1897</td><td>22,315</td><td>12,344</td><td>55.3%</td><td><a href="https://myshtetl.org/vinnitskaja/mogilev_en.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mohyliv-Podilskyi</td><td>1926</td><td>—</td><td>9,622</td><td>41.8%</td><td><a href="https://kehilalinks.jewishgen.org/Mohyliv_Podilskyy/history.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Soroca / Soroki</td><td>1897</td><td>—</td><td>8,783</td><td>52.7%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_Romania/rom2_00372.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Soroca / Soroki</td><td>1930</td><td>—</td><td>5,452</td><td>36.3%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_Romania/rom2_00372.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
+        <article id="grodno" class="town-card card-belarus" data-region="belarus">
+          <div class="town-head">
+            <div>
+              <h3>Grodno (Hrodna) &amp; Janów (Janów Sokólski)</h3>
+              <div class="alt-names">Grodno (Russian, Polish) · Hrodna (Belarusian) · Horodno / Grodne (Yiddish) · Grodna (Russian historical spelling) · Janów Sokólski (Polish); Janov (Yiddish variants)</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Grodno was in Grodno Governorate, Grodno uyezd, Russian Empire before 1917. It was part of the Second Polish Republic from 1921 to 1939 and is now Hrodna, Belarus. Janów Sokólski was in Sokółka uyezd, Grodno Governorate; after 1918 it became part of Poland (Białystok voivodeship). This profile treats Janów as a distinct associated ancestral locality; city-level population figures below are for Grodno only.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
           </div>
-        </div>
-        
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Ataki was a major Jewish market community, with a synagogue and three prayer houses documented in the 19th-century sources; by the 1930s it had a Tarbut school and kindergarten. Soroca had a synagogue completed in 1775, several prayer houses, a burial society, rabbinic court, and communal hospital and relief institutions (including aid for the sick and poor) by the 1930s. Mohyliv-Podilskyi had 16 synagogues and prayer houses by 1867 and a Jewish state school in 1851–74; the city also supported Hebrew printing activity in the early 19th century.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>Ataki&#x27;s Dniester crossing opposite Mohyliv-Podilskyi and regular market made it a trading point linking Bessarabia and Ukraine; its trade was disrupted when the railway opened in 1893,. Soroca&#x27;s Jews worked in trade, crafts, agriculture and processing; sources mention honey, wax, tar, leather, fuel, livestock, and a distillery. Mohyliv-Podilskyi was a Dniester river port exporting farm products; a railway was built in 1881, and sources list Jewish-owned shops and tobacco production. May Laws-era emigration and economic insecurity affected migration from the wider region.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Ataki and Soroca were within the Pale under the Russian Empire, then under Romanian administration after 1918; Soroca&#x27;s 1920s–30s Jewish representatives faced anti-Semitic attacks and obstruction in municipal politics. Mohyliv-Podilskyi suffered pogroms in 1905 and a three-day pogrom in 1918 during the Civil War; fighting also affected the town in 1917–20. In 1941 Romanian forces took Bessarabia and German/Romanian forces occupied Mohyliv-Podilskyi. Ataki lay on deportation routes to Transnistria, where many Jews were murdered; Mohyliv became a transit ghetto and deportation center, with thousands deported to camps. Soroca Jews were killed or deported in 1941.</p>
-        </div>
-      </div>
-
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ataki" target="_blank" rel="noopener">Encyclopaedia Judaica (Encyclopedia.com) ↗</a></li><li><a href="https://www.jewishgen.org/Yizkor/Pinkas_Romania/rom2_00372.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://myshtetl.org/vinnitskaja/mogilev_en.html" target="_blank" rel="noopener">MyShtetl — Jewish Communities of Ukraine ↗</a></li><li><a href="https://kehilalinks.jewishgen.org/Mohyliv_Podilskyy/history.html" target="_blank" rel="noopener">JewishGen — KehilaLinks ↗</a></li></ul></div>
-    </article>
-    
-    <article id="odrzywol" class="town-card" data-region="poland">
-      <div class="town-head">
-        <div>
-          <span class="region-badge badge-poland">Poland</span>
-          <h2>Odrzywół &amp; Łódź</h2>
-          <div class="alt-names">Odrzywół (Polish) · Odrzywol (without diacritics) · Isukin / Wysokin (older settlement names) · Łódź (Polish) · Lodz (without diacritics) · לאָדז (Yiddish)</div>
-          <div class="jurisdiction"><strong>Jurisdiction:</strong> Odrzywół was in Opoczno uyezd, Radom Governorate, Congress Poland/Russian Empire before 1917; it became part of the Second Polish Republic, Kielce voivodeship. Łódź was in Łódź uyezd, Piotrków Governorate before 1917, then Łódź voivodeship in interwar Poland. The population figures below are for Odrzywół only.</div>
-        </div>
-        <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
-      </div>
-
-      
-            <figure class="town-photo">
-              <img src="docs/towns/odrzywol.jpg" alt="Nowy Rynek, Łódź, looking toward Piotrkowska Street." loading="lazy" />
-              <figcaption>Nowy Rynek, Łódź, looking toward Piotrkowska Street.<span class="photo-meta">1896 · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Nowy_Rynek_w_%C5%81odzi_PL_39_607_A-7_21.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-            </figure>
+          
+                <figure class="town-photo">
+                  <img src="docs/towns/grodno.jpg" alt="Pre-WWI panoramic view of Grodno (Hrodna), published in Vilna (Edition D. Visun, c. 1913)." loading="lazy" />
+                  <figcaption>Pre-WWI panoramic view of Grodno (Hrodna), published in Vilna (Edition D. Visun, c. 1913).<span class="photo-meta">c. 1913 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Horadnia,_Haradni%C4%8Danka-Vialikaja_Trajeckaja._%D0%93%D0%BE%D1%80%D0%B0%D0%B4%D0%BD%D1%8F,_%D0%93%D0%B0%D1%80%D0%B0%D0%B4%D0%BD%D1%96%D1%87%D0%B0%D0%BD%D0%BA%D0%B0-%D0%92%D1%8F%D0%BB%D1%96%D0%BA%D0%B0%D1%8F_%D0%A2%D1%80%D0%B0%D0%B5%D1%86%D0%BA%D0%B0%D1%8F_(1913)_(2).jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+                </figure>
+                
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Grodno</td><td>1897</td><td>—</td><td>22,684</td><td>48.3%</td><td><a href="https://collections.yadvashem.org/en/untold-stories/community/14622337" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Grodno</td><td>1931</td><td>—</td><td>21,159</td><td>42.6%</td><td><a href="https://collections.yadvashem.org/en/untold-stories/community/14622337" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Janów Sokólski</td><td>1921</td><td>—</td><td>1,027</td><td>—</td><td><a href="https://cdp.jewishgen.org/eastern-europe/poland/janow-sokolski" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
             
-      
-        <div class="pop-wrap">
-          <div class="sub-label">Population Snapshots</div>
-          <div style="overflow-x:auto;">
-            <table class="pop-table">
-              <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
-              <tbody><tr><td>Odrzywół</td><td>1897</td><td>1,033</td><td>342</td><td>33.1%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_poland/pol1_00041.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Odrzywół</td><td>1921</td><td>1,336</td><td>389</td><td>29.1%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_poland/pol1_00041.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Łódź</td><td>1897</td><td>316,209</td><td>98,671</td><td>31.2%</td><td><a href="https://www.jewishgen.org/yizkor/pinkas_poland/pol1_00003.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Łódź</td><td>1931</td><td>604,629</td><td>202,497</td><td>33.5%</td><td><a href="https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/21/38/53/34/2021385334/2021385334.pdf#page=28" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
-            </table>
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Grodno was a major Litvak center with a long-established kahal and a dense network of synagogues, prayer houses, batei midrash, and yeshivot. Its religious culture was strongly Mitnagdic, shaped by the nearby Volozhin tradition, alongside Hasidic congregations and a growing range of modern, Zionist, socialist, and Hebrew/Yiddish educational organizations. Communal aid and burial institutions served a large population; the city’s Jewish quarter was repeatedly damaged by fires, notably the 1899 conflagration. Janów Sokólski had a smaller local community.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Jewish residents worked in trade, small industry, workshops, crafts, and transport-linked commerce. A 1921 survey cited by JewishGen records 1,273 Jewish-owned industrial enterprises and workshops employing 3,719 people, including 2,341 wage earners. The Russian Pale, economic pressure, fire losses, and the upheavals of the First World War and 1915 expulsions accelerated emigration. Under Polish rule, economic exclusion and boycotts intensified in the 1930s.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Grodno’s Jews lived under the Russian Pale of Settlement and its discriminatory restrictions, including the May Laws. Russian troops staged a pogrom in 1915; in July 1920 Polish troops carried out another. The city passed from Russian to German occupation in 1915, then to Polish rule after the war, and to Soviet control in 1939. German forces occupied it in June 1941, established two ghettos, and deported most Jews to Treblinka and Auschwitz in 1942–1943; the community was destroyed in the Holocaust. Janów Sokólski was in German-occupied Poland during the Holocaust; avoid assuming the Grodno city narrative applies to its distinct local fate.</p>
+            </div>
           </div>
-        </div>
+
+          
+            <div class="notable-box notable-belarus">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Léon Bakst (1866–1924)</strong> — Painter and scenic designer for Sergei Diaghilev&#x27;s Ballets Russes, born in Grodno.</li><li><strong>Meyer Lansky (1902–1983)</strong> — Infamous American organized-crime financier, born in Grodno.</li><li><strong>Nathan Yellin-Mor (1913–1980)</strong> — Zionist underground leader and Israeli politician, born in Grodno.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Grodno" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://encyclopedia.yivo.org/article.aspx/Hrodna" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://collections.yadvashem.org/en/untold-stories/community/14622337" target="_blank" rel="noopener">Yad Vashem — Untold Stories ↗</a></li><li><a href="https://jewishgen.org/yizkor/grodno/gro273.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/poland/janow-sokolski" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li></ul></div>
+        </article>
         
+        <article id="polotsk" class="town-card card-belarus" data-region="belarus">
+          <div class="town-head">
+            <div>
+              <h3>Polotsk (Polatsk)</h3>
+              <div class="alt-names">Belarusian: Полацк (Polack) · Russian: Полоцк (Polotsk) · Polish: Połock · Yiddish: Polotsk</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Vitebsk Governorate, Polotsk uyezd; interwar Soviet Belarus (BSSR), then Vitebsk region</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
 
-      <div class="narrative-grid">
-        <div class="narr-block">
-          <h3>Jewish Community &amp; Institutions</h3>
-          <p>Odrzywół had an independent Jewish community, a rabbi, and its own cemetery. It remained a small religious center, with learned rabbis serving the town and nearby communities. Local records describe a poor communal population; communal dues were remitted for many families in the interwar years. Łódź was a much larger Jewish center with an extensive network of synagogues, schools, mutual-aid organizations, and hospitals.</p>
+          
+                <figure class="town-photo">
+                  <img src="docs/towns/polotsk.jpg" alt="View of Polotsk from across the river." loading="lazy" />
+                  <figcaption>View of Polotsk from across the river.<span class="photo-meta">1912 · Public domain (Wikimedia Commons item metadata) · <a href="https://commons.wikimedia.org/wiki/File:Po%C5%82acak,_D%C5%BAvina._%D0%9F%D0%BE%D0%BB%D0%B0%D1%86%D0%B0%D0%BA,_%D0%94%D0%B7%D1%8C%D0%B2%D1%96%D0%BD%D0%B0_(S._Prokudin-Gorsky,_1912).jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+                </figure>
+                
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Polotsk</td><td>1897</td><td>20,294</td><td>12,481</td><td>61.5%</td><td><a href="https://jewishbelarus.mlyyn.com/reading/babruysk-commerce-banking-and-zionism/" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Polotsk</td><td>1926</td><td>—</td><td>8,186</td><td>32.0%</td><td><a href="https://mannheim.judaicalink.org/rujen/a/polotsk/" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Polotsk</td><td>1939</td><td>—</td><td>6,464</td><td>—</td><td><a href="https://mannheim.judaicalink.org/rujen/a/polotsk/" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Polotsk had a long-established and institutionally rich community. Sources document a Jewish hospital and almshouse from the 1830s; 21 synagogues in 1874; and, in the early 20th century, 24 synagogues, heders, a talmud torah, mikvah, almshouse, poor-relief and women&#x27;s charity societies, burial society and two cemeteries. The city had both Hasidic currents and major rabbinic figures. This is a directly documented communal hospital.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Trade and crafts predominated. By 1913 Jewish residents owned or operated a broad range of shops and services, including pharmacies, bakeries, hotels, bathhouses, textile and clothing stores, printing houses, a steam mill and tobacco factory; Jewish timber and grain merchants were prominent. The Dvina river and regional transport supported commerce. Emigration pressures included imperial restrictions, economic volatility, pogrom violence and WWI displacement.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Polotsk was within the Pale after Russian annexation in 1772 and was subject to imperial restrictions, including the May Laws. A pogrom occurred in October 1905 and authorities dispersed Jewish self-defense. WWI brought Jewish refugees into the city. Soviet rule reorganized communal and religious life.</p>
+            </div>
+          </div>
+
+          
+            <div class="notable-box notable-belarus">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Mary Antin (1881–1949)</strong> — Author of the bestselling 1912 immigrant memoir The Promised Land, born in Polotsk.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Polotsk" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://www.jewishencyclopedia.com/articles/12257-polotsk" target="_blank" rel="noopener">Encyclopaedia Judaica (Encyclopedia.com) ↗</a></li><li><a href="https://www.jewishvirtuallibrary.org/polotsk" target="_blank" rel="noopener">jewishvirtuallibrary.org ↗</a></li><li><a href="https://mannheim.judaicalink.org/rujen/a/polotsk/" target="_blank" rel="noopener">Encyclopedia of Russian Jewry (JudaicaLink) ↗</a></li></ul></div>
+        </article>
+        
+    </section>
+    
+    <section class="country-group" data-region="ukraine">
+      <div class="country-banner banner-ukraine">
+        <div class="country-banner-top">
+          <h2>Ukraine</h2>
+          <span class="country-count">5 towns</span>
         </div>
-        <div class="narr-block">
-          <h3>Economic Life &amp; Emigration</h3>
-          <p>In Odrzywół, Jewish livelihoods centered on small trade, peddling, and crafts, with weekly markets and fairs linking the town to nearby agricultural villages. The local economy weakened in the nineteenth century and remained precarious between the wars; restricted opportunities, economic crisis, and antisemitic pressure encouraged migration. Łódź’s textile industry and urban labor market attracted migrants from smaller towns, while transatlantic emigration was also part of the broader 1890–1924 movement.</p>
-        </div>
-        <div class="narr-block">
-          <h3>Neighbors, Government &amp; Wartime Fate</h3>
-          <p>Before 1917, Odrzywół’s Jews lived under Russian imperial restrictions and the May Laws. The town became part of Poland after the First World War. In November 1935, anti-Jewish violence during a fair left 12 people dead and 20 injured; economic pressure and boycotts formed part of the broader interwar climate. German occupation brought the destruction of the Odrzywół community: records date the liquidation to 20 August 1942. Łódź’s Jews were confined in the Litzmannstadt ghetto, which was liquidated in 1944, with most victims deported to Chełmno and Auschwitz.</p>
-        </div>
+        <p>Central Ukrainian shtetls, Podolia, Poltava, and the Kyiv region</p>
       </div>
+      
+        <article id="terlytsia" class="town-card card-ukraine" data-region="ukraine">
+          <div class="town-head">
+            <div>
+              <h3>Terlytsia &amp; Stepan</h3>
+              <div class="alt-names">Ukrainian: Терлиця (Terlytsia) · Russian: Терлица (Terlitsa) · Yiddish: Terlits (transliteration; no independently verified historic Yiddish spelling located) · Polish-era: Terlica (variant spelling) · Nearby/associated place: Stepan (Stepanovka); not counted as Terlytsia in census figures</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Kyiv Governorate, Lipovets uyezd. Interwar: Ukrainian SSR (Soviet Union), within the Monastyryshche area; since 1991, Ukraine. The brief&#x27;s Stepan/Stepanovka association is geographic and should not be folded into Terlytsia&#x27;s population totals.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
 
-      <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Lodz" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://www.jewishgen.org/Yizkor/Pinkas_poland/pol1_00041.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://www.aapjstudies.org/index.php?id=47" target="_blank" rel="noopener">aapjstudies.org ↗</a></li></ul></div>
-    </article>
+          
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Terlytsia</td><td>1897</td><td>2,304</td><td>1,191</td><td>51.7%</td><td><a href="https://myshtetl.org/vostok/terlitsa.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Terlytsia</td><td>Pre-WWII</td><td>—</td><td>400</td><td>—</td><td><a href="https://myshtetl.org/vostok/terlitsa.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>A Jewish community is documented by the 1847 revision list (145 people); three synagogues were operating in 1913.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>A 1913 regional directory records that Jews owned all 11 shops (one pharmacy-goods shop, six grocery shops, four textile shops) and both timber yards. This points to retail and forest-product commerce rather than an exclusively artisan economy.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Terlytsia lay inside the Pale of Settlement. In July 1941, 119 Jewish refugees from Vinnytsia, Haisyn, and Mohyliv-Podilskyi were shot near the village; eight local Jews were also killed, and the remaining local Jews were deported to Monastyryshche in May 1942 and murdered there.</p>
+            </div>
+          </div>
+
+          
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://myshtetl.org/vostok/terlitsa.html" target="_blank" rel="noopener">MyShtetl — Jewish Communities of Ukraine ↗</a></li><li><a href="https://www.yahadmap.org/en/terlytsia-terlitsa-terlica-terlitza-cherkasy-ukraine/village-1811?media=11853" target="_blank" rel="noopener">Yahad-In Unum Holocaust Map ↗</a></li></ul></div>
+        </article>
+        
+        <article id="chepovichi" class="town-card card-ukraine" data-region="ukraine">
+          <div class="town-head">
+            <div>
+              <h3>Chepovichi (Chopovychi) &amp; Kyiv</h3>
+              <div class="alt-names">Ukrainian: Чоповичі (Chopovychi) · Russian: Чоповичи (Chopovichi) · Yiddish: Chopovitch · Polish: Czopowicze · Also indexed as Chepovichi, Chapovichi, Copovici, Copovyci</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Kyiv Governorate, Radomysl uyezd. Interwar: Ukrainian SSR (Soviet Union); 1939 Soviet census data are reported for the locality. Today: Zhytomyr Oblast, Ukraine.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
+
+          
+                <figure class="town-photo">
+                  <img src="docs/towns/chepovichi.jpg" alt="View of Podil, Kyiv (photochrom print)." loading="lazy" />
+                  <figcaption>View of Podil, Kyiv (photochrom print).<span class="photo-meta">1890–1900 · Public domain (Wikimedia Commons item metadata) · <a href="https://commons.wikimedia.org/wiki/File:View_of_Podol_I,_Kiev,_Russia,_(i.e.,_Ukraine)-LCCN2001697438.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+                </figure>
+                
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Chepovichi</td><td>1897</td><td>6,654</td><td>919</td><td>13.8%</td><td><a href="https://myshtetl.org/zhitomirskaja/chopovichi.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Chepovichi</td><td>1939</td><td>1,506</td><td>673</td><td>44.7%</td><td><a href="https://myshtetl.org/zhitomirskaja/chopovichi.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Kyiv</td><td>1939</td><td>846,724</td><td>224,236</td><td>26.5%</td><td><a href="https://krytyka.com/uploads/files/opinions-basic_historical_narrative_of_the_babi_yar_holocaust_memorial_center.pdf#page=54" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Chepovichi was classed as a village rather than a shtetl, and Jewish births, marriages, and deaths were registered through Malin about 25 km away; the source reports no local state-appointed rabbi. By 1885 two licensed melamdim taught Torah, Talmud, and elementary Jewish instruction, each with about ten pupils in 1891. A recorded old prayer school had 76 male congregants. A synagogue building later became the village church after German occupation, according to a memoir cited by the local history.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>An 1880 county inspection lists Jewish grocery keepers, a shoemaker, flour dealer, leather-goods shop, hardware shop, dairy seller, blacksmith, and tailor. This was a village retail-and-craft economy, with residents using Malin for formal religious registration. The village&#x27;s modest local market base and later Soviet restructuring plausibly contributed to migration, but no Chepovichi-specific migration series was found.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Chepovichi was within the Pale. A 1906 church-digging allegation against local Jews was investigated, and the cited newspaper account says nothing was found. Under Soviet rule the village had a Jewish rural council and Yiddish-language cultural programming and school.</p>
+            </div>
+          </div>
+
+          
+            <div class="notable-box notable-ukraine">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Golda Meir (1898–1978)</strong> — Fourth Prime Minister of Israel, born in Kyiv.</li><li><strong>Vladimir Horowitz (1903–1989)</strong> — Celebrated classical pianist, born in Kyiv.</li><li><strong>Sholem Aleichem (1859–1916)</strong> — Foundational Yiddish author who lived and wrote in Kyiv.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://myshtetl.org/zhitomirskaja/chopovichi.html" target="_blank" rel="noopener">MyShtetl — Jewish Communities of Ukraine ↗</a></li><li><a href="https://easteurotopo.org/gazetteer-pale/?id=578" target="_blank" rel="noopener">easteurotopo.org ↗</a></li><li><a href="https://krytyka.com/uploads/files/opinions-basic_historical_narrative_of_the_babi_yar_holocaust_memorial_center.pdf#page=54" target="_blank" rel="noopener">krytyka.com ↗</a></li></ul></div>
+        </article>
+        
+        <article id="illintsi" class="town-card card-ukraine" data-region="ukraine">
+          <div class="town-head">
+            <div>
+              <h3>Illintsi (Ilintsy / Linitz)</h3>
+              <div class="alt-names">Ukrainian: Іллінці (Illintsi) · Russian: Ильинцы (Il&#x27;intsy) · Yiddish: Linitz / Linets · Polish: Ilińce / Ilince</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Kyiv Governorate, Lipovets uyezd. Interwar: Ukrainian SSR (Soviet Union); today: Vinnytsia Oblast, Ukraine.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
+
+          
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Illintsi / Ilintsy</td><td>1897</td><td>10,039</td><td>4,993</td><td>49.7%</td><td><a href="https://ru.wikisource.org/wiki/%D0%95%D0%AD%D0%91%D0%95/%D0%9B%D0%B8%D0%BF%D0%BE%D0%B2%D0%B5%D1%86" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Illintsi / Ilintsy</td><td>1926</td><td>—</td><td>5,407</td><td>46.8%</td><td><a href="https://ketab3.wordpress.com/wp-content/uploads/2014/11/encyclopaedia-judaica-v-09-her-int.pdf#page=724" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Illintsi / Ilintsy</td><td>1939</td><td>3,484</td><td>2,217</td><td>63.6%</td><td><a href="https://collections.yadvashem.org/en/untold-stories/community/14621934" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Before World War I, six synagogues and a private boys&#x27; school were documented. In the 1920s–30s, a Yiddish school operated first in a former synagogue, and Illintsi had a Jewish rural council. JewishGen&#x27;s KehilaLinks history notes traditional cheders alongside the six synagogues. The checked sources do not identify a local Jewish hospital or named burial-aid society.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Jewish merchants owned nearly all shops before World War I; the local history lists 36 textile shops, 19 groceries, and 11 leather-goods shops. Artisans were prominent. Under Soviet policy, commerce workers were pushed toward other occupations; some found work at the sugar factory or in the Produkt Arbet Jewish collective farm.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>The town lay in the Pale. Two pogroms by Denikin&#x27;s forces were recorded in 1919; in October 1920 Budyonnyi&#x27;s Red Cavalry looted 40 Jewish homes. Sovietization then brought a Yiddish school and Jewish rural council but also pressure away from private commerce. German forces occupied Illintsi on 23 July 1941. Holocaust records document a ghetto, shootings beginning in 1941, and mass murder through 1942–43; Soviet forces liberated the town on 8 January 1944.</p>
+            </div>
+          </div>
+
+          
+            <div class="notable-box notable-ukraine">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Rabbi Gedalyahu Aharon Rabinowitz (1815–1878)</strong> — Prominent Hasidic rebbe of the Linitz (Illintsi) dynasty.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://collections.yadvashem.org/en/untold-stories/community/14621934" target="_blank" rel="noopener">Yad Vashem — Untold Stories ↗</a></li><li><a href="https://kehilalinks.jewishgen.org/Illintsi/index.html" target="_blank" rel="noopener">JewishGen — KehilaLinks ↗</a></li><li><a href="https://ru.wikisource.org/wiki/%D0%95%D0%AD%D0%91%D0%95/%D0%9B%D0%B8%D0%BF%D0%BE%D0%B2%D0%B5%D1%86" target="_blank" rel="noopener">Brockhaus &amp; Efron Jewish Encyclopedia (Wikisource) ↗</a></li><li><a href="https://ketab3.wordpress.com/wp-content/uploads/2014/11/encyclopaedia-judaica-v-09-her-int.pdf#page=724" target="_blank" rel="noopener">ketab3.wordpress.com ↗</a></li></ul></div>
+        </article>
+        
+        <article id="kobelyaki" class="town-card card-ukraine" data-region="ukraine">
+          <div class="town-head">
+            <div>
+              <h3>Kobelyaki (Kobeliaky)</h3>
+              <div class="alt-names">Ukrainian: Кобеляки (Kobeliaky) · Russian: Кобеляки (Kobelyaki) · Yiddish: Kobiliak / Kobeiaki · Polish: Kobielaki · Other variants: Kobeliaki, Kobeljaky</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Poltava Governorate, Kobelyaki uyezd (the town was the uyezd seat). Interwar: Ukrainian SSR (Soviet Union); today: Poltava Oblast, Ukraine.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
+
+          
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Kobelyaki</td><td>1897</td><td>10,487</td><td>2,115</td><td>20.2%</td><td><a href="https://uacademic.info/download/file/0407U005031/diss.doc#page=170" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Kobelyaki</td><td>1926</td><td>—</td><td>1,400</td><td>—</td><td><a href="https://cdp.jewishgen.org/eastern-europe/ukraine/kobelyaki" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Kobelyaki</td><td>Eve of WWII</td><td>—</td><td>360</td><td>4.0%</td><td><a href="https://www.yahadmap.org/en/kobeliaky-kobeliaki-kobelyaki-kobielaki-poltava-ukraine/village-1191" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>The Jewish community dates to the early 19th century. A synagogue and two Jewish schools are documented. The Jewish cemetery was established in the 19th century, and a Hasidic burial is recorded as late as 1959.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Commerce and craft work were central: Jewish residents maintained many of the town&#x27;s shops, and shoemaking is specifically described as widespread. The Vorskla River and regional market connections supported trade. In 1930, 35 Jewish families entered the Khleb i Trud (&#x27;Bread and Labor&#x27;) collective farm, reflecting Soviet-era displacement from commerce into agricultural collectivization.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Inside the Pale, Kobelyaki experienced pogroms in 1905 and in 1918–22; Regional records document Denikin, Petliura, and Makhnovist violence. Soviet rule brought collectivization and a sharply smaller Jewish share by the eve of war. German forces occupied the town on 15 September 1941. An open ghetto was established; more than 100 Jews were shot in late January 1942, and about 25 Jewish children and elderly residents were killed by lethal injection in March 1942,.</p>
+            </div>
+          </div>
+
+          
+            <div class="notable-box notable-ukraine">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Osip Rabinovich (1817–1869)</strong> — Writer and founder of Rassvet, the first Russian-Jewish periodical, born in Kobelyaki.</li><li><strong>Shoshana Sherira (1917–2003)</strong> — Hebrew novelist, journalist, and literary critic, born in Kobelyaki.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.yahadmap.org/en/kobeliaky-kobeliaki-kobelyaki-kobielaki-poltava-ukraine/village-1191" target="_blank" rel="noopener">Yahad-In Unum Holocaust Map ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/ukraine/kobelyaki" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://jewishgen.org/Communities/jgcd.php?dist1900=Kobelyaki&amp;get=y&amp;prov1900=Poltava" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
+        </article>
+        
+        <article id="sharovka" class="town-card card-ukraine" data-region="ukraine">
+          <div class="town-head">
+            <div>
+              <h3>Sharovka (Sharivka)</h3>
+              <div class="alt-names">Ukrainian: Шарівка (Sharivka) · Russian: Шаровка (Sharovka) · Historic Polish/Podolian form: Szarówka (variant) · Yiddish: no independently verified historic spelling located; the Russian form Sharovka is used in the cited historic captions</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Russian Empire: Podolia Governorate, Proskurov uyezd. Interwar: Ukrainian SSR (Soviet Union); today: Khmelnytskyi Oblast, Ukraine.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
+
+          
+                <figure class="town-photo">
+                  <img src="docs/towns/sharovka.jpg" alt="Wooden synagogue in Sharovka/Sharivka, Podolia Governorate; photograph from Solomon Yudovin&#x27;s An-sky expedition." loading="lazy" />
+                  <figcaption>Wooden synagogue in Sharovka/Sharivka, Podolia Governorate; photograph from Solomon Yudovin&#x27;s An-sky expedition.<span class="photo-meta">1912–1914 · Public domain; Wikimedia Commons marks it public domain in its country of origin and countries using life-plus-70-or-shorter terms. · <a href="https://commons.wikimedia.org/wiki/File:Sharivka,_Synagogue_(01).jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+                </figure>
+                
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Sharovka / Sharivka</td><td>1897</td><td>—</td><td>753</td><td>36.0%</td><td><a href="https://thesynagogueproject.com/synagogues/sharivka-synagogue-ukraine" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Sharovka / Sharivka</td><td>1926</td><td>—</td><td>647</td><td>26.0%</td><td><a href="https://thesynagogueproject.com/synagogues/sharivka-synagogue-ukraine" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>The record is unusually visual: Solomon Yudovin photographed a wooden synagogue during the 1912–14 An-sky expedition. A Jewish school, cemetery, and Jewish kolkhoz are documented for the prewar/interwar community. The surviving sources do not supply names of rabbis, burial-aid leadership, or a hospital, and do not establish the community&#x27;s precise religious alignment.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Sharovka was a small Podolian market settlement with a weekly market and periodic fairs, where Jewish livelihoods centered on local commerce, trade, and crafts. A Jewish collective farm (kolkhoz) operated in the interwar period.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Sharovka lay within the Pale. A synagogue, school, and cemetery persisted into the interwar era, and the 1926 census recorded 647 Jews. German occupation began 8 July 1941; Witness accounts place the killing of about 300 Jews on 4 November 1942.</p>
+            </div>
+          </div>
+
+          
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://thesynagogueproject.com/synagogues/sharivka-synagogue-ukraine" target="_blank" rel="noopener">The Synagogue Project ↗</a></li><li><a href="https://catalog.ethnomuseum.ru/entity/OBJECT/289350" target="_blank" rel="noopener">catalog.ethnomuseum.ru ↗</a></li><li><a href="https://www.jewishgen.org/ukraine/GEO_town.asp?id=290" target="_blank" rel="noopener">JewishGen ↗</a></li><li><a href="https://jewua.org/shtetls-of-podolskaya-gubernia/" target="_blank" rel="noopener">jewua.org ↗</a></li></ul></div>
+        </article>
+        
+    </section>
+    
+    <section class="country-group" data-region="lithuania">
+      <div class="country-banner banner-lithuania">
+        <div class="country-banner-top">
+          <h2>Lithuania</h2>
+          <span class="country-count">3 towns</span>
+        </div>
+        <p>The Litvak heartland — oldest documented Spitalnick strongholds in Europe</p>
+      </div>
+      
+        <article id="vilna" class="town-card card-lithuania" data-region="lithuania">
+          <div class="town-head">
+            <div>
+              <h3>Vilna (Vilnius)</h3>
+              <div class="alt-names">Vilna (Yiddish, Russian) · Vilnius (Lithuanian) · Wilno (Polish) · Vilne (Yiddish transliteration) · Вильна (Russian)</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Vilna was in Vilna Governorate, Vilna uyezd, Russian Empire before 1917. From 1922 until September 1939 it was part of Poland as Wilno, in Wilno voivodeship; it was transferred to Lithuania in October 1939. It is now Vilnius, Lithuania.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
+
+          
+                <figure class="town-photo">
+                  <img src="docs/towns/vilna.jpg" alt="The Great Synagogue of Vilna and surrounding street life in the Jewish quarter (1934, before its destruction in World War II)." loading="lazy" />
+                  <figcaption>The Great Synagogue of Vilna and surrounding street life in the Jewish quarter (1934, before its destruction in World War II).<span class="photo-meta">1934 · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Grande_syna_Vilna.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+                </figure>
+                
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Vilna</td><td>1897</td><td>154,532</td><td>63,841</td><td>41.3%</td><td><a href="https://www.jewishgen.org/yizkor/Pinkas_poland/pol8_00030.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Wilno</td><td>1931</td><td>195,071</td><td>55,006</td><td>28.2%</td><td><a href="https://www.jewishgen.org/yizkor/Pinkas_poland/pol8_00030.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Vilna was a major center of Jewish learning, communal life, and culture, often called the Jerusalem of Lithuania. Its Great Synagogue and surrounding synagogue courtyard (shulhoyf) formed a complex with multiple prayer rooms, communal facilities, and later a major library. Mitnagdic learning associated with the Vilna Gaon coexisted with Hasidic congregations, traditional schools, charitable and burial societies, and, in the modern era, Hebrew and Yiddish schools, cultural associations, and political movements. The city had a broad network of communal welfare and medical institutions.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Jewish residents worked across trade, finance, crafts, printing, publishing, and professional services. Vilna’s railway connections and status as a regional administrative and cultural hub supported commerce and a large labor market. Emigration rose amid Russian-era restrictions and antisemitism, economic competition, and the war and occupation disruptions of 1915–1920; the city’s political status and market connections changed again under interwar Polish rule.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Vilna’s Jews lived under the Russian Pale of Settlement and restrictive laws, including the May Laws. The First World War brought occupation, flight, and economic disruption. After competing administrations in 1918–1920, the city came under Polish rule, then Soviet control in September 1939, and Lithuanian administration in October. German occupation began in June 1941; the two ghettos were liquidated in 1943, while mass shootings at Ponary and later murders killed most of Vilna’s Jews by 1944.</p>
+            </div>
+          </div>
+
+          
+            <div class="notable-box notable-lithuania">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>The Vilna Gaon (1720–1797)</strong> — Rabbi Elijah ben Solomon Zalman, foremost Talmudic scholar of the Mitnagdic tradition.</li><li><strong>Jascha Heifetz (1901–1987)</strong> — Legendary virtuoso violinist, born in Vilna.</li><li><strong>Avrom Sutzkever (1913–2010)</strong> — Acclaimed Yiddish poet and survivor of the Vilna Ghetto.</li><li><strong>Max Weinreich (1894–1969)</strong> — Linguist and co-founder of YIVO in Vilna.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Vilna" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://www.jewishgen.org/yizkor/Pinkas_poland/pol8_00030.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://www.jewishgen.org/databases/lithuania/lithcensus1897.htm" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
+        </article>
+        
+        <article id="kovno" class="town-card card-lithuania" data-region="lithuania">
+          <div class="town-head">
+            <div>
+              <h3>Kovno (Kaunas)</h3>
+              <div class="alt-names">Kovno / Kovna (Russian, Yiddish) · Kaunas (Lithuanian) · Kowno (Polish) · Ковно (Russian) · קאָוונע (Yiddish)</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Kovno was in Kovno Governorate, Kovno uyezd, Russian Empire before 1917. It was the provisional capital and then capital of independent Lithuania during the interwar period (1919–1940).</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
+
+          
+                <figure class="town-photo">
+                  <img src="docs/towns/kovno.jpg" alt="The Makabi Kaunas football team." loading="lazy" />
+                  <figcaption>The Makabi Kaunas football team.<span class="photo-meta">c. 1925 · Public domain (Wikimedia Commons item metadata) · <a href="https://commons.wikimedia.org/wiki/File:Makabi_Kaunas_1925.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+                </figure>
+                
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Kovno</td><td>1897</td><td>70,920</td><td>25,448</td><td>35.9%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_lita/lit_00512.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Kaunas</td><td>1923</td><td>92,446</td><td>25,044</td><td>27.1%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_lita/lit_00512.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Kovno’s Jewish community expanded into a major center of Lithuanian Jewish religious and civic life. The Kovno and Slobodka communities supported synagogues and batei midrash, traditional schools and yeshivot, charitable institutions, and a Jewish hospital; Rabbi Yitsḥak Elḥanan Spektor was a leading communal authority. Slobodka became internationally known for its Musar yeshiva. Alongside traditional learning, Kovno developed Jewish schools, newspapers, cultural bodies, and political organizations. The hospital and communal relief institutions are especially relevant context for a surname such as Shpitalnik, but do not by themselves establish a specific family connection.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Kovno Jews were prominent in commerce, crafts, manufacturing, and professional work. The city’s position on the Niemen and its road and rail links supported regional trade; Jewish merchants and artisans served both the city and surrounding towns. Emigration and relocation reflected Russian restrictions, population growth, economic competition, and the dislocation of the First World War; in 1915 Russian military authorities expelled almost all Jews from the city on accusations of disloyalty.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Under the Russian Empire, Kovno’s Jews were subject to Pale restrictions and the May Laws. In 1915 Russian authorities forcibly expelled almost the entire Jewish population eastward. Independent Lithuania brought a different legal and political setting, though Jewish autonomy and institutions faced changing state policies. German forces occupied Kaunas in June 1941; the ghetto was established in Slobodka, and the community was largely murdered in mass executions and deportations, with the ghetto liquidated in 1944.</p>
+            </div>
+          </div>
+
+          
+            <div class="notable-box notable-lithuania">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Emmanuel Levinas (1906–1995)</strong> — Influential twentieth-century French philosopher, born in Kovno.</li><li><strong>Emma Goldman (1869–1940)</strong> — Political writer, lecturer, and activist, born in Kovno.</li><li><strong>Rabbi Yitzchak Elchanan Spektor (1817–1896)</strong> — Chief Rabbi of Kovno and leading halakhic authority.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Kovno" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://www.jewishgen.org/Yizkor/Pinkas_lita/lit_00512.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://www.jewishgen.org/databases/lithuania/lithcensus1897.htm" target="_blank" rel="noopener">JewishGen ↗</a></li><li><a href="https://kehilalinks.jewishgen.org/kovno/kovno.html/kovno/kovno.html" target="_blank" rel="noopener">JewishGen — KehilaLinks ↗</a></li><li><a href="https://jewishgen.org/yizkor/Pinkas_Lita/lit_00019.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li></ul></div>
+        </article>
+        
+        <article id="sirvintos" class="town-card card-lithuania" data-region="lithuania">
+          <div class="town-head">
+            <div>
+              <h3>Širvintos &amp; Bagaslaviškis (Shirvint)</h3>
+              <div class="alt-names">Širvintos (Lithuanian) · Shirvinty (Russian) · Szyrwinty (Polish) · Shirvint (Yiddish) · Bagaslaviškis / Bogusławiszki (Lithuanian / Polish)</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Širvintos was in Vilna Governorate, Vilkomir (Ukmergė) uyezd, Russian Empire before 1917. In the interwar period it was within the Republic of Lithuania, in Ukmergė apskritis. Bagaslaviškis was a nearby locality in the same broader district. The profile does not combine the two localities’ populations.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
+
+          
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Širvintos</td><td>1900</td><td>—</td><td>1,413</td><td>—</td><td><a href="https://cdp.jewishgen.org/eastern-europe/lithuania/sirvintos" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Širvintos</td><td>1939</td><td>—</td><td>700</td><td>—</td><td><a href="https://www.vilna.co.il/wp-content/uploads/2020/08/%D7%92%D7%99%D7%98%D7%90%D7%95%D7%AA-%D7%91%D7%9C%D7%99%D7%98%D7%90.pdf" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Širvintos (Shirvint) had a substantial Jewish community with its own religious and communal life; accessible local accounts document a ḥevrah Leḥem la-Aniyim (Bread for the Poor) and a kosher-meal society serving Jewish soldiers, founded in 1881. Jewish vital records survive in the Lithuanian State Historical Archives and are indexed by JewishGen.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>The town’s Jews participated in local trade, crafts, and services within a largely rural market hinterland. The local economy was vulnerable to the limited scale of the town and changing transport and political networks. The 1915 Russian military exile, postwar border separation from Vilna, competition from Lithuanian merchants, and reduced access to traditional markets contributed to business decline and emigration to South Africa, the United States, and Palestine.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Before 1917, Jews lived under the Russian Pale and associated restrictions. In summer 1915, Russian authorities ordered Shirvint’s Jews into exile far inside Russia. Interwar Lithuania brought a new national administration; local Jewish economic and cultural life persisted amid language and market shifts. In 1941, the Jewish community was confined and murdered by German occupiers and local collaborators; the source consulted places the mass killing in August–September 1941. No separate Holocaust account for Bagaslaviškis is asserted here.</p>
+            </div>
+          </div>
+
+          
+            <div class="notable-box notable-lithuania">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Rabbi Israel Isidor Mattuck (1883–1954)</strong> — Key architect of Liberal Judaism in the United Kingdom, born in Širvintos.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.jewishgen.org/Yizkor/lithuania5/Lit5_166.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://cdp.jewishgen.org/eastern-europe/lithuania/sirvintos" target="_blank" rel="noopener">JewishGen — Communities Database ↗</a></li><li><a href="https://www.jewishgen.org/databases/lithuania/lithcensus1897.htm" target="_blank" rel="noopener">JewishGen ↗</a></li><li><a href="https://www.jewishgen.org/databases/FHLC/VilnaMicrofilmsIndex.htm" target="_blank" rel="noopener">JewishGen ↗</a></li></ul></div>
+        </article>
+        
+    </section>
+    
+    <section class="country-group" data-region="moldova">
+      <div class="country-banner banner-moldova">
+        <div class="country-banner-top">
+          <h2>Moldova (Bessarabia) &amp; Dniester Borderland</h2>
+          <span class="country-count">1 town</span>
+        </div>
+        <p>Dniester River trading towns linking Bessarabia and Podolia</p>
+      </div>
+      
+        <article id="bessarabia" class="town-card card-moldova" data-region="moldova">
+          <div class="town-head">
+            <div>
+              <h3>Ataki (Otaci), Mohyliv-Podilskyi (Mogilev-Podolsky), and Soroca (Soroki)</h3>
+              <div class="alt-names">Ataki/Otaci: Russian Атаки (Ataki); Romanian Atachi-Târg; Yiddish Otik · Mohyliv-Podilskyi: Ukrainian Могилів-Подільський; Russian Могилёв-Подольский; Polish Mohylów Podolski; Romanian Moghilău/Movilău; Yiddish Mohilev · Soroca: Romanian Soroca; Russian Soroki; Hebrew-source forms Soroka, Sraka, Soroke</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Ataki and Soroca: Russian Empire, Bessarabia Governorate, Soroca uyezd through 1917; Romanian Bessarabia/Soroca județ from 1918 to 1940, then Soviet rule. Mohyliv-Podilskyi: Russian Empire, Podolia Governorate, Mohyliv uyezd; Ukrainian SSR in the interwar period. In 1941–44 Mohyliv-Podilskyi became part of Romanian-occupied Transnistria.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
+
+          
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Ataki / Otaci</td><td>1897</td><td>6,976</td><td>4,690</td><td>67.2%</td><td><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ataki" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Ataki / Otaci</td><td>1930</td><td>3,503</td><td>2,781</td><td>79.4%</td><td><a href="https://cdp.jewishgen.org/eastern-europe/moldova-inc-transnistria-region/otaci" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mohyliv-Podilskyi</td><td>1897</td><td>22,315</td><td>12,344</td><td>55.3%</td><td><a href="https://myshtetl.org/vinnitskaja/mogilev_en.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Mohyliv-Podilskyi</td><td>1926</td><td>—</td><td>9,622</td><td>41.8%</td><td><a href="https://kehilalinks.jewishgen.org/Mohyliv_Podilskyy/history.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Soroca / Soroki</td><td>1897</td><td>—</td><td>8,783</td><td>52.7%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_Romania/rom2_00372.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Soroca / Soroki</td><td>1930</td><td>—</td><td>5,452</td><td>36.3%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_Romania/rom2_00372.html" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Ataki was a major Jewish market community, with a synagogue and three prayer houses documented in the 19th-century sources; by the 1930s it had a Tarbut school and kindergarten. Soroca had a synagogue completed in 1775, several prayer houses, a burial society, rabbinic court, and communal hospital and relief institutions (including aid for the sick and poor) by the 1930s. Mohyliv-Podilskyi had 16 synagogues and prayer houses by 1867 and a Jewish state school in 1851–74; the city also supported Hebrew printing activity in the early 19th century.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>Ataki&#x27;s Dniester crossing opposite Mohyliv-Podilskyi and regular market made it a trading point linking Bessarabia and Ukraine; its trade was disrupted when the railway opened in 1893,. Soroca&#x27;s Jews worked in trade, crafts, agriculture and processing; sources mention honey, wax, tar, leather, fuel, livestock, and a distillery. Mohyliv-Podilskyi was a Dniester river port exporting farm products; a railway was built in 1881, and sources list Jewish-owned shops and tobacco production. May Laws-era emigration and economic insecurity affected migration from the wider region.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Ataki and Soroca were within the Pale under the Russian Empire, then under Romanian administration after 1918; Soroca&#x27;s 1920s–30s Jewish representatives faced anti-Semitic attacks and obstruction in municipal politics. Mohyliv-Podilskyi suffered pogroms in 1905 and a three-day pogrom in 1918 during the Civil War; fighting also affected the town in 1917–20. In 1941 Romanian forces took Bessarabia and German/Romanian forces occupied Mohyliv-Podilskyi. Ataki lay on deportation routes to Transnistria, where many Jews were murdered; Mohyliv became a transit ghetto and deportation center, with thousands deported to camps. Soroca Jews were killed or deported in 1941.</p>
+            </div>
+          </div>
+
+          
+            <div class="notable-box notable-moldova">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Sofía Ímber (1924–2014)</strong> — Soroca-born journalist and founder of the Contemporary Art Museum of Caracas.</li><li><strong>Samson Flexor (1907–1971)</strong> — Soroca-born painter and pioneer of abstract art in Brazil.</li><li><strong>Kira Muratova (1934–2018)</strong> — Acclaimed film director born in Soroca.</li><li><strong>Chaim Tauber (1901–1972)</strong> — Mohyliv-Podilskyi-born Yiddish theater actor and lyricist.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ataki" target="_blank" rel="noopener">Encyclopaedia Judaica (Encyclopedia.com) ↗</a></li><li><a href="https://www.jewishgen.org/Yizkor/Pinkas_Romania/rom2_00372.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://myshtetl.org/vinnitskaja/mogilev_en.html" target="_blank" rel="noopener">MyShtetl — Jewish Communities of Ukraine ↗</a></li><li><a href="https://kehilalinks.jewishgen.org/Mohyliv_Podilskyy/history.html" target="_blank" rel="noopener">JewishGen — KehilaLinks ↗</a></li></ul></div>
+        </article>
+        
+    </section>
+    
+    <section class="country-group" data-region="poland">
+      <div class="country-banner banner-poland">
+        <div class="country-banner-top">
+          <h2>Poland</h2>
+          <span class="country-count">1 town</span>
+        </div>
+        <p>Central Polish shtetl life and industrial Łódź</p>
+      </div>
+      
+        <article id="odrzywol" class="town-card card-poland" data-region="poland">
+          <div class="town-head">
+            <div>
+              <h3>Odrzywół &amp; Łódź</h3>
+              <div class="alt-names">Odrzywół (Polish) · Odrzywol (without diacritics) · Isukin / Wysokin (older settlement names) · Łódź (Polish) · Lodz (without diacritics) · לאָדז (Yiddish)</div>
+              <div class="jurisdiction"><strong>Jurisdiction:</strong> Odrzywół was in Opoczno uyezd, Radom Governorate, Congress Poland/Russian Empire before 1917; it became part of the Second Polish Republic, Kielce voivodeship. Łódź was in Łódź uyezd, Piotrków Governorate before 1917, then Łódź voivodeship in interwar Poland. The population figures below are for Odrzywół only.</div>
+            </div>
+            <a class="map-back-btn" href="index.html#atlas">View on interactive map →</a>
+          </div>
+
+          
+                <figure class="town-photo">
+                  <img src="docs/towns/odrzywol.jpg" alt="Nowy Rynek, Łódź, looking toward Piotrkowska Street." loading="lazy" />
+                  <figcaption>Nowy Rynek, Łódź, looking toward Piotrkowska Street.<span class="photo-meta">1896 · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Nowy_Rynek_w_%C5%81odzi_PL_39_607_A-7_21.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+                </figure>
+                
+          
+            <div class="pop-wrap">
+              <div class="sub-label">Population Snapshots</div>
+              <div style="overflow-x:auto;">
+                <table class="pop-table">
+                  <thead><tr><th>Locality</th><th>Year</th><th>Total</th><th>Jewish</th><th>Share</th><th>Citation</th></tr></thead>
+                  <tbody><tr><td>Odrzywół</td><td>1897</td><td>1,033</td><td>342</td><td>33.1%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_poland/pol1_00041.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Odrzywół</td><td>1921</td><td>1,336</td><td>389</td><td>29.1%</td><td><a href="https://www.jewishgen.org/Yizkor/Pinkas_poland/pol1_00041.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Łódź</td><td>1897</td><td>316,209</td><td>98,671</td><td>31.2%</td><td><a href="https://www.jewishgen.org/yizkor/pinkas_poland/pol1_00003.html" target="_blank" rel="noopener">Source ↗</a></td></tr><tr><td>Łódź</td><td>1931</td><td>604,629</td><td>202,497</td><td>33.5%</td><td><a href="https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/21/38/53/34/2021385334/2021385334.pdf#page=28" target="_blank" rel="noopener">Source ↗</a></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            
+
+          <div class="narrative-grid">
+            <div class="narr-block">
+              <h4>Jewish Community &amp; Institutions</h4>
+              <p>Odrzywół had an independent Jewish community, a rabbi, and its own cemetery. It remained a small religious center, with learned rabbis serving the town and nearby communities. Local records describe a poor communal population; communal dues were remitted for many families in the interwar years. Łódź was a much larger Jewish center with an extensive network of synagogues, schools, mutual-aid organizations, and hospitals.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Economic Life &amp; Emigration</h4>
+              <p>In Odrzywół, Jewish livelihoods centered on small trade, peddling, and crafts, with weekly markets and fairs linking the town to nearby agricultural villages. The local economy weakened in the nineteenth century and remained precarious between the wars; restricted opportunities, economic crisis, and antisemitic pressure encouraged migration. Łódź’s textile industry and urban labor market attracted migrants from smaller towns, while transatlantic emigration was also part of the broader 1890–1924 movement.</p>
+            </div>
+            <div class="narr-block">
+              <h4>Neighbors, Government &amp; Wartime Fate</h4>
+              <p>Before 1917, Odrzywół’s Jews lived under Russian imperial restrictions and the May Laws. The town became part of Poland after the First World War. In November 1935, anti-Jewish violence during a fair left 12 people dead and 20 injured; economic pressure and boycotts formed part of the broader interwar climate. German occupation brought the destruction of the Odrzywół community: records date the liquidation to 20 August 1942. Łódź’s Jews were confined in the Litzmannstadt ghetto, which was liquidated in 1944, with most victims deported to Chełmno and Auschwitz.</p>
+            </div>
+          </div>
+
+          
+            <div class="notable-box notable-poland">
+              <div class="sub-label">Notable Jewish Figures &amp; Roots</div>
+              <ul class="notable-list"><li><strong>Arthur Rubinstein (1887–1982)</strong> — World-renowned concert pianist, born in Łódź.</li><li><strong>Arthur Szyk (1894–1951)</strong> — Master illustrator and political artist, born in Łódź.</li><li><strong>Julian Tuwim (1894–1953)</strong> — Major Polish poet, born in Łódź.</li><li><strong>Izrael Poznański (1833–1900)</strong> — Textile industrialist and philanthropist in Łódź.</li></ul>
+            </div>
+            
+          <div class="reading-wrap"><div class="sub-label">Further Reading</div><ul class="reading-list"><li><a href="https://encyclopedia.yivo.org/article.aspx/Lodz" target="_blank" rel="noopener">YIVO Encyclopedia of Jews in Eastern Europe ↗</a></li><li><a href="https://www.jewishgen.org/Yizkor/Pinkas_poland/pol1_00041.html" target="_blank" rel="noopener">JewishGen — Yizkor Book / Pinkas HaKehilot ↗</a></li><li><a href="https://www.aapjstudies.org/index.php?id=47" target="_blank" rel="noopener">aapjstudies.org ↗</a></li></ul></div>
+        </article>
+        
+    </section>
     
     </div>
   </main>
@@ -976,13 +1139,13 @@
 
   <script>
     const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.town-card');
+    const groups = document.querySelectorAll('.country-group');
     const chips = document.querySelectorAll('.jump-chip');
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         const f = btn.dataset.filter;
         buttons.forEach(b => b.classList.toggle('active', b === btn));
-        cards.forEach(c => c.style.display = (f === 'all' || c.dataset.region === f) ? '' : 'none');
+        groups.forEach(g => g.style.display = (f === 'all' || g.dataset.region === f) ? '' : 'none');
         chips.forEach(ch => ch.style.display = (f === 'all' || ch.dataset.region === f) ? '' : 'none');
       });
     });
