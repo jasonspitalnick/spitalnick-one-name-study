@@ -116,8 +116,9 @@
     }
     .logo:hover { color: #ccfbf1; text-decoration: none; }
     .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: #5eead4; }
-    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; font-size: 0.85rem; }
-    .nav-right a { color: #ccfbf1; font-weight: 500; }
+    .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; font-size: 0.85rem; }
+    .nav-right a { color: #ccfbf1; font-weight: 500; display: inline-flex; align-items: center; }
+    .nav-right a:not(:last-child)::after { content: "·"; margin: 0 9px; color: rgba(204, 251, 241, 0.42); font-weight: 400; display: inline-block; text-decoration: none; pointer-events: none; }
     .nav-right a:hover { color: #ffffff; text-decoration: none; }
     .hero-search-wrap {
       margin: 22px 0 28px;
@@ -489,6 +490,9 @@
       color: var(--muted);
     }
     .tree-note strong { color: var(--ink); }
+    .family-jump { padding: .35rem .8rem; border: 1px solid #94a3b8; border-radius: 1rem; background: white; color: #334155; font: inherit; font-size: .86rem; cursor: pointer; }
+    .family-jump:hover, .family-jump:focus-visible { border-color: #4338ca; color: #4338ca; }
+    .tree-node:focus-visible rect { stroke: #111827; stroke-width: 3; }
     .tree-legend {
       display: flex;
       gap: 18px;
@@ -630,11 +634,16 @@
 
       <div id="tree-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
 
+      <div id="tree-evidence" hidden style="margin:0 0 1rem">
+        <p id="tree-evidence-note"></p>
+        <nav id="tree-sections" aria-label="Jump to a family within this diagram" style="display:flex;flex-wrap:wrap;gap:.5rem"></nav>
+      </div>
       <div class="tree-shell">
         <div class="tree-legend">
           <span><strong style="display:inline-block;width:14px;height:10px;background:#ccfbf1;border:1.5px solid #0d9488;border-radius:3px;vertical-align:middle;margin-right:4px;"></strong> Shaded solid box = Emigrated</span>
           <span><strong style="display:inline-block;width:14px;height:10px;background:repeating-linear-gradient(-45deg,#fff,#fff 2px,#e2e8f0 2px,#e2e8f0 4px);border:1.5px dashed #64748b;border-radius:3px;vertical-align:middle;margin-right:4px;"></strong> Light hatched box = Stayed in Europe / USSR</span>
           <span><strong style="display:inline-block;width:14px;height:10px;background:#f8fafc;border:1.3px dashed #94a3b8;border-radius:6px;vertical-align:middle;margin-right:4px;"></strong> Dashed gray pill = Living (anonymized by country)</span>
+          <span id="tree-evidence-key" hidden>Plain box = person in a record · Dashed line = probable link · ≈ = probably the same person</span>
           <span id="tree-meta-label">Each color is a separate branch</span>
         </div>
         <div id="tree-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;">
@@ -769,11 +778,10 @@
 </ul>
 <h3>Kovno (Kaunas) (Lithuania) — Spitalnick, Spitalneck, Spitalnik</h3><ul>
 <li><strong>Joseph Spitalnick (b. 1877) & Rose Katz</strong> (Bronx & Manhattan) — Born March 15, 1877 in Kovno; arrived 1904 on the S.S. New York. Children include Harry (1909–1993; daughters Ann Kaminer and Carol Manzo), Irving/Isidor, Louis, Jack, and Frances Cohen.</li>
-<li><strong>Harry Spitalneck (b. 1892) & Dora Crystal</strong> (Brooklyn & Bronx) — Son of Shepsen & Hanna Cohen; son Morris Samuel Spitalnick (1917–2011) married Ruth Strumwasser.</li>
 <li><strong>Kovno Interwar & Holocaust Families</strong> (Kaunas, Lithuania) — 42 European records under Shpitalnik and Spitalnikas in Lithuanian civil and wartime archives.</li>
 </ul>
 <h3>Širvintos & Bagaslaviškis (Lithuania) — Spitalnik, Shpitalnik, Spitalnick</h3><ul>
-<li><strong>Solomon Spitalnik (b. 1889) & Anna Freed</strong> (Brooklyn & Rochester, NY) — Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric. Daughter Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY); granddaughter Joellen Albert-Smithe Goldman (c. 1950–2019, Penfield, NY).</li>
+<li><strong>Solomon Spitalnik (b. 1889) & Anna Freed</strong> (Brooklyn & Rochester, NY) — The 1907 Cedric manifest names father Israel. Probably the Zelman listed with Isroel and Leia in the Bagaslaviškis family register. Daughter Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY); granddaughter Joellen Albert-Smithe Goldman (c. 1950–2019, Penfield, NY).</li>
 <li><strong>Molly (Malke) Kotliar / Cuttler & Louis Spitalnik</strong> (Širvintos › Yonkers, NY) — Daughter of Jankel Kotliar of Širvintos (Schirwinty, Vilna Gub.); arrived June 20, 1909 on the S.S. Caledonia with her young son to join husband L. Spitalnik in New York.</li>
 <li><strong>Harry Spitalnick (1892–1967) & Dora Crystal (1897–1978)</strong> (Bagaslaviškis › New York) — Son of Shapsha (b. 1864) & Khana Krum (b. 1867), tracing back to Vulf Shpitalnik (d. 1788) and Movsha (1748–1834) of Bagaslaviškis — brother of Elias (Eltzik) Spitalnik of Johannesburg. Son: Morris S. Spitalnick (1917–2011) & Ruth Strumwasser (1924–2003).</li>
 <li><strong>Elias (Eltzik) Spitalnik (d. 1982) & Minnie Milstein (d. 1997)</strong> (Bagaslaviškis › Johannesburg, South Africa) — Strong probable match to Elie Shpitalnik (son of Shapsha/Shabtai & Khana in the 1907 Bagaslaviškis family list, brother of Harry Spitalnick of New York). Married Mina Milstein in Johannesburg in August 1937; his Johannesburg gravestone reads Eltzik Spitalnik (Eliyah son of Shabtai the Kohen).</li>
@@ -837,8 +845,8 @@
     </div>
   </footer>
 
-  <script src="data.js?v=19"></script>
-  <script src="trees.js?v=10"></script>
+  <script src="data.js?v=21"></script>
+  <script src="trees.js?v=13"></script>
   <script>
     const NS = 'http://www.w3.org/2000/svg';
     const TOWNS = window.STUDY_DATA.towns;
@@ -1216,6 +1224,24 @@
 
       const scroller = document.getElementById('tree-scroll');
       if (scroller) scroller.scrollLeft = 0;
+      const sections = cfg.sections || [];
+      document.getElementById('tree-evidence').hidden = !sections.length;
+      document.getElementById('tree-evidence-key').hidden = !sections.length;
+      document.getElementById('tree-evidence-note').textContent = cfg.evidenceNote || '';
+      const familyNav = document.getElementById('tree-sections');
+      familyNav.replaceChildren();
+      sections.forEach(section => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = section.label;
+        button.className = 'family-jump';
+        button.addEventListener('click', () => {
+          scroller.scrollLeft = section.x - scroller.clientWidth / 2;
+          const node = svg.querySelector('[data-family-x="' + section.x + '"]');
+          if (node) node.focus({ preventScroll: true });
+        });
+        familyNav.appendChild(button);
+      });
 
       // Hatch patterns for "Stayed in Europe / USSR"
       const defs = el('defs', {});
@@ -1237,8 +1263,12 @@
         if (!a || !b) return;
         const t = TREE_TONES[a.tone] || TREE_TONES.teal;
         const isLivEdge = b.status === 'living';
-        const x1 = a.x, y1 = a.y + a.h / 2;
-        const x2 = b.x, y2 = b.y - b.h / 2;
+        const identity = confidence === 'identity';
+        const horizontal = identity && a.y === b.y;
+        const x1 = horizontal ? a.x + a.w / 2 : a.x;
+        const y1 = horizontal ? a.y : a.y + a.h / 2;
+        const x2 = horizontal ? b.x - b.w / 2 : b.x;
+        const y2 = horizontal ? b.y : b.y - b.h / 2;
         const midY = (y1 + y2) / 2;
         svg.appendChild(el('path', {
           d: `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`,
@@ -1246,15 +1276,22 @@
           stroke: isLivEdge ? '#94a3b8' : t.stroke,
           'stroke-width': isLivEdge ? '1.3' : '1.7',
           'stroke-opacity': isLivEdge ? '0.85' : '0.8',
-          'stroke-dasharray': confidence === 'probable' ? '7 4' : isLivEdge ? '3 3' : 'none'
+          'stroke-dasharray': (identity || confidence === 'probable') ? '7 4' : isLivEdge ? '3 3' : 'none'
         }));
+        if (identity) {
+          const cx = (x1 + x2) / 2;
+          svg.appendChild(el('circle', {cx, cy: midY, r: 9, fill: 'white'}));
+          const mark = el('text', {x: cx, y: midY + 5, 'text-anchor': 'middle', 'font-size': 17, fill: t.title});
+          mark.textContent = '≈';
+          svg.appendChild(mark);
+        }
       });
 
       cfg.nodes.forEach(n => {
         const t = TREE_TONES[n.tone] || TREE_TONES.teal;
         const stayed = n.status === 'stayed';
         const living = n.status === 'living';
-        const g = el('g', { class: 'tree-node' });
+        const g = el('g', { class: 'tree-node', 'data-family-x': n.x, role: 'button', tabindex: '0', 'aria-label': [n.title, n.sub].filter(Boolean).join(', ') });
         if (living) {
           g.appendChild(el('rect', {
             x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 14,
@@ -1269,7 +1306,7 @@
         } else {
           g.appendChild(el('rect', {
             x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 10,
-            fill: stayed ? `url(#hatch-${n.tone})` : t.emigFill,
+            fill: stayed ? `url(#hatch-${n.tone})` : n.status === 'record' ? '#fff' : t.emigFill,
             stroke: t.stroke,
             'stroke-width': stayed ? '1.5' : '1.9',
             'stroke-dasharray': stayed ? '5 3' : 'none'
@@ -1281,6 +1318,9 @@
           t2.textContent = n.sub;
           g.appendChild(t2);
         }
+        g.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); g.dispatchEvent(new Event('click')); }
+        });
         g.addEventListener('click', () => {
           document.getElementById('tree-note').innerHTML = `<strong>${n.title}:</strong> ${n.note}`;
         });

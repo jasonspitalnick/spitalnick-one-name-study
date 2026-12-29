@@ -218,31 +218,24 @@ window.TOWN_TREES = {
 
   kovno: {
     label: "Kovno (Kaunas)",
-    subtitle: "Lithuania · Two New York immigrant branches",
-    width: 1080,
-    height: 490,
-    dividers: [620],
-    defaultNote: "<strong>Kovno (Kaunas), Lithuania:</strong> Major Lithuanian Jewish hub that sent two documented branches to New York in the early 1900s.",
+    subtitle: "Lithuania · Bronx & Manhattan immigrant branch",
+    width: 640,
+    height: 360,
+    dividers: [],
+    defaultNote: "<strong>Kovno (Kaunas), Lithuania:</strong> Major Lithuanian Jewish hub; Joseph Spitalnick (b. 1877) emigrated to New York in 1904 and raised his family in the Bronx and Manhattan.",
     nodes: [
-      { id: 'k_jos', x: 310, y: 42, w: 250, h: 56, title: 'Joseph & Rose Katz Spitalnick', sub: '1877–1962 · Bronx & Manhattan', tone: 'indigo', status: 'emigrated', note: 'Joseph Spitalnick (b. March 15, 1877, Kovno) arrived Sept. 1904 on the S.S. New York; married Rose Katz.' },
-      { id: 'k_har', x: 88, y: 158, w: 112, h: 54, title: 'Harry', sub: '1909–1993 · NY', tone: 'indigo', status: 'emigrated', note: 'Harry Spitalnik (1909–1993, Bronx/Yonkers, NY), son of Joseph & Rose Katz.' },
-      { id: 'k_lou', x: 206, y: 158, w: 112, h: 54, title: 'Louis', sub: '1912–1991 · NY', tone: 'indigo', status: 'emigrated', note: 'Louis Spitalnik (1912–1991, Bronx, NY), son of Joseph & Rose Katz.' },
-      { id: 'k_isi', x: 326, y: 158, w: 116, h: 54, title: 'Irving (Isidore)', sub: '1915–2006 · FL', tone: 'indigo', status: 'emigrated', note: 'Isidore / Irving Spitalnik (1915–2006, Manhattan → Coral Springs, FL), son of Joseph & Rose Katz.' },
-      { id: 'k_jac', x: 440, y: 158, w: 96, h: 54, title: 'Jack', sub: 'NY (verify)', tone: 'indigo', status: 'emigrated', note: 'Jack (Jacob) Spitalnik, named in Harry\'s 1993 obituary; parent linkage under review.' },
-      { id: 'k_fra', x: 546, y: 158, w: 104, h: 54, title: 'Frances Cohen', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Frances Spitalnik Cohen, daughter of Joseph & Rose Katz.' },
-      { id: 'k_liv_har', x: 88, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Harry Spitalnik. Names and personal details are withheld for privacy.' },
-      { id: 'k_liv_isi', x: 326, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Irving (Isidore) Spitalnik. Names and personal details are withheld for privacy.' },
-
-      { id: 'k_she', x: 850, y: 42, w: 260, h: 56, title: 'Shepsen & Hanna Cohen', sub: 'Kovno, Lithuania', tone: 'teal', status: 'stayed', note: 'Parents of Harry Spitalneck in Kovno, Lithuania.' },
-      { id: 'k_hsp', x: 850, y: 158, w: 245, h: 54, title: 'Harry & Dora Crystal Spitalneck', sub: 'b. 1892 · Brooklyn & Bronx', tone: 'teal', status: 'emigrated', note: 'Harry Spitalneck (b. 1892, Kovno) & Dora Crystal.' },
-      { id: 'k_mor', x: 850, y: 274, w: 255, h: 52, title: 'Morris Samuel & Ruth Strumwasser', sub: '1917–2011 · New York', tone: 'teal', status: 'emigrated', note: 'Morris Samuel Spitalnick (Nov. 14, 1917 – Oct. 8, 2011) married Ruth Strumwasser in NYC in 1946.' },
-      { id: 'k_liv_mor1', x: 850, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living generation in the United States descending from Morris Samuel Spitalnick. Names and personal details are withheld for privacy.' },
-      { id: 'k_liv_mor2', x: 850, y: 448, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living generation in the United States descending from Morris Samuel Spitalnick. Names and personal details are withheld for privacy.' }
+      { id: 'k_jos', x: 320, y: 42, w: 250, h: 56, title: 'Joseph & Rose Katz Spitalnick', sub: '1877–1962 · Bronx & Manhattan', tone: 'indigo', status: 'emigrated', note: 'Joseph Spitalnick (b. March 15, 1877, Kovno) arrived Sept. 1904 on the S.S. New York; married Rose Katz.' },
+      { id: 'k_har', x: 96, y: 158, w: 112, h: 54, title: 'Harry', sub: '1909–1993 · NY', tone: 'indigo', status: 'emigrated', note: 'Harry Spitalnik (1909–1993, Bronx/Yonkers, NY), son of Joseph & Rose Katz.' },
+      { id: 'k_lou', x: 214, y: 158, w: 112, h: 54, title: 'Louis', sub: '1912–1991 · NY', tone: 'indigo', status: 'emigrated', note: 'Louis Spitalnik (1912–1991, Bronx, NY), son of Joseph & Rose Katz.' },
+      { id: 'k_isi', x: 334, y: 158, w: 116, h: 54, title: 'Irving (Isidore)', sub: '1915–2006 · FL', tone: 'indigo', status: 'emigrated', note: 'Isidore / Irving Spitalnik (1915–2006, Manhattan → Coral Springs, FL), son of Joseph & Rose Katz.' },
+      { id: 'k_jac', x: 448, y: 158, w: 96, h: 54, title: 'Jack', sub: 'NY (verify)', tone: 'indigo', status: 'emigrated', note: 'Jack (Jacob) Spitalnik, named in Harry\'s 1993 obituary; parent linkage under review.' },
+      { id: 'k_fra', x: 554, y: 158, w: 104, h: 54, title: 'Frances Cohen', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Frances Spitalnik Cohen, daughter of Joseph & Rose Katz.' },
+      { id: 'k_liv_har', x: 96, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Harry Spitalnik. Names and personal details are withheld for privacy.' },
+      { id: 'k_liv_isi', x: 334, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Irving (Isidore) Spitalnik. Names and personal details are withheld for privacy.' }
     ],
     edges: [
       ['k_jos','k_har'],['k_jos','k_lou'],['k_jos','k_isi'],['k_jos','k_jac'],['k_jos','k_fra'],
-      ['k_har','k_liv_har'],['k_isi','k_liv_isi'],
-      ['k_she','k_hsp'],['k_hsp','k_mor'],['k_mor','k_liv_mor1'],['k_liv_mor1','k_liv_mor2']
+      ['k_har','k_liv_har'],['k_isi','k_liv_isi']
     ]
   },
 
@@ -337,12 +330,18 @@ window.TOWN_TREES = {
 
   vilna: {
     label: "Vilna (Vilnius)",
-    subtitle: "Lithuania · Yonkers & Brooklyn/Kingston, NY branches",
-    width: 1180,
+    subtitle: "Lithuania · Two New York families and a nineteenth-century Vilnius household",
+    width: 1890,
     height: 490,
-    dividers: [680],
+    dividers: [680, 1180],
+    sections: [{ label: 'Yonkers', x: 340 }, { label: 'Brooklyn & Kingston', x: 930 }, { label: 'Merkinė → Vilnius', x: 1360 }],
+    evidenceNote: 'The Merkinė conscript and the Vilnius veteran may be the same man. Their connection to the two New York households is unknown.',
     defaultNote: "<strong>Vilna (Vilnius), Lithuania:</strong> Two documented early-1900s immigrant households settled in Yonkers and Brooklyn/Kingston, New York, while more than 220 archival records document Vilna families back to 1774.",
     nodes: [
+      { id: 'v_gir', x: 1360, y: 42, w: 250, h: 52, title: 'Mordkhel son of Girsh', sub: 'Merkinė · died 1831', tone: 'amber', status: 'stayed', note: 'The 1834 Merkinė revision identifies Mordkhel, his father Girsh and his son Movsha. LVIA 515/15/591, p. 469, registration 258.' },
+      { id: 'v_con', x: 1360, y: 158, w: 250, h: 52, title: 'Movsha son of Mordkhel', sub: 'Merkinė · conscripted 1838', tone: 'amber', status: 'record', note: 'Age 10 in 1834. The 1850 revision records his 1838 conscription. LVIA 515/15/916, p. 628, registration 273.' },
+      { id: 'v_vet', x: 1730, y: 158, w: 270, h: 52, title: 'Movsha & Khaya', sub: 'Vilnius · registered 1873', tone: 'amber', status: 'record', note: 'The admission calls Movsha son of Mordkhel a retired private. His age, patronymic and service fit the Merkinė conscript. The admission gives no previous town. <a href="https://www.familysearch.org/ark:/61903/3:1:3QHK-1769-XXY6">Original admission</a>.' },
+      { id: 'v_twins', x: 1730, y: 274, w: 245, h: 52, title: 'Motka & Meer', sub: 'Twin sons · age 12 in 1873', tone: 'amber', status: 'record', note: 'Both boys appear with their parents in the <a href="https://www.familysearch.org/ark:/61903/3:1:3QHN-G769-N937">original household schedule</a>.' },
       // Branch 1 (Teal): Louis & Molly (Yonkers, NY)
       { id: 'v_lou', x: 340, y: 42, w: 230, h: 56, title: 'Louis & Molly Spitalnik', sub: 'b. ~1890 · Vilna › Yonkers, NY', tone: 'teal', status: 'emigrated', note: 'Louis Spitalnik (b. ~1890, Vilna) and wife Molly; settled in Yonkers, New York.' },
       { id: 'v_phi', x: 110, y: 158, w: 124, h: 54, title: 'Philip', sub: '1908–1989 · NY/FL', tone: 'teal', status: 'emigrated', note: 'Philip Spitalnik (1908–1989, NY → FL), son of Louis & Molly.' },
@@ -361,6 +360,7 @@ window.TOWN_TREES = {
       { id: 'v_her', x: 1075, y: 158, w: 132, h: 54, title: 'Herbert', sub: '1924–1993 · NY/FL', tone: 'indigo', status: 'emigrated', note: 'Herbert Spetalnik (1924–1993, NY → FL), son of Hyman & Sarah.' }
     ],
     edges: [
+      ['v_gir','v_con'],['v_con','v_vet','identity'],['v_vet','v_twins'],
       ['v_lou','v_phi'],['v_lou','v_jac'],['v_lou','v_ida'],['v_lou','v_pau'],
       ['v_phi','v_che'],['v_jac','v_jef'],['v_jef','v_liv_jef'],['v_ida','v_liv_ida'],
       ['v_hym','v_max'],['v_hym','v_wil'],['v_hym','v_her']
@@ -369,41 +369,72 @@ window.TOWN_TREES = {
 
   sirvintos: {
     label: "Širvintos & Bagaslaviškis",
-    subtitle: "Lithuania (1748–Present) · 8 generations branching to New York & Johannesburg",
-    width: 1180,
-    height: 700,
-    dividers: [740],
-    defaultNote: "<strong>Širvintos &amp; Bagaslaviškis, Lithuania:</strong> Our deepest documented European Spitalnick lineage, tracing eight generations from Vulf Shpitalnik (d. 1788) and Movsha (1748–1834) to two brothers who emigrated to New York and Johannesburg, South Africa.",
+    subtitle: "Lithuania · Two families with descendants in New York, Johannesburg and Buenos Aires",
+    width: 2780,
+    height: 858,
+    dividers: [1235, 2380],
+    sections: [{ label: 'Shapsha & Khana', x: 620 }, { label: 'Pinkhos and his sons', x: 1740 }, { label: 'Rubin & Khaia', x: 2580 }],
+    evidenceNote: 'Shapsha’s and Pinkhos’s families shared Bagaslaviškis. Their common ancestor is unknown. Rubin and Khaia appear separately because their household has yet to be linked to either family.',
+    defaultNote: "Elia of Buenos Aires and the brothers Ayzik and Szloma of Paberžė were first cousins through Pinkhos. If Solomon of New York was their cousin Zelman, he belonged to this same generation.",
     nodes: [
       // Branch 1 (Teal -> NY / Amber -> South Africa): Vulf d. 1788 lineage
-      { id: 's_vul', x: 370, y: 36, w: 220, h: 52, title: 'Vulf Shpitalnik', sub: 'd. 1788 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Earliest documented patriarch in Bagaslaviškis / Širvintos, Lithuania (d. 1788).' },
-      { id: 's_mov', x: 370, y: 122, w: 240, h: 52, title: 'Movsha & Bella (Bina)', sub: '1748–1834 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Movsha Vulfowicz Shpitalnik (1748–1834) and wife Bella/Bina (b. 1755); documented across 36 Lithuanian archival tax-list records.' },
-      { id: 's_bor', x: 370, y: 208, w: 220, h: 52, title: 'Borukh & Gena', sub: 'b. 1803 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Borukh Vulf Shpitalnik (b. 1803) and wife Gena, Bagaslaviškis.' },
-      { id: 's_shl', x: 370, y: 294, w: 220, h: 52, title: 'Shlioma & Nerka', sub: 'b. 1824 / 1834 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Shlioma Shpitalnik (b. 1824) and wife Nerka (b. 1834), Bagaslaviškis.' },
-      { id: 's_sha', x: 370, y: 380, w: 260, h: 54, title: 'Shapsha & Khana Krum', sub: 'b. 1864 / 1867 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Shapsha (Shabtai) Shpitalnik (b. 1864) and wife Khana Krum (b. 1867, daughter of Iosel Krum & Etel); documented in the 1907 Bagaslaviškis family list (LVIA/498/4/100).' },
+      { id: 's_vul', x: 620, y: 36, w: 220, h: 52, title: 'Vulf Shpitalnik', sub: 'd. 1788 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Earliest documented patriarch in Bagaslaviškis / Širvintos, Lithuania (d. 1788).' },
+      { id: 's_mov', x: 620, y: 122, w: 240, h: 52, title: 'Movsha & Bella (Bina)', sub: '1748–1834 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Movsha Vulfowicz Shpitalnik (1748–1834) and wife Bella/Bina (b. 1755); documented across 36 Lithuanian archival tax-list records.' },
+      { id: 's_bor', x: 620, y: 208, w: 220, h: 52, title: 'Borukh & Gena', sub: '1838 & 1851 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Gena appears in the 1838 register. The 1851 original names Borukh Vulf son of Movsha and his son Vulf Mayrym. The identity of this Borukh as Shlioma’s father remains open.' },
+      { id: 's_shl', x: 620, y: 294, w: 220, h: 52, title: 'Shlioma & Nerka', sub: 'b. 1824 / 1834 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'Shlioma Shpitalnik (b. 1824) and wife Nerka (b. 1834), Bagaslaviškis.' },
+      { id: 's_sha', x: 620, y: 380, w: 260, h: 54, title: 'Shapsha & Khana', sub: 'b. 1864 / 1867 · Bagaslaviškis', tone: 'teal', status: 'stayed', note: 'The family register names Khana, daughter of Iosel. The family tree gives Krum; Harry’s Brooklyn marriage gives Cohen. The maiden surname remains unresolved.' },
+
+      { id: 's_eljasz', x: 1065, y: 472, w: 250, h: 54, title: 'Elie / Eljasz Szpitalnik', sub: 'Bagaslaviškis → Vilnius · tailor', tone: 'teal', status: 'record', note: 'The 1922 Vilnius register identifies a Bagaslaviškis-born tailor whose parents were Szepszel and Chana. The family list records Elie as Shapsha’s son. <a href="https://eais.archyvai.lt/repo-ext/view/446027066">Vilnius household register, sheet 43</a>.' },
+      { id: 's_yzel', x: 1700, y: 472, w: 245, h: 52, title: 'Zelman son of Isroel', sub: 'Age 17 · Bagaslaviškis register', tone: 'indigo', status: 'record', note: 'The register distinguishes this Zelman from his uncle of the same name, father of Elia. LVIA 498/4/100, p. 45, household 119.' },
+      { id: 's_rubin', x: 2580, y: 294, w: 300, h: 56, title: 'Rubin son of Borukh & Khaia', sub: 'Širvintos transfer · 1878', tone: 'rose', status: 'record', note: 'The <a href="https://www.familysearch.org/ark:/61903/3:1:3QHK-572R-B39L-V">original transfer schedule</a> names both spouses and three sons. Gdali’s death entry gives his father as Shlioma Ruvinas. Identifying him with Shlioma, husband of Nerka, remains unresolved.' },
+      { id: 's_gdali', x: 2580, y: 380, w: 300, h: 56, title: 'Gdali, Khaim & Mordkhel', sub: 'Sons · ages 17, 15 and 5 in 1878', tone: 'rose', status: 'record', note: 'Gdali’s <a href="https://eais.archyvai.lt/repo-ext/view/284105478">1933 Širvintos death entry</a> identifies his parents as Shlioma Ruvinas and Khaya.' },
 
       // Split into two continents (Row 6)
-      { id: 's_har', x: 195, y: 472, w: 260, h: 54, title: 'Harry & Dora Crystal', sub: '1892–1967 · New York', tone: 'teal', status: 'emigrated', note: 'Harry (Girsha Zundel) Spitalnick (1892–1967) and Dora Crystal (1897–1978); emigrated from Bagaslaviškis to New York.' },
-      { id: 's_eli', x: 545, y: 472, w: 260, h: 54, title: 'Elias ("Eltzik") & Minnie', sub: 'd. 1982 · Johannesburg, SA', tone: 'amber', status: 'emigrated', note: 'Elias (Eltzik) Spitalnik (d. July 9, 1982, Johannesburg; gravestone reads Eliyah son of Shabtai the Kohen) and Minnie Milstein (m. Aug. 1937; d. Aug. 2, 1997). Strong probable match to Elie, brother of Harry.' },
+      { id: 's_har', x: 175, y: 472, w: 260, h: 54, title: 'Harry & Dora Crystal', sub: '1892–1967 · New York', tone: 'teal', status: 'emigrated', note: 'Harry (Girsha Zundel) Spitalnick (1892–1967) and Dora Crystal (1897–1978); arrived in New York in February 1913 aboard the Neckar as Hirsch. He gave Wilkomir as his birthplace and last residence.' },
+      { id: 's_ios', x: 470, y: 472, w: 245, h: 54, title: 'Shlioma Iosel Shpitalnik', sub: 'Age 16 · family register', tone: 'teal', status: 'stayed', note: 'Recorded as a son of Shapsha, LVIA 498/4/100, page 84, registration 237. His later residence is unknown.' },
+      { id: 's_its', x: 755, y: 472, w: 245, h: 54, title: 'Movsha Itsek Shpitalnik', sub: 'Born 9 Feb 1893 · Vilnius', tone: 'teal', status: 'stayed', note: 'The Bagaslaviškis register supplies his Vilnius birth date and names his father Shapsha. His later residence is unknown.' },
+      { id: 's_eli', x: 1065, y: 564, w: 260, h: 54, title: 'Elias ("Eltzik") & Minnie', sub: 'd. 1982 · Johannesburg, SA', tone: 'amber', status: 'emigrated', note: 'Elias (Eltzik) Spitalnik (d. July 9, 1982, Johannesburg; gravestone reads Eliyah son of Shabtai the Kohen) and Minnie Milstein (m. Aug. 1937; d. Aug. 2, 1997). The 1922 Vilnius register identifies Eljasz, a tailor born in Bagaslaviškis, as son of Szepszel and Chana. The 1937 original marriage calls Elias a Lithuanian-born tailor. His recorded ages differ; the Johannesburg identification is strong but provisional.' },
 
       // Row 7 & 8
-      { id: 's_mor', x: 195, y: 564, w: 260, h: 54, title: 'Morris S. & Ruth Strumwasser', sub: '1917–2011 · New York', tone: 'teal', status: 'emigrated', note: 'Morris S. Spitalnick (1917–2011) and Ruth Strumwasser (1924–2003), New York.' },
-      { id: 's_liv_ny', x: 195, y: 648, w: 120, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Morris S. & Ruth Spitalnick.' },
-      { id: 's_liv_sa', x: 545, y: 564, w: 160, h: 34, title: 'Living | South Africa', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in South Africa from Elias & Minnie Spitalnik.' },
+      { id: 's_mor', x: 175, y: 564, w: 260, h: 54, title: 'Morris S. & Ruth Strumwasser', sub: '1917–2011 · New York', tone: 'teal', status: 'emigrated', note: 'Morris S. Spitalnick (1917–2011) and Ruth Strumwasser (1924–2003), New York.' },
+      { id: 's_liv_ny', x: 175, y: 648, w: 120, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Morris S. & Ruth Spitalnick.' },
+      { id: 's_liv_sa', x: 1065, y: 648, w: 160, h: 34, title: 'Living | South Africa', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in South Africa from Elias & Minnie Spitalnik.' },
 
-      // Branch 2 (Indigo): Solomon & Anna Freed (Širvintos -> Brooklyn & Rochester, NY)
-      { id: 's_isr', x: 960, y: 36, w: 210, h: 52, title: 'Israel Spitalnik', sub: '19th c. · Širvintos', tone: 'indigo', status: 'stayed', note: 'Father of Solomon Spitalnik of Širvintos, Lithuania.' },
-      { id: 's_sol', x: 960, y: 122, w: 250, h: 52, title: 'Solomon & Anna Freed', sub: 'b. 1889 · NY 1907', tone: 'indigo', status: 'emigrated', note: 'Solomon Spitalnik (b. 1889, Širvintos) arrived 1907 on the S.S. Cedric; settled in Brooklyn & Rochester, NY.' },
-      { id: 's_pea', x: 960, y: 208, w: 250, h: 52, title: 'Pearl Spitalnik Albert', sub: '1917–1999 · Brooklyn › Pittsford', tone: 'indigo', status: 'emigrated', note: 'Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY), daughter of Solomon & Anna.' },
-      { id: 's_joe', x: 960, y: 294, w: 260, h: 52, title: 'Joellen Albert-Smithe Goldman', sub: 'c.1950–2019 · Penfield, NY', tone: 'indigo', status: 'emigrated', note: 'Joellen Albert-Smithe Goldman (c.1950–2019, Penfield, NY), granddaughter of Solomon & Anna.' },
-      { id: 's_liv_ro', x: 960, y: 380, w: 120, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Solomon & Anna Spitalnik.' }
+      {"id": "s_pin", "x": 1740, "y": 294, "w": 245, "h": 52, "title": "Pinkhos son of Movsha", "sub": "Bagaslaviškis · 1874 & 1907", "tone": "indigo", "status": "stayed", "note": "The 1874 list places Pinkhos and four sons at Krizluvek. The 1907 register identifies his extended family. His father’s identity beyond the name Movsha remains open."},
+      {"id": "s_zel", "x": 1400, "y": 380, "w": 245, "h": 52, "title": "Zelman & Tsernia Fisher", "sub": "Bagaslaviškis / Vilnius", "tone": "indigo", "status": "stayed", "note": "1874 p.291 #122; marriage 1890 #226; family register p.45 #119."},
+      {"id": "s_isr", "x": 1700, "y": 380, "w": 245, "h": 52, "title": "Isroel & Leia", "sub": "Bagaslaviškis · register 119", "tone": "indigo", "status": "stayed", "note": "Srol son of Pinkhas in 1874. Their son Zelman, 17 in the later register, is a probable match to Solomon of New York."},
+      {"id": "s_tev", "x": 2130, "y": 380, "w": 245, "h": 52, "title": "Tevel & Dvora Kronik", "sub": "Married 1909 · act 1", "tone": "indigo", "status": "stayed", "note": "The marriage identifies Tevel as son of Pinkhus and Dvora as daughter of David."},
+      {"id": "s_arg", "x": 1400, "y": 472, "w": 245, "h": 52, "title": "Elia & Nechama", "sub": "Vilnius → Buenos Aires · 1926", "tone": "indigo", "status": "emigrated", "note": "Elia was born 20 August 1892 to Zelman and Tsernia. See also the Buenos Aires tree."},
+      {"id": "s_jech", "x": 1400, "y": 564, "w": 245, "h": 52, "title": "Jechonon Szpitalnik", "sub": "Argentina · arrived age 4", "tone": "indigo", "status": "emigrated", "note": "Named with his parents in the 1926 Argentine arrivals."},
+      {"id": "s_ayz", "x": 1980, "y": 472, "w": 245, "h": 52, "title": "Ayzik Spitalnik", "sub": "Born 30 Dec 1909 · Paberžė", "tone": "indigo", "status": "stayed", "note": "Birth act 6 names father Tevel son of Pinkhus and mother Dveira daughter of David."},
+      {"id": "s_szl", "x": 2240, "y": 472, "w": 245, "h": 52, "title": "Szloma Szpitalnik", "sub": "Paberžė → Vilnius", "tone": "indigo", "status": "stayed", "note": "Two residence entries name Tewel and Dwejra. Both give 12 November for his birth but disagree between 1913 and 1914."},
+      { id: 's_sol', x: 1700, y: 564, w: 250, h: 52, title: 'Solomon & Anna Freed', sub: 'b. 1889 · NY 1907', tone: 'indigo', status: 'emigrated', note: 'The 1907 manifest names Salmen’s father Israel. Solomon’s 1914 marriage names Israel and Leab Gerber and gives Wilno as birthplace. The match to Isroel and Leia’s son Zelman remains probable.' },
+      { id: 's_pea', x: 1700, y: 648, w: 250, h: 52, title: 'Pearl Spitalnik Albert', sub: '1917–1999 · Brooklyn › Pittsford', tone: 'indigo', status: 'emigrated', note: 'Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY), daughter of Solomon & Anna.' },
+      { id: 's_joe', x: 1700, y: 735, w: 260, h: 52, title: 'Joellen Albert-Smithe Goldman', sub: 'c.1950–2019 · Penfield, NY', tone: 'indigo', status: 'emigrated', note: 'Joellen Albert-Smithe Goldman (c.1950–2019, Penfield, NY), granddaughter of Solomon & Anna.' },
+      { id: 's_liv_ro', x: 1700, y: 823, w: 120, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Solomon & Anna Spitalnik.' }
     ],
     edges: [
-      ['s_vul','s_mov'],['s_mov','s_bor'],['s_bor','s_shl'],['s_shl','s_sha'],
-      ['s_sha','s_har'],['s_sha','s_eli'],
+      ['s_vul','s_mov'],['s_mov','s_bor','probable'],['s_bor','s_shl','probable'],['s_shl','s_sha'],
+      ['s_sha','s_har'],['s_sha','s_ios'],['s_sha','s_its'],['s_sha','s_eljasz'],['s_eljasz','s_eli','identity'],['s_rubin','s_gdali'],
       ['s_har','s_mor'],['s_mor','s_liv_ny'],['s_eli','s_liv_sa'],
-      ['s_isr','s_sol'],['s_sol','s_pea'],['s_pea','s_joe'],['s_joe','s_liv_ro']
+      ['s_pin','s_isr'],['s_pin','s_tev'],['s_pin','s_zel'],['s_tev','s_ayz'],['s_tev','s_szl'],['s_zel','s_arg'],['s_arg','s_jech'],['s_isr','s_yzel'],['s_yzel','s_sol','identity'],['s_sol','s_pea'],['s_pea','s_joe'],['s_joe','s_liv_ro']
     ]
+  },
+
+  buenosaires: {
+    label: "Buenos Aires",
+    subtitle: "Argentina · Ismael’s family and the 1926 Vilnius arrivals",
+    width: 800,
+    dividers: [400],
+    height: 228,
+    defaultNote: "Ismael Spitalnik, the tango bandoneonist, had a son who identified him in a published interview. The second household arrived together from Europe in 1926. Ismael’s parentage remains unresolved.",
+    nodes: [
+      { id: 'ba_ism', x: 210, y: 58, w: 260, h: 54, title: 'Ismael Spitalnik', sub: '1919–1999 · Buenos Aires', tone: 'teal', status: 'local', note: 'Composer and bandoneonist. The Buenos Aires municipal cultural history places his birth in Buenos Aires on 27 August 1919. He died in Ramos Mejía on 12 October 1999.' },
+      { id: 'ba_liv', x: 210, y: 153, w: 155, h: 34, title: 'Living | Argentina', sub: '', tone: 'teal', status: 'living', note: 'Published accounts identify a son and a daughter of Ismael. The proposed connection to the Bagaslaviškis family is unresolved.' },
+      { id: 'ba_elja', x: 603, y: 58, w: 303, h: 54, title: 'Elja & Nechama Szpitalnik', sub: 'Vilnius → Buenos Aires · 1926', tone: 'indigo', status: 'emigrated', note: 'Elja was the son of Zelman and Tsernia and grandson of Pinkhos in the Širvintos &amp; Bagaslaviškis diagram. Vilnius passport indexes LCVA 53/7/6856 and 6850 name the couple and their son. All three appear in the Argentine passenger index for the Almanzora, 18 August 1926.' },
+      { id: 'ba_jech', x: 603, y: 153, w: 245, h: 52, title: 'Jechonon Szpitalnik', sub: 'Age 4 on arrival · 1926', tone: 'indigo', status: 'emigrated', note: 'Called Yochanan in the passport index and Jechonon in the arrival index. Neither document identifies Ismael as his brother.' }
+    ],
+    edges: [['ba_ism','ba_liv'],['ba_elja','ba_jech']]
   },
 
   london: {

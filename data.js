@@ -189,11 +189,10 @@ window.STUDY_DATA = {
       euroWeight: 42,
       spellings: "Spitalnick, Spitalneck, Spitalnik",
       destinations: "Brooklyn, Bronx, Manhattan",
-      usStory: "A major center of Lithuanian Jewish life that sent at least two distinct families to New York in the early 1900s.",
+      usStory: "A major center of Lithuanian Jewish life that sent Joseph Spitalnick and his family to New York in 1904.",
       euroStory: "In interwar Lithuania, local clerks added the ending -as (Spitalnikas), which appears across dozens of Lithuanian passport and Holocaust records.",
       usFamilies: [
-        { name: "Joseph Spitalnick (b. 1877) & Rose Katz", places: "Bronx & Manhattan", detail: "Born March 15, 1877 in Kovno; arrived 1904 on the S.S. New York. Children include Harry (1909–1993; daughters Ann Kaminer and Carol Manzo), Irving/Isidor, Louis, Jack, and Frances Cohen." },
-        { name: "Harry Spitalneck (b. 1892) & Dora Crystal", places: "Brooklyn & Bronx", detail: "Son of Shepsen & Hanna Cohen; son Morris Samuel Spitalnick (1917–2011) married Ruth Strumwasser." }
+        { name: "Joseph Spitalnick (b. 1877) & Rose Katz", places: "Bronx & Manhattan", detail: "Born March 15, 1877 in Kovno; arrived 1904 on the S.S. New York. Children include Harry (1909–1993; daughters Ann Kaminer and Carol Manzo), Irving/Isidor, Louis, Jack, and Frances Cohen." }
       ],
       euroFamilies: [
         { name: "Kovno Interwar & Holocaust Families", places: "Kaunas, Lithuania", detail: "42 European records under Shpitalnik and Spitalnikas in Lithuanian civil and wartime archives." }
@@ -213,7 +212,7 @@ window.STUDY_DATA = {
       usStory: "One of the oldest documented Spitalnick strongholds in Europe, sending Solomon Spitalnik to Brooklyn in 1907, Molly (Malke) Kotliar Spitalnik to New York in 1909, and Elias (Eltzik) Spitalnik to Johannesburg, South Africa.",
       euroStory: "Lithuanian tax lists preserve two massive multi-generation families who remained in this district for over 160 years, beginning in 1748.",
       usFamilies: [
-        { name: "Solomon Spitalnik (b. 1889) & Anna Freed", places: "Brooklyn & Rochester, NY", detail: "Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric. Daughter Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY); granddaughter Joellen Albert-Smithe Goldman (c. 1950–2019, Penfield, NY)." },
+        { name: "Solomon Spitalnik (b. 1889) & Anna Freed", places: "Brooklyn & Rochester, NY", detail: "The 1907 Cedric manifest names father Israel. Probably the Zelman listed with Isroel and Leia in the Bagaslaviškis family register. Daughter Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY); granddaughter Joellen Albert-Smithe Goldman (c. 1950–2019, Penfield, NY)." },
         { name: "Molly (Malke) Kotliar / Cuttler & Louis Spitalnik", places: "Širvintos › Yonkers, NY", detail: "Daughter of Jankel Kotliar of Širvintos (Schirwinty, Vilna Gub.); arrived June 20, 1909 on the S.S. Caledonia with her young son to join husband L. Spitalnik in New York." },
         { name: "Harry Spitalnick (1892–1967) & Dora Crystal (1897–1978)", places: "Bagaslaviškis › New York", detail: "Son of Shapsha (b. 1864) & Khana Krum (b. 1867), tracing back to Vulf Shpitalnik (d. 1788) and Movsha (1748–1834) of Bagaslaviškis — brother of Elias (Eltzik) Spitalnik of Johannesburg. Son: Morris S. Spitalnick (1917–2011) & Ruth Strumwasser (1924–2003)." },
         { name: "Elias (Eltzik) Spitalnik (d. 1982) & Minnie Milstein (d. 1997)", places: "Bagaslaviškis › Johannesburg, South Africa", detail: "Strong probable match to Elie Shpitalnik (son of Shapsha/Shabtai & Khana in the 1907 Bagaslaviškis family list, brother of Harry Spitalnick of New York). Married Mina Milstein in Johannesburg in August 1937; his Johannesburg gravestone reads Eltzik Spitalnik (Eliyah son of Shabtai the Kohen)." }
