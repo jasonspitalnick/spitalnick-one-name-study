@@ -208,12 +208,13 @@ window.STUDY_DATA = {
       usWeight: 40,
       euroWeight: 90,
       spellings: "Spitalnik, Shpitalnik, Spitalnick",
-      destinations: "Brooklyn & New York",
-      usStory: "One of the oldest documented Spitalnick strongholds in Europe, sending Solomon Spitalnik to Brooklyn in 1907 and Molly (Malke) Kotliar Spitalnik to New York in 1909.",
+      destinations: "Brooklyn, New York & Johannesburg",
+      usStory: "One of the oldest documented Spitalnick strongholds in Europe, sending Solomon Spitalnik to Brooklyn in 1907, Molly (Malke) Kotliar Spitalnik to New York in 1909, and Elias (Eltzik) Spitalnik to Johannesburg, South Africa.",
       euroStory: "Lithuanian tax lists preserve two massive multi-generation families who remained in this district for over 160 years, beginning in 1748.",
       usFamilies: [
         { name: "Solomon Spitalnik (b. 1889) & Anna Freed", places: "Brooklyn & Rochester, NY", detail: "Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric. Daughter Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY); granddaughter Joellen Albert-Smithe Goldman (c. 1950–2019, Penfield, NY)." },
-        { name: "Molly (Malke) Kotliar / Cuttler & Louis Spitalnik", places: "Širvintos › Yonkers, NY", detail: "Daughter of Jankel Kotliar of Širvintos (Schirwinty, Vilna Gub.); arrived June 20, 1909 on the S.S. Caledonia with her young son to join husband L. Spitalnik in New York." }
+        { name: "Molly (Malke) Kotliar / Cuttler & Louis Spitalnik", places: "Širvintos › Yonkers, NY", detail: "Daughter of Jankel Kotliar of Širvintos (Schirwinty, Vilna Gub.); arrived June 20, 1909 on the S.S. Caledonia with her young son to join husband L. Spitalnik in New York." },
+        { name: "Elias (Eltzik) Spitalnik (d. 1982) & Minnie Milstein (d. 1997)", places: "Bagaslaviškis › Johannesburg, South Africa", detail: "Strong probable match to Elie Shpitalnik (son of Shapsha/Shabtai & Khana in the 1907 Bagaslaviškis family list). Married Mina Milstein in Johannesburg in August 1937; his Johannesburg gravestone reads Eltzik Spitalnik (Eliyah son of Shabtai the Kohen)." }
       ],
       euroFamilies: [
         { name: "Movsha Vulfowicz Shpitalnik (b. 1748) & descendants", places: "Bagaslaviškis / Širvintos", detail: "36 archival records spanning 1748–1915, including son Borukh Vulf (b. 1803)." },
