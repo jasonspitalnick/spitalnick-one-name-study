@@ -209,10 +209,11 @@ window.STUDY_DATA = {
       euroWeight: 90,
       spellings: "Spitalnik, Shpitalnik, Spitalnick",
       destinations: "Brooklyn & New York",
-      usStory: "One of the oldest documented Spitalnick strongholds in Europe, sending Solomon Spitalnik to Brooklyn in 1907.",
+      usStory: "One of the oldest documented Spitalnick strongholds in Europe, sending Solomon Spitalnik to Brooklyn in 1907 and Molly (Malke) Kotliar Spitalnik to New York in 1909.",
       euroStory: "Lithuanian tax lists preserve two massive multi-generation families who remained in this district for over 160 years, beginning in 1748.",
       usFamilies: [
-        { name: "Solomon Spitalnik (b. 1889) & Anna Freed", places: "Brooklyn & Rochester, NY", detail: "Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric. Daughter Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY); granddaughter Joellen Albert-Smithe Goldman (c. 1950–2019, Penfield, NY)." }
+        { name: "Solomon Spitalnik (b. 1889) & Anna Freed", places: "Brooklyn & Rochester, NY", detail: "Son of Israel; arrived 1907 from Širvintos on the S.S. Cedric. Daughter Pearl Spitalnik Albert (1917–1999, Brooklyn → Pittsford, NY); granddaughter Joellen Albert-Smithe Goldman (c. 1950–2019, Penfield, NY)." },
+        { name: "Molly (Malke) Kotliar / Cuttler & Louis Spitalnik", places: "Širvintos › Yonkers, NY", detail: "Daughter of Jankel Kotliar of Širvintos (Schirwinty, Vilna Gub.); arrived June 20, 1909 on the S.S. Caledonia with her young son to join husband L. Spitalnik in New York." }
       ],
       euroFamilies: [
         { name: "Movsha Vulfowicz Shpitalnik (b. 1748) & descendants", places: "Bagaslaviškis / Širvintos", detail: "36 archival records spanning 1748–1915, including son Borukh Vulf (b. 1803)." },
