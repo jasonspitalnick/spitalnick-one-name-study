@@ -958,12 +958,19 @@
       const z = zScale();
       const inv = 1 / Math.pow(z, 0.72);
 
+      const POLY_FILL = {
+        POLAND: '#fdf2f8',
+        LITHUANIA: '#eef2ff',
+        BELARUS: '#f0fdfa',
+        UKRAINE: '#fffbeb',
+        MOLDOVA: '#fff1f2'
+      };
       POLYS.forEach(p => {
         svg.appendChild(el('path', {
-          d: pathFrom(p.pts, true), fill: '#ffffff', stroke: '#e2e8f0', 'stroke-width': 1.2 * inv
+          d: pathFrom(p.pts, true), fill: POLY_FILL[p.name] || '#ffffff', stroke: '#94a3b8', 'stroke-width': 1.4 * inv, 'stroke-opacity': '0.65'
         }));
         const [lx, ly] = proj(p.lx, p.lo);
-        const t = el('text', { x: lx, y: ly, 'text-anchor': 'middle', 'font-size': (10.5 * inv).toFixed(1), 'letter-spacing': (2 * inv).toFixed(1), 'font-weight': '600', fill: '#cbd5e1' });
+        const t = el('text', { x: lx, y: ly, 'text-anchor': 'middle', 'font-size': (10.5 * inv).toFixed(1), 'letter-spacing': (2 * inv).toFixed(1), 'font-weight': '600', fill: '#64748b', opacity: '0.78' });
         t.textContent = p.name;
         svg.appendChild(t);
       });
