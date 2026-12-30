@@ -466,5 +466,33 @@ window.TOWN_TREES = {
       ['l_jac','l_isr'],['l_jac','l_mrk'],['l_jac','l_sar'],['l_jac','l_sol'],['l_jac','l_sim'],['l_jac','l_mil'],['l_jac','l_jud'],
       ['l_isr','l_shn'],['l_mrk','l_liv_uk']
     ]
+  },
+
+  illintsi: {
+    label: "Illintsi & Raihorod",
+    subtitle: "Ukraine · Brooklyn, Tampa/St. Petersburg & Minneapolis (Spitolnick / Spitalnick)",
+    width: 980,
+    height: 510,
+    dividers: [],
+    defaultNote: "<strong>Illintsi (Linitz) &amp; Raihorod, Ukraine:</strong> Two neighboring Vinnytsia Oblast shtetls (~25 km apart) that anchored the Brooklyn-to-Tampa Bay <em>Spitolnick</em> branch (Morris &amp; Eva Bloom, Irving &amp; Sadie Gostnick) and the probable brother Joseph (Zaevy) &amp; Anna Miller line in St. Petersburg and Minneapolis.",
+    nodes: [
+      { id: 'i_jac', x: 490, y: 42, w: 310, h: 56, title: 'Jacob (Jankel) & Rosie Shapiro Spitalnik', sub: 'b. ~1884 · Raihorod / Illintsi › Brooklyn', tone: 'teal', status: 'emigrated', note: 'Named as Jankel Spitalnik (243 Bristol St., Brooklyn) and Reise Spitalnik (Bucharest, Romania) on son Moiche\'s Sept. 6, 1923 S.S. Saxonia manifest, and as Jacob & Rosie Shapiro on Morris\'s 1928 and Irving\'s 1937 Brooklyn marriage records.' },
+      { id: 'i_mor', x: 210, y: 158, w: 250, h: 54, title: 'Morris (Moiche) & Eva Bloom', sub: '1904–1984 · Brooklyn › Tampa, FL', tone: 'teal', status: 'emigrated', note: 'Morris (Moiche) Spitolnick (Feb. 15, 1904, Linitz/Raihorod – Nov. 17, 1984, Tampa, FL; arrived Sept. 6, 1923 on S.S. Saxonia; naturalized 1954 Pet. #519462) married Eva Bloom (1907–1997, Brooklyn Jan. 15, 1928).' },
+      { id: 'i_irv', x: 500, y: 158, w: 230, h: 54, title: 'Irving & Sadie Sue Gostnick', sub: 'b. 1911 · Brooklyn, NY (m. 1937)', tone: 'teal', status: 'emigrated', note: 'Irving Spitolnick (b. ~1911) married Sadie Sue Gostnick on Oct. 24, 1937 in Brooklyn, naming parents Jacob & Rose Shapiro.' },
+      { id: 'i_jos', x: 790, y: 158, w: 250, h: 54, title: 'Joseph (Zaevy) & Anna Miller', sub: '1907–1998 · Brooklyn › St. Petersburg, FL', tone: 'indigo', status: 'emigrated', note: 'Joseph (Zaevy) Spitalnick (1907/08–Sept. 4, 1998, St. Petersburg, FL; Raihorod naturalization petition; father recorded as Yankel/Jacob b. 1884) and Anna Miller (1912–Feb. 23, 2005); probable brother of Morris & Irving.' },
+      { id: 'i_har', x: 150, y: 274, w: 215, h: 52, title: 'Harold S. & Constance Cohen', sub: '1929–2019 · Brooklyn › FL', tone: 'teal', status: 'emigrated', note: 'Harold S. Spitolnick (July 6, 1929 – Jan. 23, 2019, St. Petersburg, FL, USMC) married Constance "Connie" Cohen (1930–Aug. 2, 2017, Port St. Lucie, FL) in Brooklyn in 1951.' },
+      { id: 'i_liv_mor', x: 330, y: 274, w: 104, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Morris & Eva Bloom Spitolnick. Names and personal details are withheld for privacy.' },
+      { id: 'i_liv_jos', x: 790, y: 274, w: 120, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in Minnesota and Florida from Joseph (Zaevy) & Anna Miller Spitalnick. Names and personal details are withheld for privacy.' },
+      { id: 'i_jam', x: 110, y: 374, w: 185, h: 52, title: 'Jamie Seth Spitolnick', sub: '1958–2006 · Brooklyn › FL', tone: 'teal', status: 'emigrated', note: 'Jamie Seth Spitolnick (Dec. 13, 1958, Brooklyn – Dec. 20, 2006, Port St. Lucie, FL), son of Harold & Constance Cohen Spitolnick.' },
+      { id: 'i_liv_har', x: 270, y: 374, w: 104, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living children and grandchildren in the United States from Harold & Constance Spitolnick. Names and personal details are withheld for privacy.' },
+      { id: 'i_liv_jam', x: 110, y: 468, w: 104, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Jamie Seth Spitolnick. Names and personal details are withheld for privacy.' }
+    ],
+    edges: [
+      ['i_jac','i_mor'],['i_jac','i_irv'],['i_jac','i_jos'],
+      ['i_mor','i_har'],['i_mor','i_liv_mor'],
+      ['i_har','i_jam'],['i_har','i_liv_har'],
+      ['i_jam','i_liv_jam'],
+      ['i_jos','i_liv_jos']
+    ]
   }
 };
