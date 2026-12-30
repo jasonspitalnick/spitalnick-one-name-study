@@ -267,22 +267,22 @@ window.STUDY_DATA = {
     },
     {
       id: "illintsi",
-      name: "Illintsi",
+      name: "Illintsi & Raihorod",
       region: "Ukraine",
       regionKey: "ukraine",
       lat: 49.10,
       lon: 29.21,
-      usWeight: 18,
-      euroWeight: 6,
-      spellings: "Spitolnick, Spitalnick",
-      destinations: "Brooklyn & Tampa, FL",
-      usStory: "Home of the Spitolnick spelling branch: Morris (Moiche) Spitalnick emigrated from Illintsi in Kiev Governorate to Brooklyn in the 1920s, married Eva Bloom in 1928, and later settled in Tampa, Florida.",
-      euroStory: "Located in Lipovets district of historic Kiev Governorate (modern Vinnytsia Oblast, Ukraine), immediately north of the Uman–Terlytsia cluster.",
+      usWeight: 26,
+      euroWeight: 8,
+      spellings: "Spitolnick, Spitalnick, Spitalnik",
+      destinations: "Brooklyn, NY · Tampa & Port St. Lucie, FL",
+      usStory: "Home of the Spitolnick spelling branch: Jacob (Jankel) and Rosie Shapiro's son Morris (Moiche) Spitalnik traveled from Raihorod/Illintsi via Bucharest on the S.S. Saxonia in 1923, married Eva Bloom in Brooklyn in 1928, and later settled in Tampa, Florida.",
+      euroStory: "Illintsi (Linitz) and neighboring Raihorod sit ~25 km apart in Vinnytsia Oblast (historic Kiev Governorate, Ukraine), immediately north of the Uman–Terlytsia cluster.",
       usFamilies: [
-        { name: "Morris (Moiche) Spitolnick (1904–1984) & Eva Bloom (1907–1997)", places: "Brooklyn, NY › Tampa, FL", detail: "Born Feb. 15, 1904 in Illintsi, Lipovets district, Kiev Governorate (NY federal naturalization record & SSDI); married Eva Bloom in Manhattan (Jan. 1928); died Nov. 1984 in Hillsborough County, FL. Son Harold Spitolnick (1929–2019, USMC) settled in Tampa." }
+        { name: "Jacob (Jankel) Spitalnik & Rosie Shapiro → Morris (1904–1984) & Irving (b. 1911)", places: "Brooklyn, NY › Tampa & Port St. Lucie, FL", detail: "Morris (Moiche) Spitolnick (b. Feb. 15, 1904, Linitz/Raihorod; arrived Sept. 6, 1923 on S.S. Saxonia from Bucharest to join father Jankel in Brooklyn; naturalized 1954 Pet. #519462; d. Nov. 17, 1984, Tampa) married Eva Bloom (1907–1997, Brooklyn Jan. 1928); sons Harold S. (1929–2019, m. Constance Cohen 1951; son Jamie Seth 1958–2006) and Harvey (b. 1938). Brother Irving Spitolnick (b. 1911) married Sadie Sue Gostnick in Brooklyn (Oct. 1937), naming the same parents." }
       ],
       euroFamilies: [
-        { name: "Illintsi (Lipovets District)", places: "Illintsi, Ukraine", detail: "Historic Kiev Governorate shtetl documented via Morris Spitalnick's federal naturalization records." }
+        { name: "Illintsi (Linitz) & Raihorod", places: "Vinnytsia Oblast, Ukraine", detail: "Historic Kiev Governorate shtetls documented via Morris Spitolnick's 1923 S.S. Saxonia manifest (Raihorod) and 1954 Brooklyn naturalization petition (Linitz)." }
       ]
     },
     {
@@ -299,7 +299,7 @@ window.STUDY_DATA = {
       usStory: "The easternmost bridged town in the study, across the Dnieper River in Poltava province.",
       euroStory: "A smaller Left-Bank Ukrainian Jewish community east of the Dnieper.",
       usFamilies: [
-        { name: "David Spetalnick (1875–1930) & Mary Balachorery", places: "Philadelphia, Atlantic City & Florida", detail: "Sailed from Hamburg in May 1904 on the S.S. Pretoria. Sons: Theodore H. Spitalnick (1906–1939, PA → NJ; son David A. Spitalnick 1935/36–2019, Atlantic City) and Joseph Spitalnick (1911–1984, NJ → FL)." }
+        { name: "David Spetalnick (1875–1930) & Mary Balachorery", places: "Philadelphia, Atlantic City & Florida", detail: "Sailed from Hamburg in May 1904 on the S.S. Pretoria. Children: Theodore H. Spitalnick (1906–1939, PA → NJ; son David A. Spitalnick 1935/36–2019, Atlantic City attorney), Joseph Spitalnick (1911–1984, m. Alice Rothman 1938 Vineland; daughter Nancy Ruth Mazin 1945–2018, Ventnor NJ attorney), and Betty D. Becker (m. 1933)." }
       ],
       euroFamilies: [
         { name: "Kobelyaki 19th-Century Records", places: "Kobelyaki, Poltava", detail: "Home town of David Spetalnick prior to his 1904 departure." }
@@ -371,13 +371,6 @@ window.STUDY_DATA = {
     }
   ],
   unplacedHistorical: [
-    {
-      name: "Morris Spitolnick / Spitalnick (1903–1984) & Eva Bloom (1907–1997)",
-      places: "Brooklyn, NY & Tampa / Port St. Lucie, FL",
-      detail: "Arrived 1923 from Russia (naturalized 1954 as Morris Spitalnick; wife Eva Bloom born Ostrow). Sons: Harold Spitolnick (1929–2019, USMC, m. Connie) and Harvey. Siblings included Joseph, Irving, and Jennie Zebof. Exact Russian town still being researched.",
-      townName: "Russia (town TBD)",
-      region: "U.S. Branch"
-    },
     {
       name: "Morris (b. ~1853) › Jacob (c.1872–1919) & Annie Spitalnick (b. ~1875)",
       places: "St George in the East / Stepney, London, England",
