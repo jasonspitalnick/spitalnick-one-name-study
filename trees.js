@@ -122,18 +122,18 @@ window.TOWN_TREES = {
       { id: 't_nat', x: 170, y: 158, w: 120, h: 54, title: 'Nathan', sub: '1898–1972 · CT', tone: 'teal', status: 'emigrated', note: 'Nathan Spitalnick (1898–1972) & Mae Hahn Spitalnick, Hartford, CT.' },
       { id: 't_wil', x: 295, y: 158, w: 106, h: 54, title: 'William', sub: '1900–2000 · NJ', tone: 'teal', status: 'emigrated', note: 'William Spitalnick (1900–2000), Toms River, NJ.' },
       { id: 't_ber', x: 410, y: 158, w: 104, h: 54, title: 'Bertha Baum', sub: '1902–2005 · NJ', tone: 'teal', status: 'emigrated', note: 'Bertha Spitalnick Baum (1902–2005), Somers Point, NJ.' },
-      { id: 't_edw', x: 525, y: 158, w: 106, h: 54, title: 'Edward', sub: '1904–1975 · NJ', tone: 'teal', status: 'emigrated', note: 'Edward Spitalnick (1904–1975), Union, NJ.' },
+      { id: 't_edw', x: 525, y: 158, w: 106, h: 54, title: 'Edward', sub: '1904–1975 · NJ', tone: 'teal', status: 'emigrated', note: 'Edward Spitalnick (1904–1975, Union, NJ; Star-Ledger Nov. 6, 1975); married Jennie Kravetsky Weisbart (1911–1985); daughters Beverly, Judith Zeider, and Eileen Paraa.' },
       { id: 't_ida', x: 632, y: 158, w: 88, h: 54, title: 'Ida Lazer', sub: 'NJ / CT', tone: 'teal', status: 'emigrated', note: 'Ida Spitalnick Lazer (m. Alex Lazer).' },
-      { id: 't_alv', x: 64, y: 274, w: 104, h: 52, title: 'Alvin E.', sub: '1922–2005 · FL', tone: 'teal', status: 'emigrated', note: 'Alvin E. Spitalnick (1922–2005, Delray Beach, FL), son of Nathan & Mae.' },
-      { id: 't_ade', x: 176, y: 274, w: 104, h: 52, title: 'Adele Slitt', sub: '1928–2010 · FL', tone: 'teal', status: 'emigrated', note: 'Adele Rita Spitalnick Slitt (1928–2010, Delray Beach, FL), daughter of Nathan & Mae.' },
-      { id: 't_ele', x: 296, y: 274, w: 120, h: 52, title: 'Eleanor Rosenblatt', sub: '1930–2012 · CT', tone: 'teal', status: 'emigrated', note: 'Eleanor Spitalnick Rosenblatt (1930–2012, Bristol, CT), daughter of Nathan & Mae.' },
+      { id: 't_alv', x: 64, y: 274, w: 104, h: 52, title: 'Alvin E.', sub: '1922–2005 · FL', tone: 'teal', status: 'emigrated', note: 'Alvin E. Spitalnick (1922–2005, Delray Beach, FL; m. Winifred Ruth Ziff, Hartford Courant Apr. 25, 1948), son of Nathan & Mae.' },
+      { id: 't_ade', x: 176, y: 274, w: 104, h: 52, title: 'Adele Slitt', sub: '1928–2010 · FL', tone: 'teal', status: 'emigrated', note: 'Adele Rita Spitalnick Slitt (1928–2010, Delray Beach, FL; m. Aaron Paul Slitt Mar. 9, 1952, Hartford Courant), daughter of Nathan & Mae.' },
+      { id: 't_ele', x: 296, y: 274, w: 120, h: 52, title: 'Eleanor Rosenblatt', sub: '1930–2012 · CT', tone: 'teal', status: 'emigrated', note: 'Eleanor H. Spitalnick Rosenblatt (1930–2012, Bristol, CT; m. Marvin Rosenblatt 1953–54, Hartford Courant), daughter of Nathan & Mae.' },
       { id: 't_bev', x: 525, y: 274, w: 126, h: 52, title: 'Beverly Conley', sub: '1927–2001 · CA', tone: 'teal', status: 'emigrated', note: 'Beverly Nadine Spitalnick Conley (1927–2001, San Mateo, CA), daughter of Edward.' },
       { id: 't_liv_alv', x: 64, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Alvin E. Spitalnick. Names and personal details are withheld for privacy.' },
       { id: 't_liv_ade', x: 176, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Adele Spitalnick Slitt. Names and personal details are withheld for privacy.' },
 
       // Branch 2 (Indigo): Harry Herschel & Rose (Newark / Maplewood)
       { id: 't_har', x: 888, y: 42, w: 245, h: 56, title: 'Harry Herschel & Rose', sub: '1883–1967 · Newark / Maplewood', tone: 'indigo', status: 'emigrated', note: 'Brother of Abraham Spitalnick; naturalized in Newark in 1924.' },
-      { id: 't_ray', x: 780, y: 158, w: 122, h: 54, title: 'Raymond', sub: '1912–1966 · NJ', tone: 'indigo', status: 'emigrated', note: 'Raymond Spitalnick (1912–1966, Maplewood, NJ; m. Evelyn Feins Hyman).' },
+      { id: 't_ray', x: 780, y: 158, w: 122, h: 54, title: 'Dr. Raymond', sub: '1912–1966 · NJ', tone: 'indigo', status: 'emigrated', note: 'Dr. Raymond Spitalnick (1912–1966, Maplewood, NJ; married Evelyn Feins Dec. 27, 1942 in Newark, Daily Home News & Star-Ledger Aug. 22, 1966; Evelyn later married Joseph Hyman).' },
       { id: 't_jos', x: 902, y: 158, w: 96, h: 54, title: 'Joseph', sub: 'New Jersey', tone: 'indigo', status: 'emigrated', note: 'Joseph Spitalnick, son of Harry Herschel & Rose.' },
       { id: 't_don', x: 1006, y: 158, w: 96, h: 54, title: 'Donald', sub: 'New Jersey', tone: 'indigo', status: 'emigrated', note: 'Donald Spitalnick, son of Harry Herschel & Rose.' },
       { id: 't_liv_ray', x: 780, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Raymond Spitalnick. Names and personal details are withheld for privacy.' },
@@ -149,7 +149,7 @@ window.TOWN_TREES = {
       { id: 't_cha', x: 1418, y: 158, w: 100, h: 54, title: 'Charles', sub: 'b. 1898 · NY/LA', tone: 'rose', status: 'emigrated', note: 'Charles Spitalnick (b. 1898; m. Edith Rosenblatt/Ross, 1918 Manhattan).' },
       { id: 't_hry', x: 1528, y: 158, w: 102, h: 54, title: 'Harry', sub: '1906–1979 · NY', tone: 'rose', status: 'emigrated', note: 'Harry Spitalnick (1906–1979, Brooklyn; m. Rebecca "Reba" Liebman).' },
       { id: 't_sam', x: 1630, y: 158, w: 86, h: 54, title: 'Samuel', sub: 'Brooklyn', tone: 'rose', status: 'emigrated', note: 'Samuel Spitalnick, son of Max & Gussie.' },
-      { id: 't_hym', x: 1726, y: 158, w: 94, h: 54, title: 'Hyman J.', sub: '1916–1992 · FL', tone: 'rose', status: 'emigrated', note: 'Hyman J. Spitalnick (1916–1992, Miami, FL), son of Max & Gussie.' },
+      { id: 't_hym', x: 1726, y: 158, w: 94, h: 54, title: 'Hyman J.', sub: '1916–1992 · FL', tone: 'rose', status: 'emigrated', note: 'Hyman J. Spitalnick (1916–1992, Miami, FL; wives Roslyn and Estelle; children Nan Keenan and Michael), son of Max & Gussie.' },
       { id: 't_mel', x: 1418, y: 274, w: 112, h: 52, title: 'Melvin R.', sub: '1923–2001 · CA', tone: 'rose', status: 'emigrated', note: 'Melvin R. Spitalnick (1923–2001, North Hollywood, CA), son of Charles & Edith.' },
       { id: 't_cla', x: 1538, y: 274, w: 114, h: 52, title: 'Claire Korman', sub: '1929–2004 · FL', tone: 'rose', status: 'emigrated', note: 'Claire Spitalnick Korman (1929–2004, Hollywood, FL), daughter of Harry & Reba.' },
 
@@ -180,19 +180,21 @@ window.TOWN_TREES = {
     defaultNote: "<strong>Minsk &amp; Davydovka, Belarus:</strong> Three emigrant branches trace to Minsk — Hornell/Rochester NY (Spitulnik), Scranton PA (Spitalnick / Spencer), and St Marylebone, London. The Hornell and Scranton branches later united in marriage.",
     nodes: [
       // Branch 1 (Teal): Frank & Rose Cominsky Spitulnik (Hornell / Rochester, NY)
-      { id: 'm_frk', x: 260, y: 42, w: 260, h: 56, title: 'Frank & Rose Cominsky Spitulnik', sub: '1886–1956 · Hornell / Rochester, NY', tone: 'teal', status: 'emigrated', note: 'Emigrated from Minsk, Belarus and settled in Hornell and Rochester in western New York.' },
-      { id: 'm_har', x: 100, y: 158, w: 120, h: 54, title: 'Harry H.', sub: '1919–1971 · NY', tone: 'teal', status: 'emigrated', note: 'Harry H. Spitulnik (1919–1971), son of Frank & Rose.' },
-      { id: 'm_sol', x: 240, y: 158, w: 136, h: 54, title: 'Sol J. & Florence', sub: 'm. Florence Legumsky', tone: 'teal', status: 'emigrated', note: 'Sol J. Spitulnik & Florence Legumsky; children Jerry E. Spitulnik and Susan Spitulnik Platt (d. 2020).' },
-      { id: 'm_ben', x: 400, y: 158, w: 150, h: 54, title: 'Ben & Dorothy', sub: 'm. Dorothy (Scranton)', tone: 'teal', status: 'emigrated', note: 'Ben Spitulnik of Hornell married Dorothy Spitalnick of Scranton, PA — uniting the two Minsk-origin American branches.' },
-      { id: 'm_jer', x: 180, y: 274, w: 112, h: 52, title: 'Jerry E.', sub: 'Deceased · NY', tone: 'teal', status: 'emigrated', note: 'Jerry E. Spitulnik, son of Sol J. & Florence Legumsky Spitulnik.' },
-      { id: 'm_sus', x: 306, y: 274, w: 116, h: 52, title: 'Susan Platt', sub: 'd. 2020 · NY', tone: 'teal', status: 'emigrated', note: 'Susan Spitulnik Platt (d. 2020), daughter of Sol J. & Florence Legumsky Spitulnik.' },
+      { id: 'm_frk', x: 260, y: 42, w: 260, h: 56, title: 'Frank & Rose Cominsky Spitulnik', sub: '1886–1956 · Hornell / Rochester, NY', tone: 'teal', status: 'emigrated', note: 'Emigrated from Minsk, Belarus and settled in Hornell and Rochester in western New York. Children included Isadore (m. Dorothy Gimple 1937), Ben, Harry, Sol, Myer, and Pauline (m. Howard Kaplan 1961).' },
+      { id: 'm_har', x: 100, y: 158, w: 120, h: 54, title: 'Harry H.', sub: '1919–1971 · NY', tone: 'teal', status: 'emigrated', note: 'Harry H. Spitulnik (1919–1971; m. Rissel Horn, June/July 1946, Scranton Times-Tribune), son of Frank & Rose.' },
+      { id: 'm_sol', x: 240, y: 158, w: 136, h: 54, title: 'Sol J. & Florence', sub: 'm. Florence Legumsky', tone: 'teal', status: 'emigrated', note: 'Sol J. Spitulnik & Florence Legumsky; children Jerry E. Spitulnik (d. 2016) and Susan Spitulnik Platt (d. 2020).' },
+      { id: 'm_ben', x: 400, y: 158, w: 150, h: 54, title: 'Ben & Dorothy', sub: 'm. 1938/39 (Scranton)', tone: 'teal', status: 'emigrated', note: 'Ben Spitulnik of Hornell married Dorothy Spitalnick of Scranton, PA (Dec. 1938 / Mar. 1939, Scranton Tribune) — uniting the two Minsk-origin American branches. Children: Jack (1942–2017), Arlene Jablon, and Richard.' },
+      { id: 'm_jer', x: 150, y: 274, w: 112, h: 52, title: 'Jerry E.', sub: 'd. 2016 · MD', tone: 'teal', status: 'emigrated', note: 'Jerry E. Spitulnik (d. Oct. 10, 2016, Baltimore Sun; m. Lois Attman Aug. 1965, Harrisburg), son of Sol J. & Florence.' },
+      { id: 'm_sus', x: 276, y: 274, w: 116, h: 52, title: 'Susan Platt', sub: 'd. 2020 · NY', tone: 'teal', status: 'emigrated', note: 'Susan P. Spitulnik Platt (d. 2020; m. Allen Abraham Platt 1961–62, Rochester Times-Union), daughter of Sol J. & Florence.' },
+      { id: 'm_jck', x: 416, y: 274, w: 128, h: 52, title: 'Jack Spitulnik', sub: '1942–2017 · NY/FL', tone: 'teal', status: 'emigrated', note: 'Jack Spitulnik (d. May 7, 2017, Sarasota, age 75; m. Gail M. Rousso July 1968, Rochester Democrat and Chronicle), son of Ben & Dorothy.' },
+      { id: 'm_liv_jck', x: 416, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Jack Spitulnik. Names and personal details are withheld for privacy.' },
 
       // Branch 2 (Indigo): Joseph R. & Sara Chertok (Scranton / LA / Miami)
       { id: 'm_jos', x: 870, y: 42, w: 270, h: 56, title: 'Joseph R. & Sara Chertok', sub: '1886–1972 · Scranton › LA / Miami', tone: 'indigo', status: 'emigrated', note: 'Joseph R. Spitalnick (Getzel Spetalnek) arrived 1907 from Davydovka / Minsk on the S.S. Friesland. Two sons (Morry and Lionel) changed their surname to Spencer.' },
-      { id: 'm_mry', x: 595, y: 158, w: 114, h: 54, title: 'Morry Spencer', sub: '1910–1992 · CA', tone: 'indigo', status: 'emigrated', note: 'Morry (Morris) Spitalnick → Spencer (1910–1992, Orange County, CA; m. Sara Rosenblum).' },
+      { id: 'm_mry', x: 595, y: 158, w: 114, h: 54, title: 'Morry Spencer', sub: '1910–1992 · CA', tone: 'indigo', status: 'emigrated', note: 'Morry (Morris) Spitalnick → Spencer (1910–1992, Orange County, CA; m. Sara Lillian Rosenblum Nov. 24, 1932, Scranton Republican).' },
       { id: 'm_mil', x: 708, y: 158, w: 98, h: 54, title: 'Mildred Allen', sub: '1912–1989 · PA', tone: 'indigo', status: 'emigrated', note: 'Mildred Spitalnick Rosenberg Allen (1912–1989, Scranton, PA).' },
-      { id: 'm_ade', x: 816, y: 158, w: 102, h: 54, title: 'Adele Book', sub: 'later Baldinger', tone: 'indigo', status: 'emigrated', note: 'Adele Spitalnick married George Book in 1939 (later Adele Baldinger); mother of Samuel H. Book (1940–2016).' },
-      { id: 'm_lio', x: 932, y: 158, w: 116, h: 54, title: 'Lionel Spencer', sub: '1923–2020 · FL', tone: 'indigo', status: 'emigrated', note: 'Lionel L. Spitalnick → Lionel P. Spencer (1923–2020, Delray Beach, FL).' },
+      { id: 'm_ade', x: 816, y: 158, w: 102, h: 54, title: 'Adele Book', sub: 'later Baldinger', tone: 'indigo', status: 'emigrated', note: 'Adele Spitalnick married George Book June 5, 1939 and Harold Baldinger Feb. 24, 1964 (Scranton Tribune); mother of Samuel H. Book (1940–2016).' },
+      { id: 'm_lio', x: 932, y: 158, w: 116, h: 54, title: 'Lionel Spencer', sub: '1923–2020 · FL', tone: 'indigo', status: 'emigrated', note: 'Lionel L. Spitalnick → Lionel P. Spencer (1923–2020, Delray Beach, FL; m. Marion Huttler Mar. 1951, Scranton Times-Tribune).' },
       { id: 'm_dav', x: 1044, y: 158, w: 96, h: 54, title: 'David', sub: '1926–2016 · FL', tone: 'indigo', status: 'emigrated', note: 'David Spitalnick (1926–2016, Scranton → Davie, FL).' },
       { id: 'm_dor', x: 1152, y: 158, w: 108, h: 54, title: 'Dorothy Spitulnik', sub: 'm. Ben (Hornell)', tone: 'indigo', status: 'emigrated', note: 'Dorothy ("Little Dorothy") Spitalnick of Scranton married Ben Spitulnik of Hornell, NY.' },
       { id: 'm_sbk', x: 816, y: 274, w: 116, h: 52, title: 'Samuel H. Book', sub: '1940–2016 · MD', tone: 'indigo', status: 'emigrated', note: 'Samuel H. Book (1940–2016, Cabin John, MD), son of Adele Spitalnick & George Book.' },
@@ -209,7 +211,7 @@ window.TOWN_TREES = {
     ],
     edges: [
       ['m_frk','m_har'],['m_frk','m_sol'],['m_frk','m_ben'],
-      ['m_sol','m_jer'],['m_sol','m_sus'],
+      ['m_sol','m_jer'],['m_sol','m_sus'],['m_ben','m_jck'],['m_jck','m_liv_jck'],
       ['m_jos','m_mry'],['m_jos','m_mil'],['m_jos','m_ade'],['m_jos','m_lio'],['m_jos','m_dav'],['m_jos','m_dor'],
       ['m_ade','m_sbk'],['m_lio','m_don'],['m_lio','m_liv_lio'],['m_don','m_liv_don'],
       ['m_lon','m_mor'],['m_lon','m_sam'],['m_lon','m_sop'],['m_lon','m_ann']
@@ -298,7 +300,7 @@ window.TOWN_TREES = {
       { id: 'b_liv_sibs', x: 650, y: 390, w: 104, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living children of Sam & Freida Spitalnic in the United States.' },
 
       // Row 5 & 6 under Sam & Freida's children
-      { id: 'b_bar', x: 100, y: 492, w: 150, h: 52, title: 'Barry Allen', sub: '1951–2006 · NY', tone: 'amber', status: 'emigrated', note: 'Barry Allen Spitalnic (May 20, 1951 – Jan. 4, 2006, Yonkers, NY), son of Louis & Ida Rae Lieberman.' },
+      { id: 'b_bar', x: 100, y: 492, w: 150, h: 52, title: 'Barry Allen', sub: '1951–2006 · NY', tone: 'amber', status: 'emigrated', note: 'Barry Allen Spitalnic (May 20, 1951, Bronx – Jan. 4, 2006, Yonkers, NY; Journal News Jan. 6, 2006; wife Marian, sister Diane Di Paola), son of Louis & Ida Rae Lieberman.' },
       { id: 'b_liv_usa', x: 100, y: 572, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in the United States from Barry Allen Spitalnic.' },
       { id: 'b_liv_fra', x: 266, y: 492, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in the United States from Frances Spitalnic Calef / Frank.' },
       { id: 'b_liv_cha', x: 528, y: 492, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'amber', status: 'living', note: 'Anonymized living descendants in the United States from Charles Spitalnic.' },
@@ -306,8 +308,8 @@ window.TOWN_TREES = {
 
       // Branch 2 (Teal): Isaac (Jack) & Leah (Ataki/Soroca -> London -> Winnipeg -> Minneapolis)
       { id: 'b_isa', x: 1580, y: 42, w: 265, h: 56, title: 'Isaac ("Jack") & Leah Spitalnick', sub: '1882–1968 · London › Winnipeg › MN', tone: 'teal', status: 'emigrated', note: 'Son of Moshe; lived in Mile End, London (1911), sailed to Montreal on S.S. Virginian (1912) for Winnipeg, then settled in Minneapolis and California.' },
-      { id: 'b_mil', x: 1430, y: 158, w: 140, h: 54, title: 'Mildred Kapel', sub: '1911–2010 · London › CA', tone: 'teal', status: 'emigrated', note: 'Mildred Spitalnick Kapel (1911–2010), born London, lived Fargo/Minneapolis and California.' },
-      { id: 'b_ros', x: 1585, y: 158, w: 140, h: 54, title: 'Rose Stillman', sub: '1913–1979 · Winnipeg › MN', tone: 'teal', status: 'emigrated', note: 'Rose Spitalnick Stillman (1913–1979), born Winnipeg, Manitoba; married David Stillman.' },
+      { id: 'b_mil', x: 1430, y: 158, w: 140, h: 54, title: 'Mildred Kapel', sub: '1911–2010 · London › CA', tone: 'teal', status: 'emigrated', note: 'Mildred Spitalnick Kapel (1911–2010), born London; married Ben Kapelovitz (Minneapolis Star Tribune July 15, 1934); lived Fargo/Minneapolis and California.' },
+      { id: 'b_ros', x: 1585, y: 158, w: 140, h: 54, title: 'Rose Stillman', sub: '1913–1979 · Winnipeg › MN', tone: 'teal', status: 'emigrated', note: 'Rose Spitalnick Stillman (1913–1979), born Winnipeg, Manitoba; married David Stillman (Minneapolis Star Tribune Dec. 1935 / July 1936).' },
       { id: 'b_sar', x: 1730, y: 158, w: 118, h: 54, title: 'Sarah', sub: '1915–1915 · MN', tone: 'teal', status: 'emigrated', note: 'Sarah Spitalnick (1915–1915, Minneapolis, MN), infant daughter of Isaac & Leah.' },
 
       // Branch 3 (Rose): Alick & Hana Spitalnic (Soroca -> Melbourne, Australia)
@@ -315,7 +317,7 @@ window.TOWN_TREES = {
       { id: 'b_sop', x: 1955, y: 158, w: 136, h: 54, title: 'Sophie Lipp', sub: '1926–2023 · Melb.', tone: 'rose', status: 'emigrated', note: 'Sophie Spitalnic Lipp (Aug. 20, 1926 – Nov. 22, 2023); married Leonardus Lipp at Temple Beth Israel, Melbourne in Dec. 1945.' },
       { id: 'b_jef', x: 1955, y: 274, w: 132, h: 52, title: 'Dr. Jeffrey Lipp', sub: '1951–1997 · Melb.', tone: 'rose', status: 'emigrated', note: 'Dr. Jeffrey Lipp (Nov. 6, 1951 – Aug. 9, 1997, Melbourne), son of Sophie Spitalnic & Leon Lipp.' },
       { id: 'b_mor', x: 2155, y: 158, w: 150, h: 54, title: 'Maurice ("Morry")', sub: '1928–2017 · Melb.', tone: 'rose', status: 'emigrated', note: 'Maurice "Morry" Spitalnic (Aug. 16, 1928, Soroca – Apr. 8, 2017, Melbourne); married Simone Rochman in 1951.' },
-      { id: 'b_sol', x: 2345, y: 158, w: 148, h: 54, title: 'Solomon ("Sol")', sub: '1932–2016 · Melb.', tone: 'rose', status: 'emigrated', note: 'Solomon "Sol" Spitalnic (Jan. 13, 1932 – July 19, 2016, Melbourne); married Ellen Beer in 1956.' },
+      { id: 'b_sol', x: 2345, y: 158, w: 148, h: 54, title: 'Solomon ("Sol")', sub: '1932–2016 · Melb.', tone: 'rose', status: 'emigrated', note: 'Solomon "Sol" Spitalnic (Jan. 13, 1932 – July 19, 2016, Melbourne; married Ellen Beer in 1956; remembered in the Australian Jewish News July 28, 2016 boxing tribute).' },
       { id: 'b_liv_mor', x: 2155, y: 274, w: 128, h: 34, title: 'Living | Australia', sub: '', tone: 'rose', status: 'living', note: 'Anonymized living descendants in Australia from Maurice & Simone Spitalnic.' },
       { id: 'b_liv_sol', x: 2345, y: 274, w: 128, h: 34, title: 'Living | Australia', sub: '', tone: 'rose', status: 'living', note: 'Anonymized living descendants in Australia from Solomon & Ellen Spitalnic.' }
     ],
@@ -346,12 +348,12 @@ window.TOWN_TREES = {
       { id: 'v_twins', x: 1730, y: 274, w: 245, h: 52, title: 'Motka & Meer', sub: 'Twin sons · age 12 in 1873', tone: 'amber', status: 'record', note: 'Both boys appear with their parents in the <a href="https://www.familysearch.org/ark:/61903/3:1:3QHN-G769-N937">original household schedule</a>.' },
       // Branch 1 (Teal): Louis & Molly (Yonkers, NY)
       { id: 'v_lou', x: 340, y: 42, w: 230, h: 56, title: 'Louis & Molly Spitalnik', sub: 'b. ~1890 · Vilna › Yonkers, NY', tone: 'teal', status: 'emigrated', note: 'Louis Spitalnik (b. ~1890, Vilna) and wife Molly; settled in Yonkers, New York.' },
-      { id: 'v_phi', x: 110, y: 158, w: 124, h: 54, title: 'Philip', sub: '1908–1989 · NY/FL', tone: 'teal', status: 'emigrated', note: 'Philip Spitalnik (1908–1989, NY → FL), son of Louis & Molly.' },
-      { id: 'v_jac', x: 265, y: 158, w: 124, h: 54, title: 'Jack', sub: '1912–1987 · NY', tone: 'teal', status: 'emigrated', note: 'Jack Spitalnik (1912–1987, Yonkers, NY), son of Louis & Molly.' },
-      { id: 'v_ida', x: 420, y: 158, w: 132, h: 54, title: 'Ida Goldstein', sub: '1914–2008 · NY/FL', tone: 'teal', status: 'emigrated', note: 'Ida Spitalnik Goldstein (1914–2008, NY → FL), daughter of Louis & Molly.' },
-      { id: 'v_pau', x: 580, y: 158, w: 132, h: 54, title: 'Paul Spencer', sub: 'Name change · NY', tone: 'teal', status: 'emigrated', note: 'Paul Spitalnik adopted the surname Spencer (identified in sister Ida Goldstein\'s 2008 obituary).' },
-      { id: 'v_che', x: 110, y: 274, w: 132, h: 52, title: 'Cherie Becker', sub: '1936–1999 · NY/FL', tone: 'teal', status: 'emigrated', note: 'Cherie Rhoda Spitalnik Becker (1936–1999, NY → FL), daughter of Philip Spitalnik.' },
-      { id: 'v_jef', x: 265, y: 274, w: 132, h: 52, title: 'Jeffrey Spitalnik', sub: '1939–2009 · NY', tone: 'teal', status: 'emigrated', note: 'Jeffrey H. Spitalnik (1939–2009, NY), son of Jack Spitalnik.' },
+      { id: 'v_phi', x: 110, y: 158, w: 124, h: 54, title: 'Philip', sub: '1908–1989 · NY/FL', tone: 'teal', status: 'emigrated', note: 'Philip Spitalnik (1908–1989, NY → FL; m. Sara Uttan June 12, 1932, Yonkers Herald Statesman; children Cherie Becker, Jeffrey, and Peter Michael), son of Louis & Molly.' },
+      { id: 'v_jac', x: 265, y: 158, w: 124, h: 54, title: 'Jack', sub: '1912–1987 · NY', tone: 'teal', status: 'emigrated', note: 'Jack Spitalnik (1912–1987, Yonkers, NY; m. Alice Friedman Jan. 1936, Herald Statesman; children Jeffrey Harold, Dale Ruth, and Jane Ellen), son of Louis & Molly.' },
+      { id: 'v_ida', x: 420, y: 158, w: 132, h: 54, title: 'Ida Goldstein', sub: '1914–2008 · NY/FL', tone: 'teal', status: 'emigrated', note: 'Ida Spitalnik Goldstein (1914–2008, NY → FL; m. Murray Goldstein Feb. 2, 1941, Herald Statesman, also naming brother Louis Irving), daughter of Louis & Molly.' },
+      { id: 'v_pau', x: 580, y: 158, w: 140, h: 54, title: 'Paul Chase / Spencer', sub: 'Name change · NY', tone: 'teal', status: 'emigrated', note: 'Paul Spitalnik married Loraine Cole in 1954 as Paul Chase (Yonkers Herald Statesman Aug. 30, 1954, naming father Louis and brother Philip); later listed as Paul Spencer in sister Ida Goldstein\'s 2008 obituary.' },
+      { id: 'v_che', x: 110, y: 274, w: 132, h: 52, title: 'Cherie Becker', sub: '1936–1999 · NY/FL', tone: 'teal', status: 'emigrated', note: 'Cherie Rhoda Spitalnik Becker (1936–1999, NY → FL; m. Arnold Becker 1958, Herald Statesman), daughter of Philip & Sara Uttan Spitalnik.' },
+      { id: 'v_jef', x: 265, y: 274, w: 132, h: 52, title: 'Jeffrey Spitalnik', sub: '1939–2009 · NY', tone: 'teal', status: 'emigrated', note: 'Jeffrey Harold Spitalnik (1939–2009, White Plains, NY; m. Gale Esther Werman Apr. 22, 1962, Herald Statesman), son of Jack & Alice Friedman Spitalnik.' },
       { id: 'v_liv_jef', x: 265, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Jeffrey Spitalnik.' },
       { id: 'v_liv_ida', x: 420, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'teal', status: 'living', note: 'Anonymized living descendants in the United States from Ida Spitalnik Goldstein.' },
 
