@@ -1365,5 +1365,226 @@ window.INDEXED_RECORDS = [
         "url": "https://funebres.eldia.com/edis/20081002/funebres2.htm"
       }
     ]
+  },
+  {
+    "name": "Oscar (Usher) Spitalnick — Kosher Butchers & NRA Press",
+    "dates": "1897–1990",
+    "lineage": "Elya Reuven & Sara Esther → Oscar",
+    "location": "Brooklyn & Great Neck, NY",
+    "town": "Petrikov",
+    "links": [
+      {
+        "label": "JTA Aug. 1930 (Clinton Hall)",
+        "url": "https://www.jta.org/archive/kosher-butchers-oppose-plan-to-have-them-licensed"
+      },
+      {
+        "label": "JTA Aug. 1934 (General Manager)",
+        "url": "https://www.jta.org/archive/butchers-rally-to-defense-of-indicted-chief"
+      },
+      {
+        "label": "JTA Jan. 1935 (Code Authority)",
+        "url": "https://www.jta.org/archive/butchers-elect-code-authority-of-11-members"
+      },
+      {
+        "label": "NRA The Blue Eagle (Feb. 1935)",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-Y3_N21_8-ca4050987c05e03ac7c57e6a658cd74f/pdf/GOVPUB-Y3_N21_8-ca4050987c05e03ac7c57e6a658cd74f.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "name": "Irving Spitalnick — Fashion Press & Trademarks",
+    "dates": "1931–2019",
+    "lineage": "Oscar & Eva → Irving",
+    "location": "New York & Great Neck, NY",
+    "town": "Petrikov",
+    "links": [
+      {
+        "label": "WWD Obituary (July 2019)",
+        "url": "https://wwd.com/business-news/markets/irving-spitalnick-entrepreneurial-fashion-executive-dies-at-1203219338/"
+      },
+      {
+        "label": "WWD 'Baring it' (Aug. 1986)",
+        "url": "https://drexel.edu/~/media/Files/westphal/About/directory/Kathi_Martin_Fashion_Design_press.ashx?la=en#page=10"
+      },
+      {
+        "label": "Los Angeles Times (Oct. 1986)",
+        "url": "https://www.latimes.com/archives/la-xpm-1986-10-17-vw-5492-story.html"
+      },
+      {
+        "label": "USPTO Official Gazette (2004)",
+        "url": "https://www.uspto.gov/web/trademarks/tmog/20040224_OG.pdf#page=806"
+      }
+    ]
+  },
+  {
+    "name": "Isaak Lvovich Shpitalnik",
+    "dates": "1929–2010",
+    "lineage": "Petrikov → Voronezh / Rossosh, Russia",
+    "location": "Voronezh, Russia",
+    "town": "Petrikov",
+    "links": [
+      {
+        "label": "Voronezh Encyclopedia",
+        "url": "https://vrnency.ru/vol-2/ve-2-sh/b-00107-sh"
+      }
+    ]
+  },
+  {
+    "name": "Morris (Moiche) Spitolnick",
+    "dates": "1904–1984",
+    "lineage": "Jacob & Rosie Shapiro → Morris (m. Eva Bloom)",
+    "location": "Brooklyn, NY → Tampa, FL",
+    "town": "Illintsi & Raihorod",
+    "links": [
+      {
+        "label": "1923 S.S. Saxonia Manifest",
+        "url": "https://www.familysearch.org/ark:/61903/1:1:JN6S-QJS"
+      },
+      {
+        "label": "1928 Brooklyn Marriage",
+        "url": "https://www.familysearch.org/ark:/61903/1:1:Q2C6-KDZS"
+      },
+      {
+        "label": "1954 Naturalization Pet. #519462",
+        "url": "https://www.familysearch.org/ark:/61903/1:1:6PCS-7ZDL"
+      },
+      {
+        "label": "1984 Florida Death Index",
+        "url": "https://www.familysearch.org/ark:/61903/1:1:VVDW-KX5"
+      }
+    ]
+  },
+  {
+    "name": "Irving Spitolnick",
+    "dates": "b. ~1911",
+    "lineage": "Jacob & Rosie Shapiro → Irving (m. Sadie Sue Gostnick)",
+    "location": "Brooklyn, NY",
+    "town": "Illintsi & Raihorod",
+    "links": [
+      {
+        "label": "1937 Brooklyn Marriage",
+        "url": "https://www.familysearch.org/ark:/61903/1:1:Q2CF-DDW6"
+      }
+    ]
+  },
+  {
+    "name": "Harold S. Spitolnick",
+    "dates": "1929–2019",
+    "lineage": "Morris & Eva Bloom → Harold (m. Constance Cohen)",
+    "location": "Brooklyn, NY → St. Petersburg, FL",
+    "town": "Illintsi & Raihorod",
+    "links": [
+      {
+        "label": "1951 Brooklyn Marriage",
+        "url": "https://www.familysearch.org/ark:/61903/1:1:QLST-2FDG"
+      },
+      {
+        "label": "2019 Obituary",
+        "url": "https://www.ancestry.com/search/collections/61843/records/661206207"
+      }
+    ]
+  },
+  {
+    "name": "Elias ('Eltzik') & Mina Milstein Spitalnik",
+    "dates": "d. 1982 / d. 1997",
+    "lineage": "Shapsha & Khana Krum → Elias (probable)",
+    "location": "Johannesburg, South Africa",
+    "town": "Širvintos & Bagaslaviškis",
+    "links": [
+      {
+        "label": "1937 Johannesburg Marriage",
+        "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS23-1SBD-5"
+      },
+      {
+        "label": "Elias Gravestone (U-827)",
+        "url": "https://media.jhbchev.co.za/grave-images/U/U-827-001.jpg"
+      },
+      {
+        "label": "Minnie Gravestone (U-818)",
+        "url": "https://media.jhbchev.co.za/grave-images/U/U-818-D-001.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Movsha Itsek Spitalnik",
+    "dates": "b. 1893",
+    "lineage": "Shapsha & Khana Krum → Movsha Itsek (m. Rasel Shliom 1927)",
+    "location": "Vilnius / Vadokliai, Lithuania",
+    "town": "Širvintos & Bagaslaviškis",
+    "links": [
+      {
+        "label": "LitvakSIG (LVIA/1817/1/167)",
+        "url": "https://www.litvaksig.org/all-lithuania-database/"
+      }
+    ]
+  },
+  {
+    "name": "Jack & Betty Berlowitz Spitalnik",
+    "dates": "b. 1904 / d. 1963",
+    "lineage": "Joseph & Rose Katz → Jack (daughter Phyllis 1935–2020)",
+    "location": "Brooklyn & Bronx, NY",
+    "town": "Kovno (Kaunas)",
+    "links": [
+      {
+        "label": "1934 Brooklyn Marriage #13005",
+        "url": "https://a860-historicalvitalrecords.nyc.gov/"
+      }
+    ]
+  },
+  {
+    "name": "Leonard Spitalnik (Leybel Velvel ben Yakov)",
+    "dates": "1924–1990",
+    "lineage": "Jacob & Rose Sivek → Leonard",
+    "location": "New Rochelle, NY",
+    "town": "Grodno & Janów",
+    "links": [
+      {
+        "label": "Bialystoker Center Yahrzeit",
+        "url": "https://kehilalinks.jewishgen.org/bialygen/YahrzeitS.htm"
+      }
+    ]
+  },
+  {
+    "name": "Israel Aharon & Dvora Merzer Szpitalnik",
+    "dates": "1915–2017 / d. 1986",
+    "lineage": "Odrzywół, Poland → Ramla, Israel",
+    "location": "Ramla, Israel",
+    "town": "Odrzywół & Łódź",
+    "links": [
+      {
+        "label": "Biłgoraj/Ramla Family History",
+        "url": "https://www.bil-is.com/Family%20-%20Merzer-Fierman-Shtruzer-Lax-Gliklich-Shpitalnik.pdf#page=1"
+      },
+      {
+        "label": "Avelim Notice (2017)",
+        "url": "https://avelim.co.il/%D7%99%D7%A9%D7%A8%D7%90%D7%9C-%D7%A9%D7%A4%D7%99%D7%98%D7%9C%D7%A0%D7%99%D7%A7-%D7%96%D7%9C/"
+      }
+    ]
+  },
+  {
+    "name": "Frania Szpitalnik Burdowski & Pinchas (Pierre Spitaly)",
+    "dates": "b. 1925",
+    "lineage": "Szoel & Ita Frymeta Brumer → Frania & Pinchas",
+    "location": "Łódź → Feldafing DP Camp (1946)",
+    "town": "Odrzywół & Łódź",
+    "links": [
+      {
+        "label": "1946 Feldafing Wedding Photo",
+        "url": "https://klodawatribute.com/Bordowski3.html"
+      }
+    ]
+  },
+  {
+    "name": "Moisey & Sarra Molchanskaya Shpitalnik",
+    "dates": "1928–2003",
+    "lineage": "Girsh & Sura → Moisey, Isroel, Khana Vapniar",
+    "location": "Rîbnița → Chișinău, Moldova",
+    "town": "Ataki & Soroca",
+    "links": [
+      {
+        "label": "Centropa Oral History & Photos",
+        "url": "https://www.centropa.org/en/biography/sarra-shpitalnik"
+      }
+    ]
   }
 ];
