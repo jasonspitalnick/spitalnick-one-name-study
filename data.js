@@ -25,6 +25,7 @@ window.STUDY_DATA = {
         { name: "Shmuylo (Samul) Shpitalnik (b. ~1880) & Chaya", places: "Petrikov, Belarus › USSR, Israel & USA", detail: "Confirmed son of Elya Reuven and older brother of Oscar and Pinye. Eight children: Abram (b. ~1907, WWII colonel), Leib/Liev (b. 1908), Moishe, Herschel, Evsey (m. Bunya; d. Nov. 15, 1998, Haifa; son Yefim 1946–2015), Tola (killed in WWII), Chinye, and Soshnya/Sonia. Descendants live in the United States and Israel." },
         { name: "Pinye (Pinchus) Spitalnick (1904–1989) & Ginda Sadovsky", places: "Petrikov › Malakhovka (Moscow)", detail: "Son of Elya Reuven; survived the war and lived outside Moscow. Deceased son Felix (d. ~2016) and descendants in Moscow." },
         { name: "Chinya Spitalnick Falkovich (1896–1986) & Chariva Uretskaya (b. ~1900)", places: "Petrikov › Kursk, Russia", detail: "Daughters of Elya Reuven; Chinya evacuated east in 1942." },
+        { name: "Isaak Lvovich Shpitalnik (1929–2010)", places: "Petrikov, Belarus › Voronezh, Russia", detail: "Born July 1, 1929 in Petrikov; graduated Bauman Moscow State Technical University (1953), led major Soviet/Russian industrial construction (Honored Builder of the RSFSR, Honorary Citizen of Rossosh 1979); died May 26, 2010 in Voronezh. Relationship to Elya Reuven's line under investigation." },
         { name: "Four 1834–1858 Petrikov Census Houses (90 records)", places: "Petrikov, Belarus", detail: "Households of Mordukh ben Meer (b. 1774), Gets ben Dovid (b. 1784), Shloma ben Shmoylo (b. 1794), and Iosel' ben Yuda / Girsh ben Khaim." }
       ]
     },
@@ -361,11 +362,12 @@ window.STUDY_DATA = {
       usStory: "Very few families from central Poland emigrated to the United States; one documented survivor, Ita Spitalnik Fridman (b. 1914 in Odrzywół), reached Mandatory Palestine and naturalized in 1945.",
       euroStory: "Large Polish Szpitalnik communities in Odrzywół, Łódź, Warsaw, and Piotrków Trybunalski remained in Poland until World War II and were devastated in the Holocaust.",
       usFamilies: [
+        { name: "Israel Aharon Szpitalnik (1915–2017) & Dvora Merzer (d. 1986)", places: "Odrzywół, Poland › Ramla, Israel", detail: "Born Dec. 29, 1915 in Odrzywół; married Dvora Merzer (Biłgoraj) in 1947; lived in Ramla, Israel (d. Oct. 13, 2017)." },
         { name: "Ita Spitalnik Fridman (b. 1914) & Icek Fridman (b. 1909)", places: "Odrzywół, Poland › Mandatory Palestine / Israel", detail: "Ita (born 1914 in Odrzywół, Poland) is named as wife on Icek Fridman's Mandatory Palestine naturalization file dated Nov. 20, 1945 (Israel State Archives file 0014a7g)." }
       ],
       euroFamilies: [
         { name: "Fajwel Szpitalnik (b. 1810) & descendants", places: "Odrzywół & Przysucha, Poland", detail: "46 records spanning 1810–1939: Fajwel › Szmul (1838–1894) › Jankel Luzer (b. 1862)." },
-        { name: "Szaul (b. 1889) & Frymet Ita Szpitalnik", places: "Łódź, Poland", detail: "30 records from Łódź Ghetto registers and Yad Vashem Pages of Testimony, including Moszek Icek (b. 1909) & Sura Chaja (b. 1910)." },
+        { name: "Szaul (b. 1889) & Frymet Ita Szpitalnik", places: "Łódź, Poland › Feldafing DP Camp", detail: "30 records from Łódź Ghetto registers and Yad Vashem Pages of Testimony, including Moszek Icek (b. 1909), Sura Chaja (b. 1910), Pinchas Ela (Pierre Spitaly), and Frania Szpitalnik (b. 1925, married Majer Burdowski at Feldafing DP camp in 1946)." },
         { name: "Warsaw, Otwock & Piotrków Trybunalski Families", places: "Central Poland", detail: "44 additional Polish Szpitalnik records documented across pre-war registers and Holocaust memorials." }
       ]
     }
