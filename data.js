@@ -192,7 +192,7 @@ window.STUDY_DATA = {
       usStory: "A major center of Lithuanian Jewish life that sent Joseph Spitalnick and his family to New York in 1904.",
       euroStory: "In interwar Lithuania, local clerks added the ending -as (Spitalnikas), which appears across dozens of Lithuanian passport and Holocaust records.",
       usFamilies: [
-        { name: "Joseph Spitalnick (b. 1877) & Rose Katz", places: "Bronx & Manhattan", detail: "Born March 15, 1877 in Kovno; arrived 1904 on the S.S. New York. Children include Harry (1909–1993; daughters Ann Kaminer and Carol Manzo), Irving/Isidor, Louis, Jack, and Frances Cohen." }
+        { name: "Joseph Spitalnick (b. 1877) & Rose Katz", places: "Bronx & Manhattan", detail: "Born March 15, 1877 in Kovno; arrived 1904 on the S.S. New York. Children include Jack (b. 1904; m. Betty Berlowitz 1934; daughters Phyllis 1935–2020, Natalie Oberdorfer 1924–2017, and Barbara), Harry (1909–1993; daughters Ann Kaminer and Carol Manzo), Louis (1912–1991), Irving/Isidor (1915–2006), and Frances Cohen." }
       ],
       euroFamilies: [
         { name: "Kovno Interwar & Holocaust Families", places: "Kaunas, Lithuania", detail: "42 European records under Shpitalnik and Spitalnikas in Lithuanian civil and wartime archives." }

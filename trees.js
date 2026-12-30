@@ -219,23 +219,25 @@ window.TOWN_TREES = {
   kovno: {
     label: "Kovno (Kaunas)",
     subtitle: "Lithuania · Bronx & Manhattan immigrant branch",
-    width: 640,
-    height: 360,
+    width: 720,
+    height: 440,
     dividers: [],
     defaultNote: "<strong>Kovno (Kaunas), Lithuania:</strong> Major Lithuanian Jewish hub; Joseph Spitalnick (b. 1877) emigrated to New York in 1904 and raised his family in the Bronx and Manhattan.",
     nodes: [
-      { id: 'k_jos', x: 320, y: 42, w: 250, h: 56, title: 'Joseph & Rose Katz Spitalnick', sub: '1877–1962 · Bronx & Manhattan', tone: 'indigo', status: 'emigrated', note: 'Joseph Spitalnick (b. March 15, 1877, Kovno) arrived Sept. 1904 on the S.S. New York; married Rose Katz.' },
-      { id: 'k_har', x: 96, y: 158, w: 112, h: 54, title: 'Harry', sub: '1909–1993 · NY', tone: 'indigo', status: 'emigrated', note: 'Harry Spitalnik (1909–1993, Bronx/Yonkers, NY), son of Joseph & Rose Katz.' },
-      { id: 'k_lou', x: 214, y: 158, w: 112, h: 54, title: 'Louis', sub: '1912–1991 · NY', tone: 'indigo', status: 'emigrated', note: 'Louis Spitalnik (1912–1991, Bronx, NY), son of Joseph & Rose Katz.' },
-      { id: 'k_isi', x: 334, y: 158, w: 116, h: 54, title: 'Irving (Isidore)', sub: '1915–2006 · FL', tone: 'indigo', status: 'emigrated', note: 'Isidore / Irving Spitalnik (1915–2006, Manhattan → Coral Springs, FL), son of Joseph & Rose Katz.' },
-      { id: 'k_jac', x: 448, y: 158, w: 96, h: 54, title: 'Jack', sub: 'NY (verify)', tone: 'indigo', status: 'emigrated', note: 'Jack (Jacob) Spitalnik, named in Harry\'s 1993 obituary; parent linkage under review.' },
-      { id: 'k_fra', x: 554, y: 158, w: 104, h: 54, title: 'Frances Cohen', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Frances Spitalnik Cohen, daughter of Joseph & Rose Katz.' },
-      { id: 'k_liv_har', x: 96, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Harry Spitalnik. Names and personal details are withheld for privacy.' },
-      { id: 'k_liv_isi', x: 334, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Irving (Isidore) Spitalnik. Names and personal details are withheld for privacy.' }
+      { id: 'k_jos', x: 360, y: 42, w: 250, h: 56, title: 'Joseph & Rose Katz Spitalnick', sub: '1877–1962 · Bronx & Manhattan', tone: 'indigo', status: 'emigrated', note: 'Joseph Spitalnick (b. March 15, 1877, Kovno) arrived Sept. 1904 on the S.S. New York; married Rose Katz.' },
+      { id: 'k_har', x: 88, y: 158, w: 112, h: 54, title: 'Harry', sub: '1909–1993 · NY', tone: 'indigo', status: 'emigrated', note: 'Harry Spitalnik (1909–1993, Bronx/Yonkers, NY), son of Joseph & Rose Katz.' },
+      { id: 'k_lou', x: 206, y: 158, w: 112, h: 54, title: 'Louis', sub: '1912–1991 · NY', tone: 'indigo', status: 'emigrated', note: 'Louis Spitalnik (1912–1991, Bronx, NY), son of Joseph & Rose Katz.' },
+      { id: 'k_isi', x: 326, y: 158, w: 116, h: 54, title: 'Irving (Isidore)', sub: '1915–2006 · FL', tone: 'indigo', status: 'emigrated', note: 'Isidore / Irving Spitalnik (1915–2006, Manhattan → Coral Springs, FL), son of Joseph & Rose Katz.' },
+      { id: 'k_jac', x: 472, y: 158, w: 152, h: 54, title: 'Jack & Betty Berlowitz', sub: 'b. 1904 · Bronx, NY', tone: 'indigo', status: 'emigrated', note: 'Jack (Jacob) Spitalnik (b. March 15, 1904, Russia; member tree cites Utena, Lithuania) married Betty Berlowitz (b. Orikhiv, Ukraine; d. Jan. 11, 1963) on July 22, 1934 in Brooklyn (#13005), naming parents Joseph Spitalnik & Rose Katz. Daughters: Phyllis (1935–2020), Natalie Oberdorfer (1924–2017), and Barbara.' },
+      { id: 'k_fra', x: 616, y: 158, w: 112, h: 54, title: 'Frances Cohen', sub: 'New York', tone: 'indigo', status: 'emigrated', note: 'Frances Spitalnik Cohen, daughter of Joseph & Rose Katz.' },
+      { id: 'k_liv_har', x: 88, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Harry Spitalnik. Names and personal details are withheld for privacy.' },
+      { id: 'k_liv_isi', x: 326, y: 274, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Irving (Isidore) Spitalnik. Names and personal details are withheld for privacy.' },
+      { id: 'k_phy', x: 472, y: 274, w: 146, h: 52, title: 'Phyllis Spitalnick', sub: '1935–2020 · NY', tone: 'indigo', status: 'emigrated', note: 'Phyllis Spitalnick (Oct. 23, 1935 – Jan. 19, 2020, New York), daughter of Jack & Betty Berlowitz; sisters Natalie Oberdorfer (1924–2017) and Barbara.' },
+      { id: 'k_liv_jac', x: 472, y: 374, w: 100, h: 34, title: 'Living | USA', sub: '', tone: 'indigo', status: 'living', note: 'Anonymized living descendants in the United States from Jack & Betty Spitalnik. Names and personal details are withheld for privacy.' }
     ],
     edges: [
       ['k_jos','k_har'],['k_jos','k_lou'],['k_jos','k_isi'],['k_jos','k_jac'],['k_jos','k_fra'],
-      ['k_har','k_liv_har'],['k_isi','k_liv_isi']
+      ['k_har','k_liv_har'],['k_isi','k_liv_isi'],['k_jac','k_phy'],['k_phy','k_liv_jac']
     ]
   },
 
