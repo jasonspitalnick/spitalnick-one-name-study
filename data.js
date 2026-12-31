@@ -371,6 +371,28 @@ window.STUDY_DATA = {
         { name: "Szaul (b. 1889) & Frymet Ita Szpitalnik", places: "Łódź, Poland › Feldafing DP Camp", detail: "30 records from Łódź Ghetto registers and Yad Vashem Pages of Testimony, including Moszek Icek (b. 1909), Sura Chaja (b. 1910), Pinchas Ela (Pierre Spitaly), and Frania Szpitalnik (b. 1925, married Majer Burdowski at Feldafing DP camp in 1946)." },
         { name: "Warsaw, Otwock & Piotrków Trybunalski Families", places: "Central Poland", detail: "44 additional Polish Szpitalnik records documented across pre-war registers and Holocaust memorials." }
       ]
+    },
+    {
+      id: "parczew",
+      name: "Parczew",
+      region: "Poland",
+      regionKey: "poland",
+      lat: 51.64,
+      lon: 22.90,
+      usWeight: 4,
+      euroWeight: 3,
+      spellings: "Spitalnik, Szpitalnik",
+      destinations: "Montevideo, Uruguay & São Paulo, Brazil",
+      usStory: "Herman (Tzvi) Spitalnik (1899–1959), born in Parczew, emigrated to Montevideo between the world wars, where he married Dina Orlovich (1912–1948, born in Ukmergė, Lithuania) in 1929. Their descendants lived in Montevideo and São Paulo.",
+      euroStory: "Parczew (Lublin Governorate, eastern Poland) appears on Herman Spitalnik's 1947 U.S. Pan American arrival sheet ('Paerchev, Poland'), and a 1941 Parczew Jewish tenants list independently records Icek N. Szpitalnik.",
+      usFamilies: [
+        { name: "Herman (Tzvi) Spitalnik (1899–1959) & Dina Orlovich (1912–1948)", places: "Parczew, Poland › Montevideo, Uruguay", detail: "Gravestone at Montevideo's Jewish cemetery reads Tzvi ben Yaakov (d. May 25, 1959 / 18 Iyar 5719); 1947 Pan Am arrival sheet (NARA T715 roll 7272, image 699) records birthplace 'Paerchev, Poland'. Married Dina Orlovich (b. Dec. 31, 1912, Ukmergė, Lithuania; d. Jan. 13, 1948, Montevideo) in Montevideo in 1929 (sección 1ª, foja 40, acta 79)." },
+        { name: "Miguel Jackie Spitalnik Orlovich (1930–1994) & Ivetta Konforti Cohen (1935–2021)", places: "Montevideo, Uruguay › São Paulo, Brazil", detail: "Son of Herman & Dina (b. July 13, 1930, Montevideo; d. Oct. 28, 1994, São Paulo Chevra Kadisha, age 64); married Ivetta Konforti Cohen (1935–2021). Their deceased son Herman Spitalnik Konforti (1960–1991) died in São Paulo on Apr. 6, 1991, age 30; living descendants reside in Uruguay and South America." }
+      ],
+      euroFamilies: [
+        { name: "Yaakov (Jacobo) Spitalnik & Sila Prisont", places: "Parczew, Poland", detail: "Father Yaakov is independently confirmed by Herman's gravestone inscription (Tzvi ben Yaakov); mother Sila Prisont is recorded in family trees." },
+        { name: "Icek N. Szpitalnik (1941 Parczew tenants list)", places: "Parczew, Poland", detail: "Recorded in a 1941 Parczew Jewish tenants transcription; exact relationship to Yaakov & Herman not yet established." }
+      ]
     }
   ],
   unplacedHistorical: [
