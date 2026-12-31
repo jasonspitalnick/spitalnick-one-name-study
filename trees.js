@@ -403,7 +403,7 @@ window.TOWN_TREES = {
       { id: 's_har', x: 175, y: 472, w: 260, h: 54, title: 'Harry & Dora Crystal', sub: '1892–1967 · New York', tone: 'teal', status: 'emigrated', note: 'Harry (Girsha Zundel) Spitalnick (1892–1967) and Dora Crystal (1897–1978); arrived in New York in February 1913 aboard the Neckar as Hirsch. He gave Wilkomir as his birthplace and last residence.' },
       { id: 's_ios', x: 470, y: 472, w: 245, h: 54, title: 'Samuel (Shlioma Iosel)', sub: '1890–1951 · Brooklyn, NY', tone: 'teal', status: 'emigrated', note: 'Samuel Spitalnick (Shlioma Iosel Shpitalnik, Apr. 11, 1890 – May 4, 1951, Queens, NY); arrived June 19, 1911 from Rotterdam as Schloime Spitalnik, lived at 25 Jefferson St., Brooklyn (witness on brother Harry’s 1926 naturalization petition), and his gravestone reads Shloma b. Shabtai Elchanon.' },
       { id: 's_its', x: 755, y: 472, w: 245, h: 54, title: 'Movsha Itsek & Rasel Shliom', sub: 'b. 1893 Vilnius · m. 1927 Vadokliai', tone: 'teal', status: 'stayed', note: 'Born Feb. 9, 1893 in Vilnius; married Rasel Shliom on May 3, 1927 in Vadokliai, Panevėžys (LVIA/1817/1/167), explicitly naming parents Shabsel and Khana Krum.' },
-      { id: 's_eli', x: 1065, y: 564, w: 260, h: 54, title: 'Elias ("Eltzik") & Minnie', sub: 'd. 1982 · Johannesburg, SA', tone: 'amber', status: 'emigrated', note: 'Elias (Eltzik) Spitalnik (d. July 9, 1982, Johannesburg; gravestone reads Eliyah son of Shabtai the Kohen) and Minnie Milstein (m. Aug. 1937; d. Aug. 2, 1997). The 1922 Vilnius register identifies Eljasz, a tailor born in Bagaslaviškis, as son of Szepszel and Chana. The 1937 original marriage calls Elias a Lithuanian-born tailor. His recorded ages differ; the Johannesburg identification is strong but provisional.' },
+      { id: 's_eli', x: 1065, y: 564, w: 260, h: 54, title: 'Elias ("Eliyahu / Eltzik") & Minnie', sub: 'd. 1982 · Johannesburg, SA', tone: 'amber', status: 'emigrated', note: 'Elias / Eliyahu ("Eltzik") Spitalnik (d. July 9, 1982, Johannesburg; gravestone reads Eliyah son of Shabtai the Kohen) and Minnie / Menucha Milstein (m. Aug. 1937; d. Aug. 2, 1997). Confirmed by South African descendant testimony (Dec. 2026): came from Vilkomir/Ukmergė to South Africa in the 1930s with two brothers (including Samuel) who went to the United States; matches the 1922 Vilnius register (Eljasz, tailor born in Bagaslaviškis, son of Szepszel and Chana).' },
 
       // Row 7 & 8
       { id: 's_mor', x: 175, y: 564, w: 260, h: 54, title: 'Morris S. & Ruth Strumwasser', sub: '1917–2011 · New York', tone: 'teal', status: 'emigrated', note: 'Morris S. Spitalnick (1917–2011) and Ruth Strumwasser (1924–2003), New York.' },
@@ -425,7 +425,7 @@ window.TOWN_TREES = {
     ],
     edges: [
       ['s_vul','s_mov'],['s_mov','s_bor','probable'],['s_bor','s_shl','probable'],['s_shl','s_sha'],
-      ['s_sha','s_har'],['s_sha','s_ios'],['s_sha','s_its'],['s_sha','s_eljasz'],['s_eljasz','s_eli','identity'],['s_rubin','s_gdali'],
+      ['s_sha','s_har'],['s_sha','s_ios'],['s_sha','s_its'],['s_sha','s_eljasz'],['s_eljasz','s_eli'],['s_rubin','s_gdali'],
       ['s_har','s_mor'],['s_mor','s_liv_ny'],['s_eli','s_liv_sa'],
       ['s_pin','s_isr'],['s_pin','s_tev'],['s_pin','s_zel'],['s_tev','s_ayz'],['s_tev','s_szl'],['s_zel','s_arg'],['s_arg','s_jech'],['s_isr','s_yzel'],['s_yzel','s_sol','identity'],['s_sol','s_pea'],['s_pea','s_joe'],['s_joe','s_liv_ro']
     ]
