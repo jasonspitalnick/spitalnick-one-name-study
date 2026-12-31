@@ -276,7 +276,7 @@ window.TOWN_TREES = {
     width: 2630,
     height: 620,
     dividers: [1310, 1850],
-    couples: [{ parents: ['b_moshe', 'b_baila'], children: ['b_alk', 'b_eva'] }],
+    couples: [{ parents: ['b_moshe', 'b_baila'], children: ['b_sara', 'b_alk', 'b_eva'] }],
     defaultNote: "<strong>Ataki, Mogilev-Podolskiy &amp; Soroca (Bessarabia / Dniester River):</strong> Three branches from the Dniester borderland — including Louis Spitalnic &amp; Dora Kutzer's large New York family (confirmed via Harry's 1944 Bronx death certificate #7273), the Soroca-to-Melbourne branch, and the London–Winnipeg–Minneapolis line.",
     nodes: [
       // Branch 1 (Amber): Louis & Dora Kutzer -> Harry (Gersh) & Riva Fox (Ataki / Mogilev-Podolskiy -> NY)
@@ -316,7 +316,7 @@ window.TOWN_TREES = {
       // Branch 3 (Rose): Alick & Hana Spitalnic (Soroca -> Melbourne, Australia)
       { id: 'b_moshe', x: 2000, y: 42, w: 210, h: 56, title: 'Moshe Spitalnik', sub: 'Birthplace unknown', tone: 'rose', status: 'record', note: 'Named as father on the inscriptions of Alick, Eva and Sara Rivka.' },
       { id: 'b_baila', x: 2400, y: 42, w: 230, h: 56, title: 'Baila Chaya Spivak', sub: 'Born in Soroca · Remo, 1938', tone: 'rose', status: 'emigrated', note: 'Beila described herself as born in Soroca and named Ale Spitalnik as her son. <a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=6842207&amp;S=1">Beila’s declaration</a>.' },
-      { id: 'b_sara', x: 1980, y: 158, w: 204, h: 56, title: 'Sara Rivka Rothberg', sub: 'Daughter of Moshe · d. 1950', tone: 'rose', status: 'record', note: 'Sara’s Hebrew inscription identifies her father as Moshe. The stone names her children Sophie, Sylvia, Jack and Maurice. <a href="https://www.mck.org.au/search/22564">Sara’s inscription</a>.' },
+      { id: 'b_sara', x: 1980, y: 158, w: 204, h: 56, title: 'Sara Rivka Rothberg', sub: 'Died 1950 · Melbourne', tone: 'rose', status: 'record', note: 'The family tree names Moshe and Baila as Sara’s parents. Her Hebrew gravestone confirms her father’s name, Moshe. The stone names her children Sophie, Sylvia, Jack and Maurice. <a href="https://www.mck.org.au/search/22564">Sara’s inscription</a>.' },
       { id: 'b_eva', x: 2480, y: 158, w: 205, h: 56, title: 'Eva (Chava) Lissek', sub: '1901–1987 · Melbourne', tone: 'rose', status: 'emigrated', note: 'The Carlton Synagogue marriage transcription names Morris Spitalnick and Baila Spivak as Eva’s parents and gives Poland as her birthplace. Her birth town is unknown. <a href="https://collections.ajhs.com.au/Detail/objects/428031">Eva’s marriage entry</a>.' },
       { id: 'b_alk', x: 2225, y: 158, w: 260, h: 56, title: 'Alick (d. 1941) & Hana Spitalnic', sub: 'Alick · 1937 Oronsay | Hana · 1938 Remo', tone: 'rose', status: 'emigrated', note: 'Alick sailed from Naples to Melbourne aboard the Oronsay in 1937. In September 1938 his mother Beila, his wife Hana and their four children followed aboard the Remo. Hana was naturalized in Victoria in 1944. <a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=12077000&amp;S=16">Oronsay manifest, line 414</a>.' },
       { id: 'b_sop', x: 1955, y: 274, w: 136, h: 54, title: 'Sophie Lipp', sub: '1926–2023 · Melb.', tone: 'rose', status: 'emigrated', note: 'Sophie Spitalnic Lipp (Aug. 20, 1926 – Nov. 22, 2023); married Leonardus Lipp at Temple Beth Israel, Melbourne in Dec. 1945.' },
@@ -332,7 +332,6 @@ window.TOWN_TREES = {
       ['b_sam','b_lou'],['b_sam','b_fra'],['b_sam','b_mar'],['b_sam','b_cha'],['b_sam','b_liv_sibs'],
       ['b_lou','b_bar'],['b_bar','b_liv_usa'],['b_fra','b_liv_fra'],['b_cha','b_liv_cha'],['b_liv_sibs','b_liv_sibs2'],
       ['b_isa','b_mil'],['b_isa','b_ros'],['b_isa','b_sar'],
-      ['b_moshe','b_sara'],
       ['b_alk','b_sop'],['b_alk','b_mor'],['b_alk','b_sol'],
       ['b_sop','b_jef'],['b_mor','b_liv_mor'],['b_sol','b_liv_sol']
     ]
