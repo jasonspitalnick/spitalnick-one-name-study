@@ -847,7 +847,7 @@
   </footer>
 
   <script src="data.js?v=26"></script>
-  <script src="trees.js?v=19"></script>
+  <script src="trees.js?v=20"></script>
   <script>
     const NS = 'http://www.w3.org/2000/svg';
     const TOWNS = window.STUDY_DATA.towns;
@@ -1259,21 +1259,6 @@
       });
 
       const byId = Object.fromEntries(cfg.nodes.map(n => [n.id, n]));
-      for (const {parents, children} of cfg.couples || []) {
-        const [left, right] = parents.map(id => byId[id]);
-        const center = (left.x + left.w / 2 + right.x - right.w / 2) / 2;
-        const stroke = TREE_TONES[left.tone].stroke;
-        const line = (x1, y1, x2, y2) => svg.appendChild(el('line', {
-          x1, y1, x2, y2, stroke, 'stroke-width': 1.7, 'stroke-opacity': 0.8
-        }));
-        line(left.x + left.w / 2, left.y, right.x - right.w / 2, right.y);
-        const kids = children.map(id => byId[id]);
-        const rail = (left.y + Math.min(...kids.map(n => n.y - n.h / 2))) / 2;
-        line(center, left.y, center, rail);
-        const xs = [center, ...kids.map(n => n.x)];
-        line(Math.min(...xs), rail, Math.max(...xs), rail);
-        for (const kid of kids) line(kid.x, rail, kid.x, kid.y - kid.h / 2);
-      }
       (cfg.edges || []).forEach(([aId, bId, confidence]) => {
         const a = byId[aId], b = byId[bId];
         if (!a || !b) return;
